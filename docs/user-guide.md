@@ -24,6 +24,17 @@ New tasks without a project go to the **Inbox**, where you triage them (assign, 
 
 Today shows what is due or planned for today, overdue items, habits and the routine card, and a dashboard of widgets you can configure. Student mode, if enabled in onboarding or settings, adds subjects, assignments and exams.
 
+At the top is one lead card: the number of tasks left today inside a ring with one segment per item (filled as you finish them), the next timed item, and a few quiet counts (overdue, done, focus minutes, planned). Around the task list sit panels: today's schedule (tasks with a due time, planned time blocks and focus sessions, with a line for now), a focus timer you can start and pause from Today (the same session as on the Focus screen), the month with a mark on each day that has something due, today's habits with their last seven days as dots, projects with a progress bar each, and this month's money (net, income, spending, budget used; only while the Money module is on). Panels of a module you hide disappear with it.
+
+**Layouts.** Choose how much Today shows with **Layout** at the top of Today, or in Settings, Appearance, Today layout:
+
+- **Simple**: the lead number, quick add and your tasks. Nothing else.
+- **Balanced** (the default): tasks plus schedule, focus and habits on the side.
+- **Full dashboard**: every panel, including projects, the month and money.
+- **Custom**: your own arrangement from **Customise** (move, hide, size and add widgets, including the optional Level and XP card, which no preset shows).
+
+The choice is kept on this device only. Trying a preset never changes your Custom arrangement: while a preset shows, Today says your custom layout is kept and offers **Back to Custom**. Changing anything in Customise switches Today to Custom. If you arranged Today before layouts existed, it opens on Custom. On a wide window the panels sit in a column on the right; on a phone they follow the tasks in one column.
+
 ## Projects, areas and tags
 
 Projects group tasks and can belong to an area (a long-running part of life such as Health or Work). Tags cut across both. Each has its own list screen. Deleting offers an undo that refuses to run if anything changed since, so it cannot restore something into a deleted parent.

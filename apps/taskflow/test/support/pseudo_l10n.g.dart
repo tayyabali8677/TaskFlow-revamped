@@ -8934,6 +8934,98 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get dashwUrlFailed => _p(super.dashwUrlFailed);
   @override
+  String get dashwKindSummary => _p(super.dashwKindSummary);
+  @override
+  String get dashwKindSchedule => _p(super.dashwKindSchedule);
+  @override
+  String get dashwKindFocusTimer => _p(super.dashwKindFocusTimer);
+  @override
+  String get dashwKindCalendar => _p(super.dashwKindCalendar);
+  @override
+  String get dashwKindHabits => _p(super.dashwKindHabits);
+  @override
+  String get dashwKindProjects => _p(super.dashwKindProjects);
+  @override
+  String get dashwKindMoney => _p(super.dashwKindMoney);
+  @override
+  String get dashwKindLevel => _p(super.dashwKindLevel);
+  @override
+  String get dashwDescSummary => _p(super.dashwDescSummary);
+  @override
+  String get dashwDescSchedule => _p(super.dashwDescSchedule);
+  @override
+  String get dashwDescFocusTimer => _p(super.dashwDescFocusTimer);
+  @override
+  String get dashwDescCalendar => _p(super.dashwDescCalendar);
+  @override
+  String get dashwDescHabits => _p(super.dashwDescHabits);
+  @override
+  String get dashwDescProjects => _p(super.dashwDescProjects);
+  @override
+  String get dashwDescMoney => _p(super.dashwDescMoney);
+  @override
+  String get dashwDescLevel => _p(super.dashwDescLevel);
+  @override
+  String get tdashLayoutLabel => _p(super.tdashLayoutLabel);
+  @override
+  String get tdashLayoutSimple => _p(super.tdashLayoutSimple);
+  @override
+  String get tdashLayoutBalanced => _p(super.tdashLayoutBalanced);
+  @override
+  String get tdashLayoutFull => _p(super.tdashLayoutFull);
+  @override
+  String get tdashLayoutCustom => _p(super.tdashLayoutCustom);
+  @override
+  String get tdashLayoutSimpleBody => _p(super.tdashLayoutSimpleBody);
+  @override
+  String get tdashLayoutBalancedBody => _p(super.tdashLayoutBalancedBody);
+  @override
+  String get tdashLayoutFullBody => _p(super.tdashLayoutFullBody);
+  @override
+  String get tdashLayoutCustomBody => _p(super.tdashLayoutCustomBody);
+  @override
+  String get tdashLayoutSettingsBody => _p(super.tdashLayoutSettingsBody);
+  @override
+  String get tdashLayoutBackToCustom => _p(super.tdashLayoutBackToCustom);
+  @override
+  String get tdashLayoutFailed => _p(super.tdashLayoutFailed);
+  @override
+  String get tdashLeadAllDone => _p(super.tdashLeadAllDone);
+  @override
+  String get tdashLeadClear => _p(super.tdashLeadClear);
+  @override
+  String get tdashChipsLabel => _p(super.tdashChipsLabel);
+  @override
+  String get tdashLeadUnavailable => _p(super.tdashLeadUnavailable);
+  @override
+  String get tdashPanelOpen => _p(super.tdashPanelOpen);
+  @override
+  String get tdashScheduleTitle => _p(super.tdashScheduleTitle);
+  @override
+  String get tdashScheduleEmpty => _p(super.tdashScheduleEmpty);
+  @override
+  String get tdashSchedulePlan => _p(super.tdashSchedulePlan);
+  @override
+  String get tdashScheduleDoneWord => _p(super.tdashScheduleDoneWord);
+  @override
+  String get tdashFocusTitle => _p(super.tdashFocusTitle);
+  @override
+  String get tdashHabitsEmpty => _p(super.tdashHabitsEmpty);
+  @override
+  String get tdashHabitsNone => _p(super.tdashHabitsNone);
+  @override
+  String get tdashProjectsEmpty => _p(super.tdashProjectsEmpty);
+  @override
+  String get tdashMoneyIncome => _p(super.tdashMoneyIncome);
+  @override
+  String get tdashMoneySpent => _p(super.tdashMoneySpent);
+  @override
+  String get tdashMoneyNet => _p(super.tdashMoneyNet);
+  @override
+  String get tdashMoneyNoBudget => _p(super.tdashMoneyNoBudget);
+  @override
+  String get tdashMoneyEmpty => _p(super.tdashMoneyEmpty);
+  @override
   String get studentTitle => _p(super.studentTitle);
   @override
   String get studentLink => _p(super.studentLink);
@@ -12802,6 +12894,59 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String dashwFocusMinutes(int minutes) => _p(super.dashwFocusMinutes(minutes));
   @override
   String dashwFocusOfGoal(int goal) => _p(super.dashwFocusOfGoal(goal));
+  @override
+  String tdashLayoutButton(String name) => _p(super.tdashLayoutButton(name));
+  @override
+  String tdashLayoutPresetNote(String name) =>
+      _p(super.tdashLayoutPresetNote(name));
+  @override
+  String tdashEditPresetNote(String name) =>
+      _p(super.tdashEditPresetNote(name));
+  @override
+  String tdashLeadLeft(int count) => _p(super.tdashLeadLeft(count));
+  @override
+  String tdashLeadNext(DateTime time, String title) =>
+      _p(super.tdashLeadNext(time, title));
+  @override
+  String tdashLeadSemantics(int count, String caption) =>
+      _p(super.tdashLeadSemantics(count, caption));
+  @override
+  String tdashRingLabel(int done, int total) =>
+      _p(super.tdashRingLabel(done, total));
+  @override
+  String tdashChipOverdue(int count) => _p(super.tdashChipOverdue(count));
+  @override
+  String tdashChipDone(int count) => _p(super.tdashChipDone(count));
+  @override
+  String tdashChipFocus(int minutes) => _p(super.tdashChipFocus(minutes));
+  @override
+  String tdashChipPlanned(int count) => _p(super.tdashChipPlanned(count));
+  @override
+  String tdashOpenNamed(String name) => _p(super.tdashOpenNamed(name));
+  @override
+  String tdashScheduleDueAt(DateTime time) =>
+      _p(super.tdashScheduleDueAt(time));
+  @override
+  String tdashScheduleNow(DateTime time) => _p(super.tdashScheduleNow(time));
+  @override
+  String tdashCalendarMonth(DateTime date) =>
+      _p(super.tdashCalendarMonth(date));
+  @override
+  String tdashCalendarWeekday(DateTime date) =>
+      _p(super.tdashCalendarWeekday(date));
+  @override
+  String tdashHabitsMore(int count) => _p(super.tdashHabitsMore(count));
+  @override
+  String tdashProjectLine(int done, int total) =>
+      _p(super.tdashProjectLine(done, total));
+  @override
+  String tdashProjectSemantics(String name, int done, int total, int percent) =>
+      _p(super.tdashProjectSemantics(name, done, total, percent));
+  @override
+  String tdashMoneyBudget(int percent) => _p(super.tdashMoneyBudget(percent));
+  @override
+  String tdashLevelSemantics(String level, String xp) =>
+      _p(super.tdashLevelSemantics(level, xp));
   @override
   String studentGpaSemantics(String gpa, String max) =>
       _p(super.studentGpaSemantics(gpa, max));
