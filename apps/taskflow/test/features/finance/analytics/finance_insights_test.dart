@@ -213,10 +213,10 @@ void main() {
       chartLead(TfColorSet.of(
           tester.element(find.byKey(const ValueKey('chart-weekday-pattern')))))
     ]);
-    // The week starts on Monday (the Calendar's week start).
-    expect(bars.xLabels.first, 'Mon');
-    final monday = t.weekdays.firstWhere((w) => w.weekday == 1);
-    expect(bars.series.single.first, monday.average.minorUnits.toDouble());
+    // The week starts where the Calendar's does: Sunday in English.
+    expect(bars.xLabels.first, 'Sun');
+    final sunday = t.weekdays.firstWhere((w) => w.weekday == 7);
+    expect(bars.series.single.first, sunday.average.minorUnits.toDouble());
     await _showNumbers(tester, 'weekday-pattern');
     expect(_table(tester, 'weekday-pattern'), hasLength(7));
     await unmount(tester);

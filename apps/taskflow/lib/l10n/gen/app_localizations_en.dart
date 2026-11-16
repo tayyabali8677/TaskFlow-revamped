@@ -24753,6 +24753,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fanlExportTitle => 'Save the trends as CSV';
 
   @override
+  String get wkstTitle => 'First day of the week';
+
+  @override
+  String get wkstBody =>
+      'Calendar weeks and months, the year heatmap and the weekday charts start on this day.';
+
+  @override
+  String wkstLanguage(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'Follow the language ($dayString)';
+  }
+
+  @override
+  String wkstDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
   String get tourWelcomeTitle => 'Welcome to TaskFlow';
 
   @override

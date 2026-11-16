@@ -119,7 +119,7 @@ Settings, Data and backup. "Back up now" writes a file you choose; the app also 
 
 Settings, Language and number format. Choose System default, English, Urdu, Chinese (Simplified), Arabic or Spanish; the app changes at once, no restart. System default follows your device: Chinese variants map to Simplified, and a language the app does not have (for example French) uses English.
 
-**Number format** is a separate choice: Western digits (1,234.56) or native digits. Native digits exist only for Arabic and Urdu. Resetting appearance never changes the language. Dates, money and the first day of the week follow the language. Lists sorted by title use the language's alphabet (Spanish ñ after n, Arabic and Urdu letter order); some lists (table, board, project and tag lists) still use plain lower-case sorting.
+**Number format** is a separate choice: Western digits (1,234.56) or native digits. Native digits exist only for Arabic and Urdu. Resetting appearance never changes the language. Dates and money follow the language. **First day of the week** (same page) is "Follow the language" by default (Sunday in English and Urdu, Monday in Spanish, Saturday in Arabic) or a fixed Monday, Sunday or Saturday; the Calendar week and month, the year heatmap and the weekday spending chart all use it. Lists sorted by title use the language's alphabet (Spanish ñ after n, Arabic and Urdu letter order); some lists (table, board, project and tag lists) still use plain lower-case sorting.
 
 The Urdu, Chinese, Arabic and Spanish text is machine translated and not yet reviewed by native speakers. Notification text still follows the device language rather than the chosen one.
 

@@ -6354,6 +6354,10 @@
   "fanlDrillButton": "\u2068{category}\u2069 کے لین دین دیکھیں",
   "fanlExportCsv": "CSV برآمد کریں",
   "fanlExportTitle": "رجحانات کو CSV کے طور پر محفوظ کریں",
+  "wkstTitle": "ہفتے کا پہلا دن",
+  "wkstBody": "کیلنڈر کے ہفتے اور مہینے، سالانہ ہیٹ میپ اور ہفتے کے دنوں کے چارٹ اسی دن سے شروع ہوتے ہیں۔",
+  "wkstLanguage": "زبان کے مطابق ({day})",
+  "wkstDay": "{day}",
 
   "tourWelcomeTitle": "TaskFlow میں خوش آمدید",
   "tourWelcomeBody": "ایک مختصر جائزہ کہ چیزیں کہاں ہیں۔ تقریباً ایک منٹ لگتا ہے، اور آپ کسی بھی قدم پر رک سکتے ہیں۔",

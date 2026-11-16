@@ -23798,6 +23798,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fanlExportTitle => '将趋势保存为 CSV';
 
   @override
+  String get wkstTitle => '每周第一天';
+
+  @override
+  String get wkstBody => '日历的周视图和月视图、年度热力图以及按星期的图表都从这一天开始。';
+
+  @override
+  String wkstLanguage(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '跟随语言（$dayString）';
+  }
+
+  @override
+  String wkstDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
   String get tourWelcomeTitle => '欢迎使用 TaskFlow';
 
   @override

@@ -7878,6 +7878,13 @@
   "fanlExportCsv": "Export CSV",
   "fanlExportTitle": "Save the trends as CSV",
   "@fanlExportTitle": {"description": "Title of the save dialog and name of the trends export in progress."},
+  "wkstTitle": "First day of the week",
+  "@wkstTitle": {"description": "Settings, Language and region: the day weeks start on."},
+  "wkstBody": "Calendar weeks and months, the year heatmap and the weekday charts start on this day.",
+  "wkstLanguage": "Follow the language ({day})",
+  "@wkstLanguage": {"description": "Default choice: the week starts on the day the app language uses, named in brackets.", "placeholders": {"day": {"type": "DateTime", "format": "EEEE"}}},
+  "wkstDay": "{day}",
+  "@wkstDay": {"description": "A fixed first day of the week, the weekday's name (Monday, Sunday or Saturday).", "placeholders": {"day": {"type": "DateTime", "format": "EEEE"}}},
 
   "tourWelcomeTitle": "Welcome to TaskFlow",
   "tourWelcomeBody": "A short look at where things are. It takes about a minute, and you can stop at any step.",

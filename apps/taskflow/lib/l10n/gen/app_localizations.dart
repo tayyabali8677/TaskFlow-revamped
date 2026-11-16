@@ -38198,6 +38198,30 @@ abstract class AppLocalizations {
   /// **'Save the trends as CSV'**
   String get fanlExportTitle;
 
+  /// Settings, Language and region: the day weeks start on.
+  ///
+  /// In en, this message translates to:
+  /// **'First day of the week'**
+  String get wkstTitle;
+
+  /// No description provided for @wkstBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar weeks and months, the year heatmap and the weekday charts start on this day.'**
+  String get wkstBody;
+
+  /// Default choice: the week starts on the day the app language uses, named in brackets.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the language ({day})'**
+  String wkstLanguage(DateTime day);
+
+  /// A fixed first day of the week, the weekday's name (Monday, Sunday or Saturday).
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String wkstDay(DateTime day);
+
   /// No description provided for @tourWelcomeTitle.
   ///
   /// In en, this message translates to:

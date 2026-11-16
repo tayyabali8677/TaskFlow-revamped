@@ -20,8 +20,17 @@ import 'data_providers.dart' show preferenceStoreProvider;
 abstract final class LanguageKeys {
   static const language = 'language.locale';
   static const digits = 'language.numberFormat';
-  static const all = [language, digits];
+
+  /// The first day of the week (P16).
+  static const weekStart = 'language.weekStart';
+  static const all = [language, digits, weekStart];
 }
+
+/// The first day of the week (P16, S-84 "Language and region"): the day the
+/// language starts its week on (CLDR, `TfLocaleFormat.firstWeekday`), or a
+/// fixed day. Calendar week and month, the year heatmap, the week views and
+/// the weekday charts all read it through `weekStartProvider`.
+enum WeekStartChoice { language, monday, sunday, saturday }
 
 /// How figures are written (S-84 "Number format").
 enum NumberFormatChoice {
@@ -37,12 +46,14 @@ final class LanguageSettings {
   const LanguageSettings({
     this.locale,
     this.numberFormat = NumberFormatChoice.western,
+    this.weekStart = WeekStartChoice.language,
   });
 
   static const LanguageSettings defaults = LanguageSettings();
 
   final Locale? locale;
   final NumberFormatChoice numberFormat;
+  final WeekStartChoice weekStart;
 
   bool get followsSystem => locale == null;
 
@@ -50,10 +61,11 @@ final class LanguageSettings {
   bool operator ==(Object other) =>
       other is LanguageSettings &&
       other.locale == locale &&
-      other.numberFormat == numberFormat;
+      other.numberFormat == numberFormat &&
+      other.weekStart == weekStart;
 
   @override
-  int get hashCode => Object.hash(locale, numberFormat);
+  int get hashCode => Object.hash(locale, numberFormat, weekStart);
 }
 
 class LanguageController extends Notifier<LanguageSettings> {
@@ -70,6 +82,9 @@ class LanguageController extends Notifier<LanguageSettings> {
       numberFormat: _touched.contains(LanguageKeys.digits)
           ? state.numberFormat
           : stored.numberFormat,
+      weekStart: _touched.contains(LanguageKeys.weekStart)
+          ? state.weekStart
+          : stored.weekStart,
     );
   }
 
@@ -98,13 +113,34 @@ class LanguageController extends Notifier<LanguageSettings> {
 
   /// [locale] null follows the system (the stored choice is forgotten).
   Future<void> setLocale(Locale? locale) => _change(
-        LanguageSettings(locale: locale, numberFormat: state.numberFormat),
+        LanguageSettings(
+          locale: locale,
+          numberFormat: state.numberFormat,
+          weekStart: state.weekStart,
+        ),
         {LanguageKeys.language: languageTagOf(locale)},
       );
 
   Future<void> setNumberFormat(NumberFormatChoice choice) => _change(
-        LanguageSettings(locale: state.locale, numberFormat: choice),
+        LanguageSettings(
+          locale: state.locale,
+          numberFormat: choice,
+          weekStart: state.weekStart,
+        ),
         {LanguageKeys.digits: choice.name},
+      );
+
+  /// [WeekStartChoice.language] forgets the stored choice.
+  Future<void> setWeekStart(WeekStartChoice choice) => _change(
+        LanguageSettings(
+          locale: state.locale,
+          numberFormat: state.numberFormat,
+          weekStart: choice,
+        ),
+        {
+          LanguageKeys.weekStart:
+              choice == WeekStartChoice.language ? null : choice.name,
+        },
       );
 }
 
@@ -118,11 +154,14 @@ final languageLoadProvider = FutureProvider<void>((ref) async {
   final store = await ref.watch(preferenceStoreProvider.future);
   final tag = await store.get(LanguageKeys.language);
   final digits = await store.get(LanguageKeys.digits);
+  final week = await store.get(LanguageKeys.weekStart);
   ref.read(languageProvider.notifier).hydrate(
         LanguageSettings(
           locale: declaredLocaleForTag(tag),
           numberFormat: NumberFormatChoice.values.asNameMap()[digits] ??
               NumberFormatChoice.western,
+          weekStart: WeekStartChoice.values.asNameMap()[week] ??
+              WeekStartChoice.language,
         ),
       );
 }, retry: (_, __) => null);

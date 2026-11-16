@@ -24913,6 +24913,29 @@ class AppLocalizationsEs extends AppLocalizations {
   String get fanlExportTitle => 'Guardar las tendencias como CSV';
 
   @override
+  String get wkstTitle => 'Primer día de la semana';
+
+  @override
+  String get wkstBody =>
+      'Las semanas y los meses del calendario, el mapa de calor anual y los gráficos por día de la semana empiezan este día.';
+
+  @override
+  String wkstLanguage(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'Según el idioma ($dayString)';
+  }
+
+  @override
+  String wkstDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
   String get tourWelcomeTitle => 'Te damos la bienvenida a TaskFlow';
 
   @override

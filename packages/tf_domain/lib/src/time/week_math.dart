@@ -8,10 +8,12 @@ library;
 
 import '../value_objects/local_date.dart';
 
-/// The first day of the week, a user setting.
+/// The first day of the week, a user setting (Monday, Sunday or Saturday:
+/// the three CLDR first days).
 enum WeekStart {
   monday(1, 'monday'),
-  sunday(7, 'sunday');
+  sunday(7, 'sunday'),
+  saturday(6, 'saturday');
 
   const WeekStart(this.isoWeekday, this.dbValue);
 
@@ -21,8 +23,19 @@ enum WeekStart {
   /// Stable string written to settings.
   final String dbValue;
 
-  static WeekStart fromDb(String? value) =>
-      value == 'sunday' ? WeekStart.sunday : WeekStart.monday;
+  static WeekStart fromDb(String? value) => switch (value) {
+        'sunday' => WeekStart.sunday,
+        'saturday' => WeekStart.saturday,
+        _ => WeekStart.monday,
+      };
+
+  /// The week start of an ISO weekday (`TfLocaleFormat.firstWeekday`): 7 is
+  /// Sunday, 6 Saturday, anything else Monday.
+  static WeekStart fromIsoWeekday(int isoWeekday) => switch (isoWeekday) {
+        7 => WeekStart.sunday,
+        6 => WeekStart.saturday,
+        _ => WeekStart.monday,
+      };
 }
 
 /// How many days the plan and week screens show at once.
@@ -87,8 +100,9 @@ LocalDate shiftWindow(LocalDate anchor, PlanWindow window, int pages) =>
 /// The week number of [date].
 ///
 /// With a Monday start this is ISO 8601: week 1 is the week containing the
-/// year's first Thursday. With a Sunday start it follows the North American
-/// convention: week 1 is the week containing 1 January.
+/// year's first Thursday. With a Sunday or Saturday start it follows the
+/// North American and Middle Eastern convention: week 1 is the week
+/// containing 1 January.
 WeekNumber weekNumber(
   LocalDate date, {
   WeekStart weekStart = WeekStart.monday,
@@ -102,7 +116,7 @@ WeekNumber weekNumber(
   final last = first.addDays(6);
   final week1 = startOfWeek(
     LocalDate(last.year, 1, 1),
-    weekStart: WeekStart.sunday,
+    weekStart: weekStart,
   );
   return (year: last.year, week: week1.daysUntil(first) ~/ 7 + 1);
 }

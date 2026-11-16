@@ -24744,6 +24744,29 @@ class AppLocalizationsUr extends AppLocalizations {
   String get fanlExportTitle => 'رجحانات کو CSV کے طور پر محفوظ کریں';
 
   @override
+  String get wkstTitle => 'ہفتے کا پہلا دن';
+
+  @override
+  String get wkstBody =>
+      'کیلنڈر کے ہفتے اور مہینے، سالانہ ہیٹ میپ اور ہفتے کے دنوں کے چارٹ اسی دن سے شروع ہوتے ہیں۔';
+
+  @override
+  String wkstLanguage(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'زبان کے مطابق ($dayString)';
+  }
+
+  @override
+  String wkstDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
   String get tourWelcomeTitle => 'TaskFlow میں خوش آمدید';
 
   @override

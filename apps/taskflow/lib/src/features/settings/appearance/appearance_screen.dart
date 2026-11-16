@@ -464,8 +464,8 @@ class _Preview extends StatelessWidget {
 /// language whose ARB exists, each in its own name.
 const String _systemChoice = 'system';
 
-/// Language and Number format (S-84, P9-T03). Both apply the moment they are
-/// chosen and are stored per device.
+/// Language, Number format (S-84, P9-T03) and the first day of the week
+/// (P16). Each applies the moment it is chosen and is stored per device.
 class _LanguageBlocks extends ConsumerWidget {
   const _LanguageBlocks();
 
@@ -558,7 +558,40 @@ class _LanguageBlocks extends ConsumerWidget {
             ],
           ),
         ),
+        SettingsBlock(
+          title: l10n.wkstTitle,
+          body: l10n.wkstBody,
+          child: TfSelect<WeekStartChoice>(
+            key: const ValueKey('week-start-select'),
+            semanticLabel: l10n.wkstTitle,
+            sheetTitle: l10n.wkstTitle,
+            emptyMessage: l10n.langEmpty,
+            reserveErrorSpace: false,
+            value: settings.weekStart,
+            options: [
+              TfSelectOption(
+                value: WeekStartChoice.language,
+                label: l10n.wkstLanguage(
+                  _isoDay(ref.watch(localeFormatProvider).firstWeekday),
+                ),
+              ),
+              for (final (choice, iso) in const [
+                (WeekStartChoice.monday, 1),
+                (WeekStartChoice.sunday, 7),
+                (WeekStartChoice.saturday, 6),
+              ])
+                TfSelectOption(
+                    value: choice, label: l10n.wkstDay(_isoDay(iso))),
+            ],
+            onChanged: (choice) => run(
+              () => ref.read(languageProvider.notifier).setWeekStart(choice),
+            ),
+          ),
+        ),
       ],
     );
   }
 }
+
+/// A date on ISO weekday [iso] (2 November 2026 is a Monday), for its name.
+DateTime _isoDay(int iso) => DateTime(2026, 11, 1 + iso);

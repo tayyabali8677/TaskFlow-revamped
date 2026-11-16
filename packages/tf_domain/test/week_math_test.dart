@@ -63,6 +63,26 @@ void main() {
       expect(WeekStart.fromDb(null), WeekStart.monday);
       expect(WeekStart.fromDb('???'), WeekStart.monday);
     });
+
+    test('a Saturday start (P16): weeks, month grid, week number', () {
+      expect(WeekStart.fromDb('saturday'), WeekStart.saturday);
+      expect(WeekStart.fromIsoWeekday(6), WeekStart.saturday);
+      expect(WeekStart.fromIsoWeekday(7), WeekStart.sunday);
+      expect(WeekStart.fromIsoWeekday(1), WeekStart.monday);
+      final wed = LocalDate(2026, 11, 4);
+      expect(startOfWeek(wed, weekStart: WeekStart.saturday),
+          LocalDate(2026, 10, 31));
+      expect(endOfWeek(wed, weekStart: WeekStart.saturday),
+          LocalDate(2026, 11, 6));
+      final grid = monthGrid(2026, 11, weekStart: WeekStart.saturday);
+      expect(grid.first.first.weekday, 6);
+      expect(grid.every((w) => w.length == 7), isTrue);
+      // 1 January 2026 is a Thursday: week 1 starts Saturday 27 December.
+      expect(weekNumber(LocalDate(2026, 1, 1), weekStart: WeekStart.saturday),
+          (year: 2026, week: 1));
+      expect(weekNumber(LocalDate(2026, 1, 3), weekStart: WeekStart.saturday),
+          (year: 2026, week: 2));
+    });
   });
 
   group('plan windows', () {

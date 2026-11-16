@@ -6354,6 +6354,10 @@
   "fanlDrillButton": "查看 {category} 的交易",
   "fanlExportCsv": "导出 CSV",
   "fanlExportTitle": "将趋势保存为 CSV",
+  "wkstTitle": "每周第一天",
+  "wkstBody": "日历的周视图和月视图、年度热力图以及按星期的图表都从这一天开始。",
+  "wkstLanguage": "跟随语言（{day}）",
+  "wkstDay": "{day}",
 
   "tourWelcomeTitle": "欢迎使用 TaskFlow",
   "tourWelcomeBody": "简单看看各项功能在哪里。大约一分钟，任何一步都可以停止。",

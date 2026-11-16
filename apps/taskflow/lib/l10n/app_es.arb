@@ -6354,6 +6354,10 @@
   "fanlDrillButton": "Ver movimientos de {category}",
   "fanlExportCsv": "Exportar CSV",
   "fanlExportTitle": "Guardar las tendencias como CSV",
+  "wkstTitle": "Primer día de la semana",
+  "wkstBody": "Las semanas y los meses del calendario, el mapa de calor anual y los gráficos por día de la semana empiezan este día.",
+  "wkstLanguage": "Según el idioma ({day})",
+  "wkstDay": "{day}",
 
   "tourWelcomeTitle": "Te damos la bienvenida a TaskFlow",
   "tourWelcomeBody": "Un vistazo rápido a dónde está cada cosa. Lleva un minuto y puedes parar en cualquier paso.",

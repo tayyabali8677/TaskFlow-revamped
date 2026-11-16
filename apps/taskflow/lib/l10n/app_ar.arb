@@ -6354,6 +6354,10 @@
   "fanlDrillButton": "عرض معاملات \u2068{category}\u2069",
   "fanlExportCsv": "تصدير CSV",
   "fanlExportTitle": "حفظ الاتجاهات بصيغة CSV",
+  "wkstTitle": "أول يوم في الأسبوع",
+  "wkstBody": "تبدأ أسابيع التقويم وأشهره والخريطة الحرارية للسنة ومخططات أيام الأسبوع من هذا اليوم.",
+  "wkstLanguage": "حسب اللغة ({day})",
+  "wkstDay": "{day}",
 
   "tourWelcomeTitle": "مرحبًا بك في TaskFlow",
   "tourWelcomeBody": "نظرة قصيرة على مكان كل شيء. تستغرق نحو دقيقة، ويمكنك التوقف عند أي خطوة.",

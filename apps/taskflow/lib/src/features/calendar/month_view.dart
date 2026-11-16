@@ -76,10 +76,11 @@ class MonthView extends ConsumerWidget {
       filters: view.filters,
     );
     final locale = Localizations.localeOf(context).toString();
-    final offset = weekStart == WeekStart.sunday ? -1 : 0;
+    // 1 January 2024 is a Monday: ISO weekday n is the (n)th.
     final weekdays = [
       for (var i = 0; i < 7; i++)
-        DateFormat.E(locale).format(DateTime(2024, 1, 1 + i + offset)),
+        DateFormat.E(locale)
+            .format(DateTime(2024, 1, (weekStart.isoWeekday - 1 + i) % 7 + 1)),
     ];
 
     final cells = <TfMonthCell>[

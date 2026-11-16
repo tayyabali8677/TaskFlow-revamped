@@ -10081,6 +10081,10 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get fanlExportTitle => _p(super.fanlExportTitle);
   @override
+  String get wkstTitle => _p(super.wkstTitle);
+  @override
+  String get wkstBody => _p(super.wkstBody);
+  @override
   String get tourWelcomeTitle => _p(super.tourWelcomeTitle);
   @override
   String get tourWelcomeBody => _p(super.tourWelcomeBody);
@@ -13587,6 +13591,10 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String fanlDrillButton(String category) =>
       _p(super.fanlDrillButton(category));
+  @override
+  String wkstLanguage(DateTime day) => _p(super.wkstLanguage(day));
+  @override
+  String wkstDay(DateTime day) => _p(super.wkstDay(day));
   @override
   String tourStepCount(int current, int total) =>
       _p(super.tourStepCount(current, total));

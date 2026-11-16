@@ -12,6 +12,7 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 
 import '../../di/providers.dart';
+import '../../di/locale_providers.dart';
 import '../../di/time_providers.dart';
 import '../../router/app_routes.dart' show CalendarView;
 import '../recurrence/occurrence_providers.dart';
@@ -66,9 +67,22 @@ final calendarViewProvider =
   CalendarViewNotifier.new,
 );
 
-/// The first day of the week. A setting is a later task (D20); until then the
-/// week starts on Monday, as the old app did.
-final weekStartProvider = Provider<WeekStart>((ref) => WeekStart.monday);
+/// The first day of the week (P16, D20): the setting under Language and
+/// region, by default the day the language starts its week on (CLDR: English
+/// and Urdu Sunday, Spanish Monday, Arabic Saturday, Chinese Sunday). Every
+/// screen that lays out weeks reads it here (Calendar week and month, the
+/// dashboard's month, the year heatmap, the weekday spending chart), so they
+/// never disagree.
+final weekStartProvider = Provider<WeekStart>((ref) {
+  return switch (ref.watch(languageProvider).weekStart) {
+    WeekStartChoice.language => WeekStart.fromIsoWeekday(
+        ref.watch(localeFormatProvider).firstWeekday,
+      ),
+    WeekStartChoice.monday => WeekStart.monday,
+    WeekStartChoice.sunday => WeekStart.sunday,
+    WeekStartChoice.saturday => WeekStart.saturday,
+  };
+});
 
 /// A span of days, both ends included. A record, so equal windows share one
 /// provider instance.

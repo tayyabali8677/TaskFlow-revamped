@@ -127,3 +127,13 @@ Every item of the P15 plan section is built; nothing in it is left as a gap. The
 
 Theme pass (P14-T01, same date): every screen above is drawn in all eight themes, light and dark, at 360 px with 2x text, with framework errors, text contrast and labelled tap targets checked (`apps/taskflow/test/theme/`).
 
+## P16 lane J: Finance and Calendar depth (2026-11-16)
+
+The parts P15 left out of S-23, S-68 and S-69, and the first-day-of-week setting (DECISIONS P16-J1 to J13).
+
+| Item | State |
+|---|---|
+| S-23 Year heatmap | built: focus minutes as a metric (never mixed with completions), period picker (this year, last 12 whole months, a chosen year); labelled squares, readout, keyboard and month table kept |
+| S-69 Finance trends | built: savings rate, projected month-end spend (rounded, with its basis), top payees (by description; there is no payee column), weekday pattern, month comparison, category drill-down into Transactions, CSV export through the export framework; uncategorised spending has no drill-down |
+| S-68 Statements | built: as corrected or as recorded at the month end (recorded instant from v7 ids), the month against the month before, PDF print layout with the basis and the comparison |
+| D20 First day of the week | built: Settings, Language and region; Follow the language (default), Monday, Sunday, Saturday; Calendar week and month, dashboard month, year heatmap and weekday chart read one provider |

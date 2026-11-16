@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/di/time_providers.dart';
+import 'package:taskflow/src/features/calendar/calendar_providers.dart';
 import 'package:taskflow/src/features/calendar/calendar_screen.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
@@ -36,6 +37,11 @@ Future<AppHarness> pumpCalendar(
 
   /// False when something animates for ever (a loading bar).
   bool settle = true,
+
+  /// The calendar tests describe a Monday week, so they pin the Monday
+  /// choice (P16). Null uses the real setting, whose default follows the
+  /// language (Sunday in English); `week_start_setting_test.dart` covers it.
+  WeekStart? weekStart = WeekStart.monday,
 }) async {
   final h = await pumpApp(
     tester,
@@ -51,7 +57,10 @@ Future<AppHarness> pumpCalendar(
       (now ?? calNow).day,
     ),
     seed: seed,
-    overrides: overrides,
+    overrides: [
+      if (weekStart != null) weekStartProvider.overrideWithValue(weekStart),
+      ...overrides,
+    ],
   );
   if (settle) await tester.pumpAndSettle();
   return h;

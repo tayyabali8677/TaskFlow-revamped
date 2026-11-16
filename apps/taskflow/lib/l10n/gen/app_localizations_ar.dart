@@ -25465,6 +25465,29 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fanlExportTitle => 'حفظ الاتجاهات بصيغة CSV';
 
   @override
+  String get wkstTitle => 'أول يوم في الأسبوع';
+
+  @override
+  String get wkstBody =>
+      'تبدأ أسابيع التقويم وأشهره والخريطة الحرارية للسنة ومخططات أيام الأسبوع من هذا اليوم.';
+
+  @override
+  String wkstLanguage(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'حسب اللغة ($dayString)';
+  }
+
+  @override
+  String wkstDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
   String get tourWelcomeTitle => 'مرحبًا بك في TaskFlow';
 
   @override

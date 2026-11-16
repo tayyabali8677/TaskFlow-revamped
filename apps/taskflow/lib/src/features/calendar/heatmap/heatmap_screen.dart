@@ -5,7 +5,8 @@
 ///   longest streak, the best day and the number of active days, as plain
 ///   label and value pairs.
 /// * **The grid** (`heatmap_grid.dart`): the year runs along the text
-///   direction, weeks start where the language starts them, colour is the
+///   direction, weeks start on the first day of the week setting (by
+///   default the language's), as on the Calendar, colour is the
 ///   lead accent in lightness steps. Every square is a labelled node with its
 ///   date and count; the readout under the grid and the month table give the
 ///   same numbers as text, so colour is never the only carrier.
@@ -32,6 +33,7 @@ import '../../../router/app_routes.dart';
 import '../../habits/habit_labels.dart' show weekdayShort;
 import '../../habits/year_heatmap.dart' show kHeatmapCell, kHeatmapGap;
 import '../calendar_labels.dart' show dateTimeOf;
+import '../calendar_providers.dart' show weekStartProvider;
 import 'heatmap_grid.dart';
 import 'heatmap_providers.dart';
 
@@ -261,6 +263,7 @@ class _CalendarHeatmapScreenState extends ConsumerState<CalendarHeatmapScreen> {
     final format = TfFormatScope.of(context);
     final scaler = MediaQuery.textScalerOf(context);
     final minutes = heatmap.metric.isMinutes;
+    final weekStart = ref.watch(weekStartProvider);
 
     var size = kHeatmapCell;
     final labelled = scaler.scale(10) + 4;
@@ -379,7 +382,7 @@ class _CalendarHeatmapScreenState extends ConsumerState<CalendarHeatmapScreen> {
                 CompletionHeatmapGrid(
                   heatmap: heatmap,
                   today: today,
-                  firstWeekday: format.firstWeekday,
+                  firstWeekday: weekStart.isoWeekday,
                   selected: _selected,
                   onSelect: (d) => setState(() => _selected = d),
                   cellSize: size,
