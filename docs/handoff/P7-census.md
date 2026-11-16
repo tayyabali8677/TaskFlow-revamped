@@ -137,3 +137,17 @@ The parts P15 left out of S-23, S-68 and S-69, and the first-day-of-week setting
 | S-69 Finance trends | built: savings rate, projected month-end spend (rounded, with its basis), top payees (by description; there is no payee column), weekday pattern, month comparison, category drill-down into Transactions, CSV export through the export framework; uncategorised spending has no drill-down |
 | S-68 Statements | built: as corrected or as recorded at the month end (recorded instant from v7 ids), the month against the month before, PDF print layout with the basis and the comparison |
 | D20 First day of the week | built: Settings, Language and region; Follow the language (default), Monday, Sunday, Saturday; Calendar week and month, dashboard month, year heatmap and weekday chart read one provider |
+
+## P16 lane K (Today, capture, settings, blocker, voice; 2026-11-16)
+
+No item changes status; these close leftovers named in P12-K1, P13-D1, P13-D2, P15-F6 and P15-F9. Decisions P16-K1 to P16-K7.
+
+| Item | Screen | Now |
+|---|---|---|
+| P16-K1 | S-01 Today schedule | the now line moves each minute (not under reduced motion); planned blocks are the planned focus sessions (Focus button), the running session is on the timeline; no schema change |
+| P16-K2 | S-01 Today mini calendar | a day opens in Calendar by pointer, keyboard and screen reader |
+| P16-K3 | S-02 Quick capture | opened from Today: due today; from a project page: in that project |
+| P16-K4 | S-25 Projects, S-34 templates | three more built-in project templates, offered on the empty Projects screen and in the new-project form |
+| P16-K5 | S-84 Settings | rarely used rows under More settings; search and routes unchanged |
+| P16-K6 | S-50 / F-10 Blocker | also on a weekly schedule without a session (Android, device-bound) |
+| P16-K7 | ST-12 / F-09 Voice | speech models for Chinese, Spanish and Arabic; Urdu has no streaming model and the page says so (device-bound) |

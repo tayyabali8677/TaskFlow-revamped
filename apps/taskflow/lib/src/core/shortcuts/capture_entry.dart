@@ -9,6 +9,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../di/platform.dart';
+import '../../di/providers.dart' show todayProvider;
 import '../../features/capture/capture_launcher.dart';
 import '../forms/open_editors.dart';
 
@@ -21,8 +22,13 @@ Future<void> openQuickCapture(
   if (container.read(openEditorsProvider).isOpen) return Future.value();
   final android =
       container.read(platformKindProvider) == TfPlatformKind.android;
+  final here = captureContextAt(context, container.read(todayProvider));
   return container.read(captureLauncherProvider).open(
         context,
-        CaptureRequest(asSheet: android),
+        CaptureRequest(
+          asSheet: android,
+          projectId: here.projectId,
+          dueDate: here.dueDate,
+        ),
       );
 }

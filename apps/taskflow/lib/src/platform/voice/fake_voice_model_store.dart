@@ -7,10 +7,17 @@ import 'voice_model.dart';
 import 'voice_model_store.dart';
 
 final class FakeVoiceModelStore implements VoiceModelStore {
-  FakeVoiceModelStore({this.installed = false});
+  FakeVoiceModelStore({this.installed = false, this.installedIds});
 
   /// Whether the model counts as installed.
   bool installed;
+
+  /// When set, only the models with these ids count as installed (and
+  /// [installed] must be true too).
+  Set<String>? installedIds;
+
+  /// The id of each model a download was asked for, oldest first.
+  final List<String> downloadedIds = [];
 
   /// Every call, oldest first: `download`, `cancel`, `delete`.
   final List<String> calls = [];
@@ -26,6 +33,7 @@ final class FakeVoiceModelStore implements VoiceModelStore {
   /// Ends the download as installed.
   Future<void> finish() async {
     installed = true;
+    if (downloadedIds.isNotEmpty) installedIds?.add(downloadedIds.last);
     await _controller?.close();
   }
 
@@ -37,11 +45,14 @@ final class FakeVoiceModelStore implements VoiceModelStore {
 
   @override
   Future<String?> installedPath(VoiceModelSpec spec) async =>
-      installed ? '/models/${spec.id}' : null;
+      installed && (installedIds?.contains(spec.id) ?? true)
+          ? '/models/${spec.id}'
+          : null;
 
   @override
   Stream<VoiceDownloadProgress> download(VoiceModelSpec spec) {
     calls.add('download');
+    downloadedIds.add(spec.id);
     // Closed by [finish] or [fail].
     // ignore: close_sinks
     final c = _controller = StreamController<VoiceDownloadProgress>();

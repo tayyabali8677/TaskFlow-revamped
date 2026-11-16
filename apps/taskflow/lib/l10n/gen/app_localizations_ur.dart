@@ -2886,6 +2886,27 @@ class AppLocalizationsUr extends AppLocalizations {
   String get projectsDueTomorrow => 'کل';
 
   @override
+  String get projectsStartersTitle => 'سانچے سے شروع کریں';
+
+  @override
+  String get projectsStartersBody =>
+      'سنگ میل اور تاریخ والے کاموں کے ساتھ تیار منصوبہ۔ کچھ بھی بننے سے پہلے آپ نام اور شروع کی تاریخ چنتے ہیں۔';
+
+  @override
+  String get projectsStarterUse => 'استعمال کریں';
+
+  @override
+  String projectsStarterUseLabel(String name) {
+    return '⁨$name⁩ سانچہ استعمال کریں';
+  }
+
+  @override
+  String get projectsStartersAll => 'تمام سانچے دیکھیں';
+
+  @override
+  String get projectsStartersFromTemplate => 'اس کے بجائے سانچے سے شروع کریں';
+
+  @override
   String get areasTitle => 'شعبے';
 
   @override
@@ -14767,6 +14788,24 @@ class AppLocalizationsUr extends AppLocalizations {
       'ڈیٹا بیک اپ بحال امپورٹ ایکسپورٹ فائل data backup restore import export file';
 
   @override
+  String get shubMoreTitle => 'مزید ترتیبات';
+
+  @override
+  String shubMoreBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مزید ترتیبات، جیسے ایکسپورٹ اور ڈیٹا بیس کی صحت',
+      one: '1 مزید ترتیب، جیسے ایکسپورٹ اور ڈیٹا بیس کی صحت',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shubMoreBodyOpen =>
+      'نیچے دکھائی گئی ہیں۔ چھپانے کے لیے دوبارہ ٹیپ کریں۔';
+
+  @override
   String get appearTitle => 'ظاہری شکل';
 
   @override
@@ -22238,6 +22277,34 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get tdashScheduleFocusStart => 'فوکس';
+
+  @override
+  String tdashScheduleFocusStartLabel(String title) {
+    return '⁨$title⁩ پر فوکس شروع کریں';
+  }
+
+  @override
+  String tdashScheduleFocusUntil(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString تک فوکس';
+  }
+
+  @override
+  String get tdashScheduleFocusPaused => 'فوکس رکا ہوا ہے';
+
+  @override
+  String tdashCalendarGridLabel(String day) {
+    return 'اس مہینے کے دن۔ منتخب دن: ⁨$day⁩';
+  }
+
+  @override
+  String get tdashCalendarOpenDay =>
+      'منتخب دن کیلنڈر میں کھولتا ہے۔ تیر والی کلیدیں دوسرا دن چنتی ہیں۔';
+
+  @override
   String get studentTitle => 'طالب علم موڈ';
 
   @override
@@ -25057,16 +25124,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get vmodelDelete => 'ماڈل حذف کریں';
 
   @override
-  String get vmodelLanguageNote =>
-      'یہ ماڈل صرف انگریزی سمجھتا ہے۔ دوسری زبانیں بعد میں آ سکتی ہیں۔';
-
-  @override
   String get vmodelConsentTitle => 'اسپیچ ماڈل ڈاؤن لوڈ کریں؟';
-
-  @override
-  String vmodelConsentBody(String size) {
-    return 'TaskFlow، Hugging Face سے ⁨$size⁩ ڈاؤن لوڈ کرے گا۔ اگر ڈیٹا محدود ہو تو Wi-Fi استعمال کریں۔ اس کے بعد آواز اسی آلے پر پہچانی جاتی ہے: آڈیو آلے سے باہر نہیں جاتی اور کبھی محفوظ نہیں ہوتی۔ مائیکروفون صرف تب مانگا جاتا ہے جب آپ بولیں دبائیں۔';
-  }
 
   @override
   String get vmodelConsentConfirm => 'ڈاؤن لوڈ کریں';
@@ -25106,6 +25164,47 @@ class AppLocalizationsUr extends AppLocalizations {
   String get vmodelPaletteCommand => 'آواز سے اندراج کی ترتیبات';
 
   @override
+  String get vmodelLanguageTitle => 'وہ زبان جو آپ بولتے ہیں';
+
+  @override
+  String get vmodelLanguageBody =>
+      'ہر زبان کا اپنا اسپیچ ماڈل ہے، جو آپ کے کہنے پر الگ سے ڈاؤن لوڈ ہوتا ہے۔';
+
+  @override
+  String vmodelLanguageAuto(String language) {
+    return 'ایپ کی طرح: ⁨$language⁩';
+  }
+
+  @override
+  String vmodelLanguageAutoFallback(String language) {
+    return 'ایپ کی طرح: ⁨$language⁩ کا کوئی اسپیچ ماڈل نہیں، اس لیے انگریزی استعمال ہوتی ہے';
+  }
+
+  @override
+  String vmodelLanguageNone(String language) {
+    return '⁨$language⁩ کے لیے کوئی اسپیچ ماڈل نہیں: sherpa-onnx، جو آف لائن انجن TaskFlow استعمال کرتا ہے، ابھی اس کا کوئی اسٹریمنگ ماڈل شائع نہیں کرتا۔ بولنے کے لیے دوسری زبان چنیں، یا ٹائپ کریں۔';
+  }
+
+  @override
+  String get vmodelLanguageLocked =>
+      'دوسری زبان چننے سے پہلے ڈاؤن لوڈ مکمل یا منسوخ کریں۔';
+
+  @override
+  String vmodelUnderstandsOne(String language) {
+    return 'یہ ماڈل ⁨$language⁩ سمجھتا ہے۔';
+  }
+
+  @override
+  String get vmodelUnderstandsMulti =>
+      'یہ ماڈل عربی، چینی، انگریزی، انڈونیشیائی، جاپانی، روسی، تھائی اور ویتنامی سمجھتا ہے۔ یہ بڑا ہے کیونکہ اس میں یہ سب شامل ہیں۔';
+
+  @override
+  String vmodelConsentFor(
+      String language, String size, String host, String mirror) {
+    return 'TaskFlow ⁨$language⁩ کا اسپیچ ماڈل، ⁨$size⁩، ⁨$host⁩ سے ڈاؤن لوڈ کرے گا (یا ⁨$mirror⁩ سے اگر وہاں رسائی نہ ہو)۔ اگر ڈیٹا محدود ہو تو Wi-Fi استعمال کریں۔ اس کے بعد بولی اسی آلے پر پہچانی جاتی ہے: آڈیو کبھی آلے سے باہر نہیں جاتا اور کبھی محفوظ نہیں ہوتا۔ مائیکروفون صرف تب مانگا جاتا ہے جب آپ بولیں دبائیں۔';
+  }
+
+  @override
   String get appblockLimitsTitle => 'ایپ بلاکنگ کیا کر سکتی ہے اور کیا نہیں';
 
   @override
@@ -25136,7 +25235,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get appblockPickerBody =>
-      'جو ایپس آپ آن کریں وہ بلاکنگ آن ہونے پر فوکس سیشنز کے دوران بلاک ہوتی ہیں۔ سیشن کے باہر کچھ بلاک نہیں ہوتا۔';
+      'جو ایپس آپ آن کریں وہ فوکس سیشن کے دوران، اور اگر آپ نے شیڈول بنایا ہو تو اس کے دوران بھی، بلاک ہوتی ہیں، جب تک بلاک کرنا آن ہو۔';
 
   @override
   String get appblockPickerSearch => 'ایپس تلاش کریں';
@@ -25163,12 +25262,63 @@ class AppLocalizationsUr extends AppLocalizations {
   String get appblockPickerDone => 'مکمل';
 
   @override
-  String get appblockScreenTitle => 'فوکس کے دوران بلاک';
+  String get appblockScreenTitle => 'فی الحال بلاک ہے';
 
   @override
   String get appblockScreenBody =>
-      'فوکس سیشن کے دوران یہ ایپ آپ کی فہرست میں ہے۔ TaskFlow پر واپس جائیں، یا وہاں استثنا سے اسے کھولیں۔';
+      'یہ ایپ ابھی آپ کی بلاک فہرست میں ہے۔ TaskFlow پر واپس جائیں، یا وہاں سے استثنا کے ساتھ اسے کھولیں۔';
 
   @override
   String get appblockScreenBack => 'TaskFlow پر واپس';
+
+  @override
+  String get appblockScheduleTitle => 'شیڈول کے مطابق بلاک کریں';
+
+  @override
+  String get appblockScheduleBody =>
+      'ان دنوں اور گھنٹوں میں بھی اپنی فہرست کی ایپس بلاک کریں، فوکس سیشن کے بغیر۔ اوپر بلاک کرنا آن ہونا چاہیے۔';
+
+  @override
+  String get appblockScheduleToggle => 'شیڈول استعمال کریں';
+
+  @override
+  String get appblockScheduleDays => 'دن';
+
+  @override
+  String get appblockScheduleFrom => 'از';
+
+  @override
+  String get appblockScheduleUntil => 'تک';
+
+  @override
+  String get appblockScheduleOvernight =>
+      'اختتام کا وقت آغاز سے پہلے ہے، اس لیے ہر وقفہ آدھی رات کے بعد اگلے دن تک چلتا ہے۔';
+
+  @override
+  String get appblockScheduleNoDays => 'کم از کم ایک دن چنیں۔';
+
+  @override
+  String get appblockScheduleSame =>
+      'آغاز اور اختتام کا وقت ایک ہی ہے، اس لیے شیڈول کچھ بلاک نہیں کرتا۔';
+
+  @override
+  String appblockScheduleNow(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'شیڈول ابھی چل رہا ہے، $timeString تک۔';
+  }
+
+  @override
+  String appblockScheduleNext(String when) {
+    return 'اگلا شیڈول شدہ بلاک: ⁨$when⁩۔';
+  }
+
+  @override
+  String get appblockScheduleLimit =>
+      'شیڈول کے مطابق بلاک کرنا صرف اس وقت کام کرتا ہے جب TaskFlow چل رہا ہو۔ فوکس سیشن کے باہر اسے چلتا رکھنے والا کچھ نہیں، اس لیے Android اسے بند کر سکتا ہے، اور پھر جب تک آپ TaskFlow دوبارہ نہ کھولیں کچھ بلاک نہیں ہوتا۔';
+
+  @override
+  String get appblockScheduleLocked =>
+      'سخت موڈ بلاک کے دوران شیڈول کو بند رکھتا ہے۔';
 }

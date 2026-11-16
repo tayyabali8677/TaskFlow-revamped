@@ -229,7 +229,12 @@ void main() {
     tw('an allowed entry is marked, an entry can be switched off and removed',
         (t) async {
       final app = await open(t, platform: FakeBlockerPlatform(caps: _ready));
+      // The schedule panel (P16-K6) sits above the list now: scroll to it.
+      await t.ensureVisible(find.text('Website'));
+      await t.pumpAndSettle();
       await t.tap(find.text('Website'));
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.text('Allow'));
       await t.pumpAndSettle();
       await t.tap(find.text('Allow'));
       await t.pumpAndSettle();

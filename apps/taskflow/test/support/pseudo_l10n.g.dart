@@ -1265,6 +1265,17 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get projectsDueTomorrow => _p(super.projectsDueTomorrow);
   @override
+  String get projectsStartersTitle => _p(super.projectsStartersTitle);
+  @override
+  String get projectsStartersBody => _p(super.projectsStartersBody);
+  @override
+  String get projectsStarterUse => _p(super.projectsStarterUse);
+  @override
+  String get projectsStartersAll => _p(super.projectsStartersAll);
+  @override
+  String get projectsStartersFromTemplate =>
+      _p(super.projectsStartersFromTemplate);
+  @override
   String get areasTitle => _p(super.areasTitle);
   @override
   String get areasBack => _p(super.areasBack);
@@ -6027,6 +6038,10 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get shubKeywordsData => _p(super.shubKeywordsData);
   @override
+  String get shubMoreTitle => _p(super.shubMoreTitle);
+  @override
+  String get shubMoreBodyOpen => _p(super.shubMoreBodyOpen);
+  @override
   String get appearTitle => _p(super.appearTitle);
   @override
   String get appearBack => _p(super.appearBack);
@@ -9042,6 +9057,12 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get tdashMoneyEmpty => _p(super.tdashMoneyEmpty);
   @override
+  String get tdashScheduleFocusStart => _p(super.tdashScheduleFocusStart);
+  @override
+  String get tdashScheduleFocusPaused => _p(super.tdashScheduleFocusPaused);
+  @override
+  String get tdashCalendarOpenDay => _p(super.tdashCalendarOpenDay);
+  @override
   String get studentTitle => _p(super.studentTitle);
   @override
   String get studentLink => _p(super.studentLink);
@@ -10217,8 +10238,6 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get vmodelDelete => _p(super.vmodelDelete);
   @override
-  String get vmodelLanguageNote => _p(super.vmodelLanguageNote);
-  @override
   String get vmodelConsentTitle => _p(super.vmodelConsentTitle);
   @override
   String get vmodelConsentConfirm => _p(super.vmodelConsentConfirm);
@@ -10242,6 +10261,14 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String get vmodelPanelOpenSettings => _p(super.vmodelPanelOpenSettings);
   @override
   String get vmodelPaletteCommand => _p(super.vmodelPaletteCommand);
+  @override
+  String get vmodelLanguageTitle => _p(super.vmodelLanguageTitle);
+  @override
+  String get vmodelLanguageBody => _p(super.vmodelLanguageBody);
+  @override
+  String get vmodelLanguageLocked => _p(super.vmodelLanguageLocked);
+  @override
+  String get vmodelUnderstandsMulti => _p(super.vmodelUnderstandsMulti);
   @override
   String get appblockLimitsTitle => _p(super.appblockLimitsTitle);
   @override
@@ -10278,6 +10305,28 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String get appblockScreenBody => _p(super.appblockScreenBody);
   @override
   String get appblockScreenBack => _p(super.appblockScreenBack);
+  @override
+  String get appblockScheduleTitle => _p(super.appblockScheduleTitle);
+  @override
+  String get appblockScheduleBody => _p(super.appblockScheduleBody);
+  @override
+  String get appblockScheduleToggle => _p(super.appblockScheduleToggle);
+  @override
+  String get appblockScheduleDays => _p(super.appblockScheduleDays);
+  @override
+  String get appblockScheduleFrom => _p(super.appblockScheduleFrom);
+  @override
+  String get appblockScheduleUntil => _p(super.appblockScheduleUntil);
+  @override
+  String get appblockScheduleOvernight => _p(super.appblockScheduleOvernight);
+  @override
+  String get appblockScheduleNoDays => _p(super.appblockScheduleNoDays);
+  @override
+  String get appblockScheduleSame => _p(super.appblockScheduleSame);
+  @override
+  String get appblockScheduleLimit => _p(super.appblockScheduleLimit);
+  @override
+  String get appblockScheduleLocked => _p(super.appblockScheduleLocked);
   @override
   String navInboxCount(int count) => _p(super.navInboxCount(count));
   @override
@@ -10605,6 +10654,9 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String projectsDetailCheckbox(String title) =>
       _p(super.projectsDetailCheckbox(title));
+  @override
+  String projectsStarterUseLabel(String name) =>
+      _p(super.projectsStarterUseLabel(name));
   @override
   String areasCountProjects(int count) => _p(super.areasCountProjects(count));
   @override
@@ -12275,6 +12327,8 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String shubNoMatchTitle(String query) => _p(super.shubNoMatchTitle(query));
   @override
+  String shubMoreBody(int count) => _p(super.shubMoreBody(count));
+  @override
   String appearTextPercent(int percent) => _p(super.appearTextPercent(percent));
   @override
   String appearAccentSelected(String name) =>
@@ -13263,6 +13317,15 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String tdashLevelSemantics(String level, String xp) =>
       _p(super.tdashLevelSemantics(level, xp));
   @override
+  String tdashScheduleFocusStartLabel(String title) =>
+      _p(super.tdashScheduleFocusStartLabel(title));
+  @override
+  String tdashScheduleFocusUntil(DateTime time) =>
+      _p(super.tdashScheduleFocusUntil(time));
+  @override
+  String tdashCalendarGridLabel(String day) =>
+      _p(super.tdashCalendarGridLabel(day));
+  @override
   String studentGpaSemantics(String gpa, String max) =>
       _p(super.studentGpaSemantics(gpa, max));
   @override
@@ -13626,8 +13689,28 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String vmodelDownload(String size) => _p(super.vmodelDownload(size));
   @override
-  String vmodelConsentBody(String size) => _p(super.vmodelConsentBody(size));
+  String vmodelLanguageAuto(String language) =>
+      _p(super.vmodelLanguageAuto(language));
+  @override
+  String vmodelLanguageAutoFallback(String language) =>
+      _p(super.vmodelLanguageAutoFallback(language));
+  @override
+  String vmodelLanguageNone(String language) =>
+      _p(super.vmodelLanguageNone(language));
+  @override
+  String vmodelUnderstandsOne(String language) =>
+      _p(super.vmodelUnderstandsOne(language));
+  @override
+  String vmodelConsentFor(
+          String language, String size, String host, String mirror) =>
+      _p(super.vmodelConsentFor(language, size, host, mirror));
   @override
   String appblockPickerRow(String label, String package) =>
       _p(super.appblockPickerRow(label, package));
+  @override
+  String appblockScheduleNow(DateTime time) =>
+      _p(super.appblockScheduleNow(time));
+  @override
+  String appblockScheduleNext(String when) =>
+      _p(super.appblockScheduleNext(when));
 }

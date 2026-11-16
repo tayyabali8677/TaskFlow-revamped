@@ -2881,6 +2881,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsDueTomorrow => 'Tomorrow';
 
   @override
+  String get projectsStartersTitle => 'Start from a template';
+
+  @override
+  String get projectsStartersBody =>
+      'A ready plan with milestones and dated tasks. You choose the name and the start date before anything is created.';
+
+  @override
+  String get projectsStarterUse => 'Use';
+
+  @override
+  String projectsStarterUseLabel(String name) {
+    return 'Use the $name template';
+  }
+
+  @override
+  String get projectsStartersAll => 'See all templates';
+
+  @override
+  String get projectsStartersFromTemplate => 'Start from a template instead';
+
+  @override
   String get areasTitle => 'Areas';
 
   @override
@@ -14750,6 +14771,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shubKeywordsData => 'data backup restore import export file';
 
   @override
+  String get shubMoreTitle => 'More settings';
+
+  @override
+  String shubMoreBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more settings, such as export and database health',
+      one: '1 more setting, such as export and database health',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shubMoreBodyOpen => 'Shown below. Tap again to hide them.';
+
+  @override
   String get appearTitle => 'Appearance';
 
   @override
@@ -22239,6 +22277,34 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tdashScheduleFocusStart => 'Focus';
+
+  @override
+  String tdashScheduleFocusStartLabel(String title) {
+    return 'Start focus on $title';
+  }
+
+  @override
+  String tdashScheduleFocusUntil(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Focus until $timeString';
+  }
+
+  @override
+  String get tdashScheduleFocusPaused => 'Focus paused';
+
+  @override
+  String tdashCalendarGridLabel(String day) {
+    return 'Days of this month. Chosen day: $day';
+  }
+
+  @override
+  String get tdashCalendarOpenDay =>
+      'Opens the chosen day in Calendar. Arrow keys choose another day.';
+
+  @override
   String get studentTitle => 'Student mode';
 
   @override
@@ -25067,16 +25133,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vmodelDelete => 'Delete the model';
 
   @override
-  String get vmodelLanguageNote =>
-      'This model understands English only. Other languages may come later.';
-
-  @override
   String get vmodelConsentTitle => 'Download the speech model?';
-
-  @override
-  String vmodelConsentBody(String size) {
-    return 'TaskFlow will download $size from Hugging Face. Use Wi-Fi if your data is limited. After that, speech is recognised on this device: audio never leaves it and is never saved. The microphone is asked for only when you press Speak.';
-  }
 
   @override
   String get vmodelConsentConfirm => 'Download';
@@ -25116,6 +25173,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vmodelPaletteCommand => 'Voice input settings';
 
   @override
+  String get vmodelLanguageTitle => 'Language you speak';
+
+  @override
+  String get vmodelLanguageBody =>
+      'Each language has its own speech model, downloaded separately when you ask.';
+
+  @override
+  String vmodelLanguageAuto(String language) {
+    return 'Same as the app: $language';
+  }
+
+  @override
+  String vmodelLanguageAutoFallback(String language) {
+    return 'Same as the app: $language has no speech model, so English is used';
+  }
+
+  @override
+  String vmodelLanguageNone(String language) {
+    return 'There is no speech model for $language: sherpa-onnx, the offline engine TaskFlow uses, publishes no streaming model for it yet. Choose another language to speak, or type.';
+  }
+
+  @override
+  String get vmodelLanguageLocked =>
+      'Finish or cancel the download before you choose another language.';
+
+  @override
+  String vmodelUnderstandsOne(String language) {
+    return 'This model understands $language.';
+  }
+
+  @override
+  String get vmodelUnderstandsMulti =>
+      'This model understands Arabic, Chinese, English, Indonesian, Japanese, Russian, Thai and Vietnamese. It is large because it holds them all.';
+
+  @override
+  String vmodelConsentFor(
+      String language, String size, String host, String mirror) {
+    return 'TaskFlow will download the $language speech model, $size, from $host (or from $mirror if that cannot be reached). Use Wi-Fi if your data is limited. After that, speech is recognised on this device: audio never leaves it and is never saved. The microphone is asked for only when you press Speak.';
+  }
+
+  @override
   String get appblockLimitsTitle => 'What app blocking can and cannot do';
 
   @override
@@ -25145,7 +25243,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appblockPickerBody =>
-      'Apps you switch on are blocked during focus sessions while blocking is on. Nothing is blocked outside a session.';
+      'Apps you switch on are blocked during focus sessions, and during your blocking schedule if you set one, while blocking is on.';
 
   @override
   String get appblockPickerSearch => 'Search apps';
@@ -25172,12 +25270,63 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appblockPickerDone => 'Done';
 
   @override
-  String get appblockScreenTitle => 'Blocked during focus';
+  String get appblockScreenTitle => 'Blocked for now';
 
   @override
   String get appblockScreenBody =>
-      'This app is on your list while a focus session runs. Go back to TaskFlow, or open it there with an override.';
+      'This app is on your blocking list right now. Go back to TaskFlow, or open it there with an override.';
 
   @override
   String get appblockScreenBack => 'Back to TaskFlow';
+
+  @override
+  String get appblockScheduleTitle => 'Block on a schedule';
+
+  @override
+  String get appblockScheduleBody =>
+      'Also block the apps on your list on these days and hours, without a focus session. Blocking must be switched on above.';
+
+  @override
+  String get appblockScheduleToggle => 'Use the schedule';
+
+  @override
+  String get appblockScheduleDays => 'Days';
+
+  @override
+  String get appblockScheduleFrom => 'From';
+
+  @override
+  String get appblockScheduleUntil => 'Until';
+
+  @override
+  String get appblockScheduleOvernight =>
+      'The end is before the start, so each window runs past midnight into the next day.';
+
+  @override
+  String get appblockScheduleNoDays => 'Choose at least one day.';
+
+  @override
+  String get appblockScheduleSame =>
+      'The start and the end are the same time, so the schedule blocks nothing.';
+
+  @override
+  String appblockScheduleNow(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'The schedule is on now, until $timeString.';
+  }
+
+  @override
+  String appblockScheduleNext(String when) {
+    return 'Next scheduled block: $when.';
+  }
+
+  @override
+  String get appblockScheduleLimit =>
+      'Scheduled blocking works only while TaskFlow is running. Outside a focus session nothing keeps it running, so Android may close it, and then nothing is blocked until you open TaskFlow again.';
+
+  @override
+  String get appblockScheduleLocked =>
+      'Strict mode holds the schedule while it blocks.';
 }

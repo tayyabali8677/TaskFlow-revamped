@@ -2989,6 +2989,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get projectsDueTomorrow => 'غدًا';
 
   @override
+  String get projectsStartersTitle => 'البدء من قالب';
+
+  @override
+  String get projectsStartersBody =>
+      'خطة جاهزة بمراحل ومهام مؤرخة. تختار الاسم وتاريخ البدء قبل إنشاء أي شيء.';
+
+  @override
+  String get projectsStarterUse => 'استخدام';
+
+  @override
+  String projectsStarterUseLabel(String name) {
+    return 'استخدام قالب ⁨$name⁩';
+  }
+
+  @override
+  String get projectsStartersAll => 'عرض كل القوالب';
+
+  @override
+  String get projectsStartersFromTemplate => 'البدء من قالب بدلاً من ذلك';
+
+  @override
   String get areasTitle => 'المجالات';
 
   @override
@@ -15129,6 +15150,27 @@ class AppLocalizationsAr extends AppLocalizations {
       'البيانات النسخ الاحتياطي الاستعادة الاستيراد التصدير ملف data backup restore import export file';
 
   @override
+  String get shubMoreTitle => 'إعدادات أخرى';
+
+  @override
+  String shubMoreBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إعداد آخر، مثل التصدير وسلامة قاعدة البيانات',
+      many: '$count إعداداً آخر، مثل التصدير وسلامة قاعدة البيانات',
+      few: '$count إعدادات أخرى، مثل التصدير وسلامة قاعدة البيانات',
+      two: 'إعدادان آخران، مثل التصدير وسلامة قاعدة البيانات',
+      one: 'إعداد واحد آخر، مثل التصدير وسلامة قاعدة البيانات',
+      zero: 'لا إعدادات أخرى',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shubMoreBodyOpen => 'معروضة أدناه. انقر مرة أخرى لإخفائها.';
+
+  @override
   String get appearTitle => 'المظهر';
 
   @override
@@ -22865,6 +22907,34 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get tdashScheduleFocusStart => 'تركيز';
+
+  @override
+  String tdashScheduleFocusStartLabel(String title) {
+    return 'بدء التركيز على ⁨$title⁩';
+  }
+
+  @override
+  String tdashScheduleFocusUntil(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'تركيز حتى $timeString';
+  }
+
+  @override
+  String get tdashScheduleFocusPaused => 'التركيز متوقف مؤقتاً';
+
+  @override
+  String tdashCalendarGridLabel(String day) {
+    return 'أيام هذا الشهر. اليوم المختار: ⁨$day⁩';
+  }
+
+  @override
+  String get tdashCalendarOpenDay =>
+      'يفتح اليوم المختار في التقويم. تختار مفاتيح الأسهم يوماً آخر.';
+
+  @override
   String get studentTitle => 'وضع الطالب';
 
   @override
@@ -25775,16 +25845,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get vmodelDelete => 'حذف النموذج';
 
   @override
-  String get vmodelLanguageNote =>
-      'يفهم هذا النموذج الإنجليزية فقط. قد تأتي لغات أخرى لاحقًا.';
-
-  @override
   String get vmodelConsentTitle => 'تنزيل نموذج الكلام؟';
-
-  @override
-  String vmodelConsentBody(String size) {
-    return 'سيُنزّل TaskFlow ⁨$size⁩ من Hugging Face. استخدم Wi-Fi إن كانت بياناتك محدودة. بعد ذلك يُتعرَّف على الكلام على هذا الجهاز: لا يغادره الصوت ولا يُحفَظ أبدًا. لا يُطلَب الميكروفون إلا عندما تضغط «تحدّث».';
-  }
 
   @override
   String get vmodelConsentConfirm => 'تنزيل';
@@ -25824,6 +25885,47 @@ class AppLocalizationsAr extends AppLocalizations {
   String get vmodelPaletteCommand => 'إعدادات الإدخال الصوتي';
 
   @override
+  String get vmodelLanguageTitle => 'اللغة التي تتحدث بها';
+
+  @override
+  String get vmodelLanguageBody =>
+      'لكل لغة نموذج كلام خاص بها، يُنزَّل بشكل منفصل عندما تطلب ذلك.';
+
+  @override
+  String vmodelLanguageAuto(String language) {
+    return 'مثل التطبيق: ⁨$language⁩';
+  }
+
+  @override
+  String vmodelLanguageAutoFallback(String language) {
+    return 'مثل التطبيق: لا يوجد نموذج كلام لـ ⁨$language⁩، لذا تُستخدم الإنجليزية';
+  }
+
+  @override
+  String vmodelLanguageNone(String language) {
+    return 'لا يوجد نموذج كلام لـ ⁨$language⁩: لم ينشر sherpa-onnx، المحرك غير المتصل الذي يستخدمه TaskFlow، نموذجاً متدفقاً لها بعد. اختر لغة أخرى للتحدث، أو اكتب.';
+  }
+
+  @override
+  String get vmodelLanguageLocked =>
+      'أكمل التنزيل أو ألغه قبل اختيار لغة أخرى.';
+
+  @override
+  String vmodelUnderstandsOne(String language) {
+    return 'يفهم هذا النموذج ⁨$language⁩.';
+  }
+
+  @override
+  String get vmodelUnderstandsMulti =>
+      'يفهم هذا النموذج العربية والصينية والإنجليزية والإندونيسية واليابانية والروسية والتايلاندية والفيتنامية. حجمه كبير لأنه يضمها كلها.';
+
+  @override
+  String vmodelConsentFor(
+      String language, String size, String host, String mirror) {
+    return 'سينزّل TaskFlow نموذج الكلام لـ ⁨$language⁩، بحجم ⁨$size⁩، من ⁨$host⁩ (أو من ⁨$mirror⁩ إذا تعذّر الوصول إليه). استخدم Wi-Fi إذا كانت بياناتك محدودة. بعد ذلك يُتعرَّف على الكلام على هذا الجهاز: لا يغادره الصوت أبداً ولا يُحفظ. لا يُطلب الميكروفون إلا عند الضغط على تحدّث.';
+  }
+
+  @override
   String get appblockLimitsTitle => 'ما يستطيعه حظر التطبيقات وما لا يستطيعه';
 
   @override
@@ -25853,7 +25955,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appblockPickerBody =>
-      'تُحظَر التطبيقات التي تشغّلها خلال جلسات التركيز ما دام الحظر مُشغَّلًا. لا يُحظَر شيء خارج الجلسة.';
+      'تُحظر التطبيقات التي تشغّلها أثناء جلسات التركيز، وخلال جدول الحظر إن ضبطته، ما دام الحظر مشغّلاً.';
 
   @override
   String get appblockPickerSearch => 'البحث في التطبيقات';
@@ -25880,12 +25982,62 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appblockPickerDone => 'تم';
 
   @override
-  String get appblockScreenTitle => 'محظور أثناء التركيز';
+  String get appblockScreenTitle => 'محظور الآن';
 
   @override
   String get appblockScreenBody =>
-      'هذا التطبيق في قائمتك أثناء جلسة التركيز. عُد إلى TaskFlow، أو افتحه من هناك باستثناء.';
+      'هذا التطبيق في قائمة الحظر لديك الآن. عد إلى TaskFlow، أو افتحه من هناك باستثناء مؤقت.';
 
   @override
   String get appblockScreenBack => 'العودة إلى TaskFlow';
+
+  @override
+  String get appblockScheduleTitle => 'الحظر حسب جدول';
+
+  @override
+  String get appblockScheduleBody =>
+      'احظر أيضاً التطبيقات الموجودة في قائمتك في هذه الأيام والساعات، دون جلسة تركيز. يجب تشغيل الحظر في الأعلى.';
+
+  @override
+  String get appblockScheduleToggle => 'استخدام الجدول';
+
+  @override
+  String get appblockScheduleDays => 'الأيام';
+
+  @override
+  String get appblockScheduleFrom => 'من';
+
+  @override
+  String get appblockScheduleUntil => 'حتى';
+
+  @override
+  String get appblockScheduleOvernight =>
+      'وقت النهاية قبل وقت البداية، لذا تمتد كل فترة بعد منتصف الليل إلى اليوم التالي.';
+
+  @override
+  String get appblockScheduleNoDays => 'اختر يوماً واحداً على الأقل.';
+
+  @override
+  String get appblockScheduleSame =>
+      'وقت البداية والنهاية متماثلان، لذا لا يحظر الجدول شيئاً.';
+
+  @override
+  String appblockScheduleNow(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'الجدول يعمل الآن حتى $timeString.';
+  }
+
+  @override
+  String appblockScheduleNext(String when) {
+    return 'الحظر المجدول التالي: ⁨$when⁩.';
+  }
+
+  @override
+  String get appblockScheduleLimit =>
+      'يعمل الحظر المجدول فقط أثناء تشغيل TaskFlow. خارج جلسة التركيز لا شيء يبقيه يعمل، لذا قد يغلقه Android، وعندها لا يُحظر شيء حتى تفتح TaskFlow مرة أخرى.';
+
+  @override
+  String get appblockScheduleLocked => 'يقفل الوضع الصارم الجدول أثناء الحظر.';
 }

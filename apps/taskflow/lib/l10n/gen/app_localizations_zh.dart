@@ -2765,6 +2765,26 @@ class AppLocalizationsZh extends AppLocalizations {
   String get projectsDueTomorrow => '明天';
 
   @override
+  String get projectsStartersTitle => '从模板开始';
+
+  @override
+  String get projectsStartersBody => '包含里程碑和带日期任务的现成计划。在创建任何内容之前，由你选择名称和开始日期。';
+
+  @override
+  String get projectsStarterUse => '使用';
+
+  @override
+  String projectsStarterUseLabel(String name) {
+    return '使用模板：$name';
+  }
+
+  @override
+  String get projectsStartersAll => '查看全部模板';
+
+  @override
+  String get projectsStartersFromTemplate => '改为从模板开始';
+
+  @override
   String get areasTitle => '领域';
 
   @override
@@ -14241,6 +14261,22 @@ class AppLocalizationsZh extends AppLocalizations {
       '数据 备份 恢复 导入 导出 文件 data backup restore import export file';
 
   @override
+  String get shubMoreTitle => '更多设置';
+
+  @override
+  String shubMoreBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '另有 $count 项设置，例如导出和数据库健康状况',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shubMoreBodyOpen => '显示在下方。再次点按可隐藏。';
+
+  @override
   String get appearTitle => '外观';
 
   @override
@@ -21411,6 +21447,33 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get tdashScheduleFocusStart => '专注';
+
+  @override
+  String tdashScheduleFocusStartLabel(String title) {
+    return '开始专注：$title';
+  }
+
+  @override
+  String tdashScheduleFocusUntil(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '专注至 $timeString';
+  }
+
+  @override
+  String get tdashScheduleFocusPaused => '专注已暂停';
+
+  @override
+  String tdashCalendarGridLabel(String day) {
+    return '本月的日期。已选日期：$day';
+  }
+
+  @override
+  String get tdashCalendarOpenDay => '在日历中打开所选日期。用方向键选择其他日期。';
+
+  @override
   String get studentTitle => '学生模式';
 
   @override
@@ -24090,15 +24153,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get vmodelDelete => '删除模型';
 
   @override
-  String get vmodelLanguageNote => '此模型只能识别英语。以后可能会支持其他语言。';
-
-  @override
   String get vmodelConsentTitle => '下载语音模型？';
-
-  @override
-  String vmodelConsentBody(String size) {
-    return 'TaskFlow 将从 Hugging Face 下载 $size。如果流量有限，请使用 Wi-Fi。之后语音会在本设备上识别：音频不会离开设备，也不会被保存。只有在你按下“说话”时才会请求麦克风权限。';
-  }
 
   @override
   String get vmodelConsentConfirm => '下载';
@@ -24135,6 +24190,45 @@ class AppLocalizationsZh extends AppLocalizations {
   String get vmodelPaletteCommand => '语音输入设置';
 
   @override
+  String get vmodelLanguageTitle => '你说的语言';
+
+  @override
+  String get vmodelLanguageBody => '每种语言都有自己的语音模型，在你需要时单独下载。';
+
+  @override
+  String vmodelLanguageAuto(String language) {
+    return '与应用相同：$language';
+  }
+
+  @override
+  String vmodelLanguageAutoFallback(String language) {
+    return '与应用相同：$language 没有语音模型，因此使用英语';
+  }
+
+  @override
+  String vmodelLanguageNone(String language) {
+    return '$language 没有语音模型：TaskFlow 使用的离线引擎 sherpa-onnx 目前还没有发布该语言的流式模型。请选择另一种说话语言，或直接输入。';
+  }
+
+  @override
+  String get vmodelLanguageLocked => '请先完成或取消下载，再选择其他语言。';
+
+  @override
+  String vmodelUnderstandsOne(String language) {
+    return '此模型可识别$language。';
+  }
+
+  @override
+  String get vmodelUnderstandsMulti =>
+      '此模型可识别阿拉伯语、中文、英语、印度尼西亚语、日语、俄语、泰语和越南语。它很大，因为包含了所有这些语言。';
+
+  @override
+  String vmodelConsentFor(
+      String language, String size, String host, String mirror) {
+    return 'TaskFlow 将从 $host 下载$language语音模型（$size）；如果无法访问，则从 $mirror 下载。如果流量有限，请使用 Wi-Fi。之后语音会在本设备上识别：音频从不离开设备，也从不保存。只有在你按下“说话”时才会请求麦克风权限。';
+  }
+
+  @override
   String get appblockLimitsTitle => '应用屏蔽能做什么、不能做什么';
 
   @override
@@ -24162,7 +24256,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appblockPickerTitle => '选择要屏蔽的应用';
 
   @override
-  String get appblockPickerBody => '开启的应用会在屏蔽开启时的专注时段中被屏蔽。专注时段之外不会屏蔽任何内容。';
+  String get appblockPickerBody =>
+      '你打开的应用会在专注时段内被屏蔽；如果设置了屏蔽时间表，在时间表内也会被屏蔽（屏蔽开关打开时）。';
 
   @override
   String get appblockPickerSearch => '搜索应用';
@@ -24188,12 +24283,58 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appblockPickerDone => '完成';
 
   @override
-  String get appblockScreenTitle => '专注期间已屏蔽';
+  String get appblockScreenTitle => '暂时被屏蔽';
 
   @override
-  String get appblockScreenBody =>
-      '专注时段进行期间，此应用在你的屏蔽列表中。请返回 TaskFlow，或在那里使用临时放行打开它。';
+  String get appblockScreenBody => '此应用目前在你的屏蔽列表中。返回 TaskFlow，或在那里使用临时放行打开它。';
 
   @override
   String get appblockScreenBack => '返回 TaskFlow';
+
+  @override
+  String get appblockScheduleTitle => '按时间表屏蔽';
+
+  @override
+  String get appblockScheduleBody => '在这些日期和时段也屏蔽列表中的应用，无需专注时段。上方的屏蔽开关必须打开。';
+
+  @override
+  String get appblockScheduleToggle => '使用时间表';
+
+  @override
+  String get appblockScheduleDays => '日期';
+
+  @override
+  String get appblockScheduleFrom => '开始';
+
+  @override
+  String get appblockScheduleUntil => '结束';
+
+  @override
+  String get appblockScheduleOvernight => '结束时间早于开始时间，因此每个时段会跨过午夜持续到第二天。';
+
+  @override
+  String get appblockScheduleNoDays => '请至少选择一天。';
+
+  @override
+  String get appblockScheduleSame => '开始和结束时间相同，因此时间表不会屏蔽任何内容。';
+
+  @override
+  String appblockScheduleNow(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '时间表正在生效，直到 $timeString。';
+  }
+
+  @override
+  String appblockScheduleNext(String when) {
+    return '下次按时间表屏蔽：$when。';
+  }
+
+  @override
+  String get appblockScheduleLimit =>
+      '按时间表屏蔽仅在 TaskFlow 运行时有效。在专注时段之外，没有任何机制让它保持运行，因此 Android 可能会关闭它，之后在你再次打开 TaskFlow 之前不会屏蔽任何内容。';
+
+  @override
+  String get appblockScheduleLocked => '时间表生效期间，严格模式会锁定它。';
 }

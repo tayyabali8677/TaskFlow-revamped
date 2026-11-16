@@ -12,6 +12,7 @@ import 'package:taskflow/src/features/settings/export/export_screen.dart';
 import 'package:taskflow/src/router/app_router.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../../support/settings_hub.dart';
 import '../../../support/pump_app.dart';
 
 Future<(GoRouter, AppHarness)> _open(
@@ -48,18 +49,11 @@ void main() {
 
   testWidgets('Settings has an Export row that opens it', (tester) async {
     final (router, h) = await _open(tester, '/settings');
+    // Export is one of the rows under More settings (P16-K5).
+    await openMoreSettings(tester);
     final row = find.text('Save a copy as JSON, a calendar file or '
         'spreadsheets');
-    await tester.scrollUntilVisible(
-      row,
-      200,
-      scrollable: find
-          .ancestor(
-            of: find.text('Search settings'),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
+    await revealInSettingsHub(tester, row);
     await tester.pump();
     await tester.tap(row);
     await h.settle();

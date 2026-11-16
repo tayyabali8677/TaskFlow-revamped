@@ -4,6 +4,8 @@
 /// here (P7-T37 only asks that the hub links to them).
 library;
 
+import 'dart:ui' show Tristate;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -29,6 +31,7 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../support/pump_app.dart';
+import '../../support/settings_hub.dart';
 import 'data_backup/harness.dart' show MemoryBackupStorage;
 
 Future<AppHarness> _pumpHub(
@@ -73,8 +76,26 @@ final Finder _searchField = find.descendant(
 String _location(AppHarness app) =>
     app.container.read(appRouterProvider).state.uri.path;
 
+/// The rows under More settings (P16-K5), closed until opened.
+const _moreRows = {
+  'Energy zones',
+  'Keyboard shortcuts',
+  'Export your data',
+  'Database health',
+  'Custom fields',
+  'People',
+  'Categories',
+};
+
+/// Opens More settings, scrolling the hub to its row first.
+Future<void> _openMore(AppHarness app) async {
+  await openMoreSettings(app.tester);
+  await app.settle();
+}
+
 Future<void> _tapRow(AppHarness app, String title) async {
   final tester = app.tester;
+  if (_moreRows.contains(title)) await _openMore(app);
   final finder = find.text(title).first;
   await tester.scrollUntilVisible(
     finder,
@@ -90,27 +111,80 @@ void main() {
     testWidgets('every section is a row under its heading', (tester) async {
       final app = await _pumpHub(tester);
       expect(find.byType(SettingsScreen), findsOneWidget);
+      // Up front: the rows most people need (P16-K5).
       for (final text in [
         'Appearance',
         'Theme, accent and text size',
         'Notifications',
         'Notification settings',
         'Reminders',
-        'Energy zones',
         'Sync',
         'Data and backup',
         'Backups and import',
         'Help topics',
-        'Keyboard shortcuts',
-        'Database health',
         'About',
         'About TaskFlow',
         'Version 0.1.0',
+        'More settings',
       ]) {
+        expect(find.text(text), findsWidgets, reason: text);
+      }
+      // The rarely used rows wait under More settings, closed by default.
+      for (final text in _moreRows) {
+        expect(find.text(text), findsNothing, reason: text);
+      }
+      await _openMore(app);
+      for (final text in _moreRows) {
+        await tester.scrollUntilVisible(
+          find.text(text).first,
+          120,
+          scrollable: find.byType(Scrollable).first,
+        );
         expect(find.text(text), findsWidgets, reason: text);
       }
       expect(
           app.container.read(appearanceProvider), AppearanceSettings.defaults);
+    });
+
+    testWidgets('More settings says how many rows it holds and opens them',
+        (tester) async {
+      final handle = tester.ensureSemantics();
+      final app = await _pumpHub(tester);
+      expect(
+        find.text('7 more settings, such as export and database health'),
+        findsOneWidget,
+      );
+      final row = find.byKey(const ValueKey('settings-more'));
+      expect(
+        tester.getSemantics(row).getSemanticsData().flagsCollection.isExpanded,
+        Tristate.isFalse,
+      );
+      await _openMore(app);
+      expect(find.text('Shown below. Tap again to hide them.'), findsOneWidget);
+      expect(
+        tester.getSemantics(row).getSemanticsData().flagsCollection.isExpanded,
+        Tristate.isTrue,
+      );
+      await tester.tap(row);
+      await app.settle();
+      expect(find.text('Database health'), findsNothing);
+      handle.dispose();
+    });
+
+    testWidgets('More settings stays open after visiting one of its rows',
+        (tester) async {
+      final app = await _pumpHub(tester);
+      await _tapRow(app, 'Database health');
+      expect(_location(app), '/settings/$databaseHealthPath');
+      app.container.read(appRouterProvider).go('/settings');
+      await app.settle();
+      await tester.scrollUntilVisible(
+        find.text('Database health'),
+        120,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('Database health'), findsOneWidget);
+      await app.dispose();
     });
 
     testWidgets('the Appearance row shows the current choices', (tester) async {
@@ -186,6 +260,10 @@ void main() {
       );
       expect(find.text('Help topics'), findsOneWidget);
       expect(find.text('Keyboard shortcuts'), findsNothing);
+      // Not under More settings either.
+      await _openMore(app);
+      expect(find.text('Energy zones'), findsOneWidget);
+      expect(find.text('Keyboard shortcuts'), findsNothing);
       await app.dispose();
     });
 
@@ -227,10 +305,17 @@ void main() {
       expect(find.text('Notification settings'), findsOneWidget);
       expect(find.text('Reminders'), findsOneWidget);
 
+      // Rows under the closed More settings are found too (P16-K5), and
+      // the More row itself is not a search result.
       await tester.enterText(_searchField, 'integrity');
       await app.settle();
       expect(find.text('Database health'), findsOneWidget);
       expect(find.text('Reminders'), findsNothing);
+      expect(find.byKey(const ValueKey('settings-more')), findsNothing);
+
+      await tester.enterText(_searchField, 'energy');
+      await app.settle();
+      expect(find.text('Energy zones'), findsOneWidget);
 
       await tester.enterText(_searchField, 'licences');
       await app.settle();

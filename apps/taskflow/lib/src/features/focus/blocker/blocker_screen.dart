@@ -10,12 +10,14 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../../di/providers.dart' show clockProvider;
 import '../../../l10n/l10n.dart';
 import '../../../shell/page_column.dart';
+import '../../tasks/form/form_labels.dart' show timePickerLabels, uses24Hour;
 import 'app_picker.dart';
 import 'blocker_controller.dart';
 import 'blocker_labels.dart';
@@ -95,6 +97,12 @@ class _BlockerScreenState extends ConsumerState<BlockerScreen> {
             ],
             _Status(state: s, controller: c),
             gap,
+            // Blocking on chosen days and hours (P16-K6); only where apps
+            // can be blocked.
+            if (s.caps.appBlocking) ...[
+              _Schedule(state: s, controller: c),
+              gap,
+            ],
             _FocusLock(state: s, controller: c),
             gap,
             _ListPanel(state: s, controller: c),
@@ -330,7 +338,7 @@ class _Status extends ConsumerWidget {
         : (!s.canEditList ? l10n.blockerStrictLocked : null);
     final strictReason = !s.caps.strictMode
         ? l10n.blockerStrictUnavailable
-        : (s.strict && s.sessionActive ? l10n.blockerStrictOffLocked : null);
+        : (s.strict && s.periodActive ? l10n.blockerStrictOffLocked : null);
     return _Panel(
       title: l10n.blockerStatusTitle,
       panelKey: const ValueKey('blocker-status'),
@@ -378,6 +386,192 @@ class _Status extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Block on a schedule (P16-K6): the switch, the days, the two times, what
+/// the schedule is doing now, and the honest limit.
+class _Schedule extends ConsumerWidget {
+  const _Schedule({required this.state, required this.controller});
+
+  final BlockerState state;
+  final BlockerController controller;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final secondary = TfColorSet.of(context).textSecondary;
+    final material = MaterialLocalizations.of(context);
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final s = state;
+    final plan = s.schedule;
+    final locked = !s.canEditList;
+    final reason = locked ? l10n.appblockScheduleLocked : null;
+    void set(BlockSchedule next) {
+      if (!locked) controller.setSchedule(next);
+    }
+
+    // The days in the locale's week order (MaterialLocalizations: 0 is
+    // Sunday), named by the locale's short weekday.
+    final first = material.firstDayOfWeekIndex;
+    final days = [
+      for (var i = 0; i < 7; i++) ((first + i) % 7 == 0 ? 7 : (first + i) % 7),
+    ];
+    // 2026-11-16 is a Monday: day d is 2026-11-(15 + d).
+    String dayName(int d) =>
+        DateFormat.E(locale).format(DateTime(2026, 11, 15 + d));
+
+    final now = ref.watch(clockProvider)();
+    String clock(DateTime t) =>
+        material.formatTimeOfDay(TimeOfDay.fromDateTime(t));
+    String? line;
+    if (plan.enabled && plan.isUsable) {
+      final end = plan.endOfWindow(now);
+      final next = plan.nextChange(now);
+      if (end != null) {
+        line = l10n.appblockScheduleNow(end);
+      } else if (next != null) {
+        final when = '${dayName(next.weekday)} ${clock(next)}';
+        line = l10n.appblockScheduleNext(when);
+      }
+    }
+
+    return _Panel(
+      title: l10n.appblockScheduleTitle,
+      panelKey: const ValueKey('blocker-schedule'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l10n.appblockScheduleBody,
+            style: text.bodyMedium?.copyWith(color: secondary),
+          ),
+          const SizedBox(height: TfSpacing.s3),
+          TfToggle(
+            key: const ValueKey('blocker-schedule-toggle'),
+            value: plan.enabled,
+            label: l10n.appblockScheduleToggle,
+            disabledReason: reason,
+            onChanged: locked ? null : (on) => set(plan.copyWith(enabled: on)),
+          ),
+          if (plan.enabled) ...[
+            const SizedBox(height: TfSpacing.s3),
+            Text(l10n.appblockScheduleDays, style: text.labelLarge),
+            const SizedBox(height: TfSpacing.s2),
+            Wrap(
+              spacing: TfSpacing.s2,
+              runSpacing: TfSpacing.s2,
+              children: [
+                for (final d in days)
+                  TfChip.selectable(
+                    key: ValueKey('blocker-schedule-day-$d'),
+                    label: dayName(d),
+                    selected: plan.weekdays.contains(d),
+                    disabledReason: reason,
+                    onSelectedChanged: (on) => set(plan.copyWith(
+                      weekdays: on
+                          ? {...plan.weekdays, d}
+                          : ({...plan.weekdays}..remove(d)),
+                    )),
+                  ),
+              ],
+            ),
+            const SizedBox(height: TfSpacing.s3),
+            Wrap(
+              spacing: TfSpacing.s3,
+              runSpacing: TfSpacing.s3,
+              children: [
+                for (final (key, label, value, isStart) in [
+                  (
+                    'blocker-schedule-start',
+                    l10n.appblockScheduleFrom,
+                    plan.startMinute,
+                    true
+                  ),
+                  (
+                    'blocker-schedule-end',
+                    l10n.appblockScheduleUntil,
+                    plan.endMinute,
+                    false
+                  ),
+                ])
+                  SizedBox(
+                    width: 220,
+                    child: TfFormField(
+                      label: label,
+                      child: TfTimeField(
+                        key: ValueKey(key),
+                        value: value,
+                        semanticLabel: label,
+                        labels: timePickerLabels(context),
+                        is24Hour: uses24Hour(context),
+                        disabledReason: reason,
+                        reserveErrorSpace: false,
+                        onChanged: locked
+                            ? null
+                            : (m) {
+                                if (m == null) return;
+                                set(isStart
+                                    ? plan.copyWith(startMinute: m)
+                                    : plan.copyWith(endMinute: m));
+                              },
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            if (plan.weekdays.isEmpty)
+              _Note(
+                  keyName: 'blocker-schedule-no-days',
+                  text: l10n.appblockScheduleNoDays),
+            if (plan.startMinute == plan.endMinute)
+              _Note(
+                  keyName: 'blocker-schedule-same',
+                  text: l10n.appblockScheduleSame)
+            else if (plan.overnight)
+              _Note(
+                  keyName: 'blocker-schedule-overnight',
+                  text: l10n.appblockScheduleOvernight),
+            if (line != null)
+              Padding(
+                padding: const EdgeInsets.only(top: TfSpacing.s3),
+                child: Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    line,
+                    key: const ValueKey('blocker-schedule-line'),
+                    style: text.bodyLarge,
+                  ),
+                ),
+              ),
+          ],
+          const SizedBox(height: TfSpacing.s3),
+          Text(
+            l10n.appblockScheduleLimit,
+            key: const ValueKey('blocker-schedule-limit'),
+            style: text.bodyMedium?.copyWith(color: secondary),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Note extends StatelessWidget {
+  const _Note({required this.keyName, required this.text});
+
+  final String keyName;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: TfSpacing.s2),
+        child: Text(
+          text,
+          key: ValueKey(keyName),
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+      );
 }
 
 class _FocusLock extends StatelessWidget {
@@ -659,7 +853,7 @@ class _Override extends ConsumerWidget {
     final material = MaterialLocalizations.of(context);
     final reason = s.canOverride
         ? null
-        : (s.strict && s.sessionActive
+        : (s.strict && s.periodActive
             ? l10n.blockerOverrideStrict
             : l10n.blockerOverrideNeedsBlocking);
 

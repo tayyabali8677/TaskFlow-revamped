@@ -29,11 +29,11 @@ Each theme has a signal colour (Grove's tangerine, Etch's ember) used only for a
 
 ## Capture
 
-Quick capture adds a task in one line. Press Ctrl+N on Windows, or use the add button on Android. The line is read as you type and shown as chips you can correct:
+Quick capture adds a task in one line. Press Ctrl+N on Windows, or use the add button on Android. Opened from Today, the task starts due today; opened from a project's page, it starts in that project. Both show as chips you can change, and a date you type or pick wins. The line is read as you type and shown as chips you can correct:
 
 - `#category`, `@tag`, `+project`, `!priority` or `p1` to `p5`, dates (including ISO dates), durations like `30m`, and English words such as "tomorrow" or "friday".
 - Capture parsing is English first. Words like "mañana" or "明天" are not understood as dates and stay in the title. The structured symbols work next to text in any language.
-- **Voice input (Android):** off until you turn it on in Settings, Voice input. It needs a speech model of about 42 MB that is downloaded once, when you press Download and agree (from Hugging Face, or its mirror). After that it works offline: press Speak in quick capture, talk, check the text, then use it; the task is saved only when you press Add. The model understands English only. Audio stays on the phone and is never saved; the microphone is asked for only when you first press Speak. You can delete the model from the same page. On Windows voice input is not available in this build. Recognition has not yet been checked on a real phone.
+- **Voice input (Android):** off until you turn it on in Settings, More settings, Voice input. It needs a speech model that is downloaded once, when you press Download and agree; the question names the language, the size and the host (huggingface.co, or its mirror hf-mirror.com). After that it works offline: press Speak in quick capture, talk, check the text, then use it; the task is saved only when you press Add. Each language has its own model: English (about 42 MB), Chinese (about 24 MB), Spanish (about 149 MB) and Arabic (about 323 MB; it also understands English, Chinese, Indonesian, Japanese, Russian, Thai and Vietnamese). **Language you speak** follows the app's language unless you choose one. There is no Urdu model: the offline engine TaskFlow uses has none yet, so in Urdu English is used unless you choose another language, and the page says so. Audio stays on the phone and is never saved; the microphone is asked for only when you first press Speak. You can delete the model from the same page. On Windows voice input is not available in this build. Recognition has not yet been checked on a real phone.
 
 The full task form starts a new task from the project and priority you used last (for this app session), unless the place you opened it from already chose them, such as a project page.
 
@@ -44,6 +44,8 @@ New tasks without a project go to the **Inbox**, where you triage them (assign, 
 Today shows what is due or planned for today, overdue items, habits and the routine card, and a dashboard of widgets you can configure. Student mode, if enabled in onboarding or settings, adds subjects, assignments and exams.
 
 At the top is one lead card: the number of tasks left today inside a ring with one segment per item (filled as you finish them), the next timed item, and a few quiet counts (overdue, done, focus minutes, planned). Around the task list sit panels: today's schedule (tasks with a due time, planned time blocks and focus sessions, with a line for now), a focus timer you can start and pause from Today (the same session as on the Focus screen), the month with a mark on each day that has something due, today's habits with their last seven days as dots, projects with a progress bar each, and this month's money (net, income, spending, and what was spent against the month's budget, for example "Rs 500.00 of Rs 4,000.00 budgeted, 12% used"; only while the Money module is on). Panels of a module you hide disappear with it.
+
+**Schedule and month.** The line for now moves on by itself each minute (with reduced motion turned on in the system it stays where it was drawn until Today is opened again). A planned time block is your plan for a focus session: until the block has ended it has a **Focus** button that starts a session on its task, and the running session shows on the schedule until it is due to end. In the month, tap or click a day to open it in Calendar; with a keyboard, Tab to the month, choose a day with the arrow keys (Home and End for the first and last day) and press Enter; a screen reader hears the chosen day and can step it and open it.
 
 **Layouts.** Choose how much Today shows with **Layout** at the top of Today, or in Settings, Appearance, Today layout:
 
@@ -58,7 +60,7 @@ The choice is kept on this device only. Trying a preset never changes your Custo
 
 ## Projects, areas and tags
 
-Projects group tasks and can belong to an area (a long-running part of life such as Health or Work). Tags cut across both. Each has its own list screen. Deleting offers an undo that refuses to run if anything changed since, so it cannot restore something into a deleted parent.
+Projects group tasks and can belong to an area (a long-running part of life such as Health or Work). Your first project can start from a template: the empty Projects screen lists the built-in project templates (Product Launch, Event Planning, Moving Home, Course or Exam, Job Search), and the new-project form has **Start from a template instead** until you type. **Use** shows the milestones and tasks it would create and asks for a name and a start date; nothing is created until you press Create. Tags cut across both. Each has its own list screen. Deleting offers an undo that refuses to run if anything changed since, so it cannot restore something into a deleted parent.
 
 ## Tasks and their views
 
@@ -82,7 +84,7 @@ Calendar has week and month views. Daily plan lets you place tasks into time blo
 
 The Focus hub runs a timer tied to a task. It has history and statistics, a floating bar that stays visible, ambient sound, and a distraction blocker. On Android a running session uses a foreground service, which has never run on a device.
 
-**Distraction blocker (Android).** Off until you turn it on. Choose apps from the list of apps on your phone (or type a package name), then allow two things in the system settings when the screen asks: Usage access (to see which app is open) and Display over other apps (to cover it). While a focus session runs, TaskFlow looks about once a second at the app in front; if it is on your list, a notice covers it with a button back to TaskFlow. What it cannot do, said on the screen too: a blocked app may show for a moment first; it only works while TaskFlow is running (the focus timer keeps it running); websites are not blocked; it is a nudge, so you can always end the session, use an override (5 or 15 minutes, or once) or take the permissions away. Strict mode locks the list and the overrides during a session. On Windows nothing is blocked and the screen says so; the focus lock (asking before you leave a session) works everywhere. App blocking has not yet been checked on a real phone.
+**Distraction blocker (Android).** Off until you turn it on. Choose apps from the list of apps on your phone (or type a package name), then allow two things in the system settings when the screen asks: Usage access (to see which app is open) and Display over other apps (to cover it). While a focus session runs, TaskFlow looks about once a second at the app in front; if it is on your list, a notice covers it with a button back to TaskFlow. What it cannot do, said on the screen too: a blocked app may show for a moment first; it only works while TaskFlow is running (the focus timer keeps it running); websites are not blocked; it is a nudge, so you can always end the session, use an override (5 or 15 minutes, or once) or take the permissions away. Strict mode locks the list and the overrides during a session. **Block on a schedule** (off until you turn it on) blocks the same apps on the days and hours you choose, without a focus session, for example weekdays 9:00 to 17:00; an end before the start runs past midnight. It needs the blocker switched on, and it has the same limit, said plainly on the screen: it only works while TaskFlow is running, and outside a focus session nothing keeps TaskFlow running, so Android may close it and then nothing is blocked until you open TaskFlow again. Strict mode also holds the list and the schedule while a scheduled window blocks. On Windows nothing is blocked and the screen says so; the focus lock (asking before you leave a session) works everywhere. App blocking has not yet been checked on a real phone.
 
 ## Habits, routine and wellness
 
@@ -110,6 +112,10 @@ Settings, Sync. One device starts a group and shows a **pairing code**; the othe
 - **Android:** the same Wi-Fi network only.
 
 Merging works per field, so edits to different fields of one task on two devices both survive. This is proven by simulation and by tests on real SQLite files, **not yet on real devices**; a three-device run is on the owner's list.
+
+## Settings
+
+Settings shows the choices most people need first: appearance and language, notifications and reminders, sync, data and backup, modules, help and About. The rest is under **More settings** at the end (energy zones, export, database health, custom fields, people, categories, keyboard shortcuts, and voice input on Android); it stays open while you use the app once you open it. The search box finds every setting, whether More settings is open or not.
 
 ## Backup and restore
 
@@ -139,6 +145,6 @@ On Windows press Ctrl+/ for the full list, grouped by context (global, list, edi
 
 - Parts of the newer screens: the Logbook has no date range, category filter, export or reopen; the daily note opens today's note only (no stepping through days); saved views cannot be reordered, given an icon or pinned to the navigation, and they are not synced or backed up; the Schedule always covers the next 30 days; Finance trends cannot drill into uncategorised spending.
 - The optional game-style Hero theme (planned for later).
-- Voice input in any language other than English, and voice input on Windows. Website blocking, and app blocking on Windows.
+- Voice input in Urdu (no offline model exists yet), and voice input on Windows. Website blocking, and app blocking on Windows.
 - Importing the old app's data is available but the old app has no real data, and no further work goes into it.
 - Custom shortcut bindings, pinyin sorting for Chinese, translated capture words, and a web version.

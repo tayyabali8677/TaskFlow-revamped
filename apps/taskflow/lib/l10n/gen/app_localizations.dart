@@ -4587,6 +4587,42 @@ abstract class AppLocalizations {
   /// **'Tomorrow'**
   String get projectsDueTomorrow;
 
+  /// Heading of the built-in project templates offered on the empty Projects screen and from the new-project form.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from a template'**
+  String get projectsStartersTitle;
+
+  /// No description provided for @projectsStartersBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A ready plan with milestones and dated tasks. You choose the name and the start date before anything is created.'**
+  String get projectsStartersBody;
+
+  /// Button beside a starter project template: opens the dialog that asks for the name and the start date.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get projectsStarterUse;
+
+  /// Spoken name of the Use button. name is the template name.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the {name} template'**
+  String projectsStarterUseLabel(String name);
+
+  /// No description provided for @projectsStartersAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all templates'**
+  String get projectsStartersAll;
+
+  /// Link at the top of the new-project form, shown until something is typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from a template instead'**
+  String get projectsStartersFromTemplate;
+
   /// No description provided for @areasTitle.
   ///
   /// In en, this message translates to:
@@ -22898,6 +22934,24 @@ abstract class AppLocalizations {
   /// **'data backup restore import export file'**
   String get shubKeywordsData;
 
+  /// Row at the end of the Settings hub that opens the rarely used settings.
+  ///
+  /// In en, this message translates to:
+  /// **'More settings'**
+  String get shubMoreTitle;
+
+  /// Second line of the closed More settings row: how many rows it holds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 more setting, such as export and database health} other{{count} more settings, such as export and database health}}'**
+  String shubMoreBody(int count);
+
+  /// Second line of the open More settings row.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown below. Tap again to hide them.'**
+  String get shubMoreBodyOpen;
+
   /// No description provided for @appearTitle.
   ///
   /// In en, this message translates to:
@@ -34361,6 +34415,42 @@ abstract class AppLocalizations {
   /// **'{level}. {xp}'**
   String tdashLevelSemantics(String level, String xp);
 
+  /// Button on a planned block of the Today schedule: starts a focus session on its task.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get tdashScheduleFocusStart;
+
+  /// Spoken name of the Focus button on a planned block. title is the task title.
+  ///
+  /// In en, this message translates to:
+  /// **'Start focus on {title}'**
+  String tdashScheduleFocusStartLabel(String title);
+
+  /// The running focus session on the Today schedule, with its planned end.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus until {time}'**
+  String tdashScheduleFocusUntil(DateTime time);
+
+  /// The paused focus session on the Today schedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus paused'**
+  String get tdashScheduleFocusPaused;
+
+  /// Spoken name of the mini calendar on Today. day is the chosen day with what is planned on it.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of this month. Chosen day: {day}'**
+  String tdashCalendarGridLabel(String day);
+
+  /// Hint of the mini calendar on Today.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the chosen day in Calendar. Arrow keys choose another day.'**
+  String get tdashCalendarOpenDay;
+
   /// No description provided for @studentTitle.
   ///
   /// In en, this message translates to:
@@ -38696,23 +38786,11 @@ abstract class AppLocalizations {
   /// **'Delete the model'**
   String get vmodelDelete;
 
-  /// No description provided for @vmodelLanguageNote.
-  ///
-  /// In en, this message translates to:
-  /// **'This model understands English only. Other languages may come later.'**
-  String get vmodelLanguageNote;
-
   /// No description provided for @vmodelConsentTitle.
   ///
   /// In en, this message translates to:
   /// **'Download the speech model?'**
   String get vmodelConsentTitle;
-
-  /// Consent before the model download; the size is already written.
-  ///
-  /// In en, this message translates to:
-  /// **'TaskFlow will download {size} from Hugging Face. Use Wi-Fi if your data is limited. After that, speech is recognised on this device: audio never leaves it and is never saved. The microphone is asked for only when you press Speak.'**
-  String vmodelConsentBody(String size);
 
   /// No description provided for @vmodelConsentConfirm.
   ///
@@ -38780,6 +38858,61 @@ abstract class AppLocalizations {
   /// **'Voice input settings'**
   String get vmodelPaletteCommand;
 
+  /// No description provided for @vmodelLanguageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language you speak'**
+  String get vmodelLanguageTitle;
+
+  /// No description provided for @vmodelLanguageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Each language has its own speech model, downloaded separately when you ask.'**
+  String get vmodelLanguageBody;
+
+  /// Option of the speech language picker that follows the app language. language is its name in that language.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the app: {language}'**
+  String vmodelLanguageAuto(String language);
+
+  /// Option of the speech language picker when the app language has no model.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the app: {language} has no speech model, so English is used'**
+  String vmodelLanguageAutoFallback(String language);
+
+  /// Plain statement shown for a language without a speech model (Urdu). language is its name.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no speech model for {language}: sherpa-onnx, the offline engine TaskFlow uses, publishes no streaming model for it yet. Choose another language to speak, or type.'**
+  String vmodelLanguageNone(String language);
+
+  /// No description provided for @vmodelLanguageLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish or cancel the download before you choose another language.'**
+  String get vmodelLanguageLocked;
+
+  /// Under the speech model. language is the name of the language.
+  ///
+  /// In en, this message translates to:
+  /// **'This model understands {language}.'**
+  String vmodelUnderstandsOne(String language);
+
+  /// Under the Arabic speech model, which is multilingual.
+  ///
+  /// In en, this message translates to:
+  /// **'This model understands Arabic, Chinese, English, Indonesian, Japanese, Russian, Thai and Vietnamese. It is large because it holds them all.'**
+  String get vmodelUnderstandsMulti;
+
+  /// Body of the download consent dialog. language is the model language, size like 41.6 MB, host and mirror are web host names.
+  ///
+  /// In en, this message translates to:
+  /// **'TaskFlow will download the {language} speech model, {size}, from {host} (or from {mirror} if that cannot be reached). Use Wi-Fi if your data is limited. After that, speech is recognised on this device: audio never leaves it and is never saved. The microphone is asked for only when you press Speak.'**
+  String vmodelConsentFor(
+      String language, String size, String host, String mirror);
+
   /// No description provided for @appblockLimitsTitle.
   ///
   /// In en, this message translates to:
@@ -38831,7 +38964,7 @@ abstract class AppLocalizations {
   /// No description provided for @appblockPickerBody.
   ///
   /// In en, this message translates to:
-  /// **'Apps you switch on are blocked during focus sessions while blocking is on. Nothing is blocked outside a session.'**
+  /// **'Apps you switch on are blocked during focus sessions, and during your blocking schedule if you set one, while blocking is on.'**
   String get appblockPickerBody;
 
   /// No description provided for @appblockPickerSearch.
@@ -38879,13 +39012,13 @@ abstract class AppLocalizations {
   /// No description provided for @appblockScreenTitle.
   ///
   /// In en, this message translates to:
-  /// **'Blocked during focus'**
+  /// **'Blocked for now'**
   String get appblockScreenTitle;
 
   /// No description provided for @appblockScreenBody.
   ///
   /// In en, this message translates to:
-  /// **'This app is on your list while a focus session runs. Go back to TaskFlow, or open it there with an override.'**
+  /// **'This app is on your blocking list right now. Go back to TaskFlow, or open it there with an override.'**
   String get appblockScreenBody;
 
   /// No description provided for @appblockScreenBack.
@@ -38893,6 +39026,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to TaskFlow'**
   String get appblockScreenBack;
+
+  /// Heading of the blocker panel for blocking on chosen days and hours without a focus session.
+  ///
+  /// In en, this message translates to:
+  /// **'Block on a schedule'**
+  String get appblockScheduleTitle;
+
+  /// No description provided for @appblockScheduleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Also block the apps on your list on these days and hours, without a focus session. Blocking must be switched on above.'**
+  String get appblockScheduleBody;
+
+  /// No description provided for @appblockScheduleToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the schedule'**
+  String get appblockScheduleToggle;
+
+  /// Label of the weekday chips of the blocking schedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get appblockScheduleDays;
+
+  /// Label of the start time field of the blocking schedule.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get appblockScheduleFrom;
+
+  /// Label of the end time field of the blocking schedule. An end before the start means the next day.
+  ///
+  /// In en, this message translates to:
+  /// **'Until'**
+  String get appblockScheduleUntil;
+
+  /// No description provided for @appblockScheduleOvernight.
+  ///
+  /// In en, this message translates to:
+  /// **'The end is before the start, so each window runs past midnight into the next day.'**
+  String get appblockScheduleOvernight;
+
+  /// No description provided for @appblockScheduleNoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one day.'**
+  String get appblockScheduleNoDays;
+
+  /// No description provided for @appblockScheduleSame.
+  ///
+  /// In en, this message translates to:
+  /// **'The start and the end are the same time, so the schedule blocks nothing.'**
+  String get appblockScheduleSame;
+
+  /// Status line under the blocker switch while the blocking schedule holds.
+  ///
+  /// In en, this message translates to:
+  /// **'The schedule is on now, until {time}.'**
+  String appblockScheduleNow(DateTime time);
+
+  /// Status line under the blocker switch when the schedule is on but not now. when is a weekday and a time, such as Monday 9:00 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'Next scheduled block: {when}.'**
+  String appblockScheduleNext(String when);
+
+  /// Honest limit of scheduled blocking, shown in the schedule panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled blocking works only while TaskFlow is running. Outside a focus session nothing keeps it running, so Android may close it, and then nothing is blocked until you open TaskFlow again.'**
+  String get appblockScheduleLimit;
+
+  /// No description provided for @appblockScheduleLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Strict mode holds the schedule while it blocks.'**
+  String get appblockScheduleLocked;
 }
 
 class _AppLocalizationsDelegate

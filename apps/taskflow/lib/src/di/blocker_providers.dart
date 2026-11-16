@@ -18,3 +18,9 @@ final blockerPlatformProvider = Provider<BlockerPlatform>((ref) {
   ref.onDispose(() => unawaited(platform.stopEnforcing()));
   return platform;
 });
+
+/// Starts the one-shot timer that wakes the blocker at its schedule's next
+/// start or end (P16-K6). Tests replace it to fire it by hand.
+typedef BlockerTimer = Timer Function(Duration wait, void Function() fire);
+
+final blockerScheduleTimerProvider = Provider<BlockerTimer>((ref) => Timer.new);

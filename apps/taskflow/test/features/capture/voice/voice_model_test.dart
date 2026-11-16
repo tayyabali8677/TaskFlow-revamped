@@ -33,6 +33,7 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../../support/settings_hub.dart';
 import '../../../support/pump_app.dart';
 
 /// A two-file model served by a local server.
@@ -410,12 +411,19 @@ void main() {
       expect(toggle.value, isFalse);
       expect(find.text('Not downloaded.'), findsOneWidget);
       expect(find.text('Download the model (41.6 MB)'), findsOneWidget);
-      expect(find.textContaining('English only'), findsOneWidget);
+      // The model's language is said (P16-K7: one model per language).
+      expect(find.text('This model understands English.'), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('vmodel-download')));
       await tester.pumpAndSettle();
       expect(find.text('Download the speech model?'), findsOneWidget);
-      expect(find.textContaining('41.6 MB from Hugging Face'), findsOneWidget);
+      // The consent names the language, the size and the host (P16-K7).
+      expect(
+        find.textContaining(
+            'download the English speech model, 41.6 MB, from huggingface.co '
+            '(or from hf-mirror.com'),
+        findsOneWidget,
+      );
       expect(find.textContaining('never saved'), findsWidgets);
       // Not now: nothing is fetched.
       await tester.tap(find.text('Not now'));
@@ -586,10 +594,11 @@ void main() {
         ],
       );
       await app.settle();
+      // Voice input is one of the rows under More settings (P16-K5).
+      await openMoreSettings(tester);
       final row = find.text('Speak tasks into quick capture, recognised on '
           'this device');
-      await tester.scrollUntilVisible(row, 200,
-          scrollable: find.byType(Scrollable).first);
+      await revealInSettingsHub(tester, row);
       await tester.tap(row);
       await app.settle();
       await tester.pumpAndSettle();
