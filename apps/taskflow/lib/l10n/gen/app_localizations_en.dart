@@ -6537,6 +6537,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get habitsFormCreate => 'Add habit';
 
   @override
+  String get habitsFormMoreShow => 'More options';
+
+  @override
+  String get habitsFormMoreHide => 'Fewer options';
+
+  @override
   String get habitsFormSave => 'Save';
 
   @override
@@ -8774,6 +8780,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goalsFormCreate => 'Create goal';
+
+  @override
+  String get goalsFormMoreShow => 'More options';
+
+  @override
+  String get goalsFormMoreHide => 'Fewer options';
 
   @override
   String get goalsFormSave => 'Save';

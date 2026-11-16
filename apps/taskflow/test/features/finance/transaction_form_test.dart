@@ -13,6 +13,7 @@ import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/features/finance/transaction_form/amount_keypad.dart';
 import 'package:taskflow/src/features/finance/transaction_form/transaction_draft.dart';
 import 'package:taskflow/src/features/finance/transaction_form/transaction_form.dart';
+import 'package:taskflow/src/features/finance/transaction_form/transaction_form_providers.dart';
 import 'package:taskflow/src/features/settings/data_backup/file_gateway.dart'
     as gateway;
 import 'package:tf_data/tf_data.dart';
@@ -187,6 +188,67 @@ Future<void> _seedWorld(FinanceSeed s) async {
 }
 
 void main() {
+  group('smart defaults (P13-T01)', () {
+    late String bank;
+    late String fuel;
+
+    Future<void> world(FinanceSeed s) async {
+      await _seedWorld(s);
+      bank = (await s.account('Bank', opening: 0)).id;
+      fuel = (await s.category('Fuel 2')).id;
+    }
+
+    testWidgets('a new entry starts from the last account and category',
+        (tester) async {
+      await _open(tester, seed: world, openForm: false);
+      _h.container.read(moneyFormMemoryProvider)
+        ..accountId = bank
+        ..categoryByType[EntryType.expense] = fuel;
+      await tester.tap(find.text('open form'));
+      await _pump(tester);
+      await _typeAmount(tester, '12');
+      await _tapButton(tester, 'Save');
+      final row = (await _all()).single;
+      expect(row.accountId, bank);
+      expect(row.categoryId, fuel);
+      await unmount(tester);
+    });
+
+    testWidgets('saving a new entry is remembered; untouched form is clean',
+        (tester) async {
+      await _open(tester, seed: world);
+      await _typeAmount(tester, '5');
+      await _pick(tester, 'Category', 'Fuel 2');
+      await _tapButton(tester, 'Save');
+      final memory = _h.container.read(moneyFormMemoryProvider);
+      expect(memory.categoryByType[EntryType.expense], fuel);
+      expect(memory.accountId, (await _all()).single.accountId);
+      // Opening again and closing untouched asks nothing: a default is not
+      // an edit.
+      await tester.tap(find.text('open form'));
+      await _pump(tester);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await _pump(tester);
+      expect(find.text('Save'), findsNothing);
+      await unmount(tester);
+    });
+
+    testWidgets('a remembered category that is gone is never used',
+        (tester) async {
+      await _open(tester, seed: world, openForm: false);
+      _h.container
+          .read(moneyFormMemoryProvider)
+          .categoryByType[EntryType.expense] = 'gone-category';
+      await tester.tap(find.text('open form'));
+      await _pump(tester);
+      await _typeAmount(tester, '12');
+      await _tapButton(tester, 'Save');
+      expect(await _all(), isEmpty);
+      expect(find.text('Choose a category.'), findsOneWidget);
+      await unmount(tester);
+    });
+  });
+
   group('entering on a keyboard (Windows)', () {
     testWidgets('type an amount, pick a category, save', (tester) async {
       await _open(tester, seed: _seedWorld);

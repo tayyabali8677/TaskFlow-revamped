@@ -430,6 +430,31 @@ void main() {
   });
 
   group('the form', () {
+    testWidgets('shows the few fields first, the rest under More options',
+        (tester) async {
+      // P13-T01: nothing is removed, only the first view is simpler.
+      await _open(tester, seed: (repo) => _seedRead(repo));
+      await tester.tap(find.text('Add habit').first);
+      await tester.pumpAndSettle();
+      for (final shown in ['Name', 'Repeat on', 'Reminder time']) {
+        expect(find.textContaining(shown, findRichText: true), findsOneWidget,
+            reason: shown);
+      }
+      for (final later in ['Description', 'Colour', 'Icon', 'Shields']) {
+        expect(find.textContaining(later, findRichText: true), findsNothing,
+            reason: later);
+      }
+      await tester.ensureVisible(find.byKey(const ValueKey('habit-more')));
+      await tester.tap(find.byKey(const ValueKey('habit-more')));
+      await tester.pumpAndSettle();
+      for (final later in ['Description', 'Colour', 'Icon']) {
+        expect(find.textContaining(later, findRichText: true), findsOneWidget,
+            reason: later);
+      }
+      expect(find.text('Fewer options'), findsOneWidget);
+      await _unmount(tester);
+    });
+
     testWidgets('adds a habit from the header', (tester) async {
       final h = await _open(tester, seed: (repo) => _seedRead(repo));
       await tester.tap(find.text('Add habit').first);

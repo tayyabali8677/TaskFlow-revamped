@@ -10152,6 +10152,18 @@ abstract class AppLocalizations {
   /// **'Add habit'**
   String get habitsFormCreate;
 
+  /// No description provided for @habitsFormMoreShow.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get habitsFormMoreShow;
+
+  /// No description provided for @habitsFormMoreHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer options'**
+  String get habitsFormMoreHide;
+
   /// No description provided for @habitsFormSave.
   ///
   /// In en, this message translates to:
@@ -13577,6 +13589,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create goal'**
   String get goalsFormCreate;
+
+  /// No description provided for @goalsFormMoreShow.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get goalsFormMoreShow;
+
+  /// No description provided for @goalsFormMoreHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer options'**
+  String get goalsFormMoreHide;
 
   /// No description provided for @goalsFormSave.
   ///

@@ -134,7 +134,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
   late final String _initialDescription;
   late final EntryType _initialType;
   late String? _initialAccount;
-  late final String? _initialCategory;
+  late String? _initialCategory;
   late final LocalDate _initialDate;
 
   bool get _editing => _original != null;
@@ -149,7 +149,10 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
     _type =
         source == null ? EntryType.expense : EntryType.fromDb(source.entryType);
     _accountId = source?.accountId ?? widget.accountId;
-    _categoryId = source?.categoryId;
+    _categoryId = source?.categoryId ??
+        (widget.accountId == null
+            ? ref.read(moneyFormMemoryProvider).categoryByType[_type]
+            : null);
     _date = edit?.date ?? today;
     _amount = TextEditingController(
       text: source == null
@@ -342,6 +345,11 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
         });
         return false;
       case WriteDone<SavedTransaction>(:final value):
+        if (original == null) {
+          final memory = ref.read(moneyFormMemoryProvider)
+            ..accountId = _accountId;
+          memory.categoryByType[_type] = _categoryId!;
+        }
         await _attachStaged(value.row.id, scope);
         if (!mounted) return true;
         if (another) {
@@ -412,7 +420,11 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
         selectable,
         ref.read(selectedCurrencyProvider),
       );
-      _accountId = (preferred.isNotEmpty ? preferred : selectable).first.id;
+      // The account used last, while it is still there (P13-T01).
+      final remembered = ref.read(moneyFormMemoryProvider).accountId;
+      _accountId = selectable.any((a) => a.id == remembered)
+          ? remembered
+          : (preferred.isNotEmpty ? preferred : selectable).first.id;
       // Choosing the default is not an edit: closing the form untouched must
       // not ask whether to discard.
       _initialAccount = _accountId;
@@ -464,6 +476,16 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
         ? categories?.where((c) => c.kind == 'income')
         : categories?.where((c) => c.kind == 'expense');
     final categoryList = kindOptions?.toList() ?? const <FinanceCategoryRow>[];
+    // A remembered category that is gone (or of the other kind) is dropped
+    // before anyone sees it, so it never rides along unseen.
+    if (!_editing &&
+        categories != null &&
+        _categoryId != null &&
+        _categoryId == _initialCategory &&
+        !categoryList.any((c) => c.id == _categoryId)) {
+      _categoryId = null;
+      _initialCategory = null;
+    }
     final frequent =
         ref.watch(frequentCategoryIdsProvider(_type)).value ?? const <String>[];
     final shortcuts = [

@@ -102,8 +102,37 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
     if (_editing) {
       unawaited(_loadTask());
     } else {
-      _attach(TaskFormValues.forNew(widget.initial));
+      _attach(TaskFormValues.forNew(_withRemembered(widget.initial)));
     }
+  }
+
+  /// Smart defaults (P13-T01): the last project and priority fill in only
+  /// what the opener left empty. Never for values carried from capture.
+  TaskFormInitial _withRemembered(TaskFormInitial i) {
+    if (i.carried) return i;
+    final memory = ref.read(taskFormMemoryProvider);
+    final projects = ref.read(formProjectsProvider).asData?.value;
+    final remembered = memory.projectId;
+    final project = i.projectId ??
+        // Not loaded yet: the save itself refuses a project that is gone.
+        (remembered != null &&
+                (projects == null ||
+                    projects.any((p) => p.id == remembered && !p.archived))
+            ? remembered
+            : null);
+    return TaskFormInitial(
+      title: i.title,
+      projectId: project,
+      priority: i.priority ?? memory.priority,
+      status: i.status,
+      dueDate: i.dueDate,
+      dueTimeMinute: i.dueTimeMinute,
+      startDate: i.startDate,
+      isSomeday: i.isSomeday,
+      tagIds: i.tagIds,
+      pendingTags: i.pendingTags,
+      carried: i.carried,
+    );
   }
 
   Future<void> _loadTask() async {
@@ -238,6 +267,9 @@ class _TaskFormPanelState extends ConsumerState<TaskFormPanel> {
         ),
       );
     } else {
+      ref.read(taskFormMemoryProvider)
+        ..projectId = result.task.projectId
+        ..priority = c.values.priority;
       showUndoToast(
         context,
         ref,

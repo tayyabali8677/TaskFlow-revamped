@@ -6546,6 +6546,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get habitsFormCreate => 'عادت شامل کریں';
 
   @override
+  String get habitsFormMoreShow => 'مزید اختیارات';
+
+  @override
+  String get habitsFormMoreHide => 'کم اختیارات';
+
+  @override
   String get habitsFormSave => 'محفوظ کریں';
 
   @override
@@ -8793,6 +8799,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get goalsFormCreate => 'ہدف بنائیں';
+
+  @override
+  String get goalsFormMoreShow => 'مزید اختیارات';
+
+  @override
+  String get goalsFormMoreHide => 'کم اختیارات';
 
   @override
   String get goalsFormSave => 'محفوظ کریں';

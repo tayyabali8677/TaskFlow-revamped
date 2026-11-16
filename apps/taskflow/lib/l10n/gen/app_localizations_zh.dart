@@ -6295,6 +6295,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get habitsFormCreate => '添加习惯';
 
   @override
+  String get habitsFormMoreShow => '更多选项';
+
+  @override
+  String get habitsFormMoreHide => '收起选项';
+
+  @override
   String get habitsFormSave => '保存';
 
   @override
@@ -8485,6 +8491,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get goalsFormCreate => '创建目标';
+
+  @override
+  String get goalsFormMoreShow => '更多选项';
+
+  @override
+  String get goalsFormMoreHide => '收起选项';
 
   @override
   String get goalsFormSave => '保存';

@@ -6721,6 +6721,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get habitsFormCreate => 'إضافة عادة';
 
   @override
+  String get habitsFormMoreShow => 'خيارات أكثر';
+
+  @override
+  String get habitsFormMoreHide => 'خيارات أقل';
+
+  @override
   String get habitsFormSave => 'حفظ';
 
   @override
@@ -9006,6 +9012,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get goalsFormCreate => 'إنشاء الهدف';
+
+  @override
+  String get goalsFormMoreShow => 'خيارات أكثر';
+
+  @override
+  String get goalsFormMoreHide => 'خيارات أقل';
 
   @override
   String get goalsFormSave => 'حفظ';

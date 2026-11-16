@@ -2705,6 +2705,10 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get habitsFormCreate => _p(super.habitsFormCreate);
   @override
+  String get habitsFormMoreShow => _p(super.habitsFormMoreShow);
+  @override
+  String get habitsFormMoreHide => _p(super.habitsFormMoreHide);
+  @override
   String get habitsFormSave => _p(super.habitsFormSave);
   @override
   String get habitsFieldName => _p(super.habitsFieldName);
@@ -3552,6 +3556,10 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String get goalsFormResize => _p(super.goalsFormResize);
   @override
   String get goalsFormCreate => _p(super.goalsFormCreate);
+  @override
+  String get goalsFormMoreShow => _p(super.goalsFormMoreShow);
+  @override
+  String get goalsFormMoreHide => _p(super.goalsFormMoreHide);
   @override
   String get goalsFormSave => _p(super.goalsFormSave);
   @override

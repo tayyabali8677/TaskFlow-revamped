@@ -6580,6 +6580,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get habitsFormCreate => 'Agregar hábito';
 
   @override
+  String get habitsFormMoreShow => 'Más opciones';
+
+  @override
+  String get habitsFormMoreHide => 'Menos opciones';
+
+  @override
   String get habitsFormSave => 'Guardar';
 
   @override
@@ -8835,6 +8841,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get goalsFormCreate => 'Crear meta';
+
+  @override
+  String get goalsFormMoreShow => 'Más opciones';
+
+  @override
+  String get goalsFormMoreHide => 'Menos opciones';
 
   @override
   String get goalsFormSave => 'Guardar';

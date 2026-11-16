@@ -4,6 +4,7 @@ library;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tf_data/tf_data.dart';
+import 'package:tf_domain/tf_domain.dart' show Priority;
 
 import '../../../di/providers.dart';
 import '../../recurrence/recurrence_form.dart';
@@ -12,6 +13,20 @@ import '../../recurrence/recurrence_form.dart';
 /// so opening and closing the form or capture never tears a query down.
 final formProjectsProvider = StreamProvider<List<ProjectRow>>(
   (ref) => ref.watch(projectRepositoryProvider).watchAll(),
+);
+
+/// The project and priority of the last task made with the form (P13-T01).
+/// In memory for the session, like capture's sticky values. A new task
+/// starts from them only where its opener chose nothing (a project page, a
+/// capture hand-off and a typed priority always win), and a remembered
+/// project that is gone or archived is not used.
+final class TaskFormMemory {
+  String? projectId;
+  Priority? priority;
+}
+
+final taskFormMemoryProvider = Provider<TaskFormMemory>(
+  (ref) => TaskFormMemory(),
 );
 
 /// Live tags, for the tag picker.

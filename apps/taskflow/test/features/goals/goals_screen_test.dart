@@ -234,6 +234,20 @@ void main() {
   });
 
   group('creating and editing', () {
+    testWidgets('a new goal asks for the title and quarter first',
+        (tester) async {
+      // P13-T01: description, icon and colour are one tap away.
+      await _open(tester);
+      await _tapText(tester, 'Add goal');
+      expect(
+          find.textContaining('Description', findRichText: true), findsNothing);
+      await _tapText(tester, 'More options');
+      expect(find.textContaining('Description', findRichText: true),
+          findsOneWidget);
+      expect(find.text('Fewer options'), findsOneWidget);
+      await _unmount(tester);
+    });
+
     testWidgets('a goal is created in the shown quarter', (tester) async {
       final h = await _open(tester);
       await _tapText(tester, 'Add goal');

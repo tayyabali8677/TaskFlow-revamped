@@ -88,7 +88,10 @@ void main() {
     await h.write(
       () => repo.update(snapshot.id, name: const Value('Read more')),
     );
-    // The description is the second text field.
+    // The description is under More options (P13-T01), then the second
+    // text field.
+    await tester.tap(find.byKey(const ValueKey('habit-more')));
+    await tester.pumpAndSettle();
     await tester.enterText(_fields(HabitForm).at(1), 'Twenty pages');
     await tester.pump();
     await _save(tester);
