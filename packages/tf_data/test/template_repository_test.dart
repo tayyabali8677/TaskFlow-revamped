@@ -52,17 +52,18 @@ void main() {
       int offset,
       int pos, {
       String kind = 'task',
-    }) => TemplateItemRow(
-      id: 'i$pos',
-      hlc: 'h',
-      updatedAt: 0,
-      lastDeviceId: 'd',
-      templateId: 't',
-      itemKind: kind,
-      title: title,
-      dayOffset: offset,
-      position: pos,
-    );
+    }) =>
+        TemplateItemRow(
+          id: 'i$pos',
+          hlc: 'h',
+          updatedAt: 0,
+          lastDeviceId: 'd',
+          templateId: 't',
+          itemKind: kind,
+          title: title,
+          dayOffset: offset,
+          position: pos,
+        );
 
     test('offsets are calendar days: month ends, year ends and leap days', () {
       final plan = TemplatePlan.resolve([
@@ -83,13 +84,19 @@ void main() {
       expect(
         TemplatePlan.resolve([
           item('x', 1, 0),
-        ], LocalDate(2028, 2, 28)).tasks.single.dueDate,
+        ], LocalDate(2028, 2, 28))
+            .tasks
+            .single
+            .dueDate,
         LocalDate(2028, 2, 29),
       );
       expect(
         TemplatePlan.resolve([
           item('x', 1, 0),
-        ], LocalDate(2027, 2, 28)).tasks.single.dueDate,
+        ], LocalDate(2027, 2, 28))
+            .tasks
+            .single
+            .dueDate,
         LocalDate(2027, 3, 1),
       );
     });
@@ -187,10 +194,11 @@ void main() {
         TombstoneService(other, f2.sync),
       ).ensureBuiltIns();
       Future<List<String>> ids(TaskFlowDatabase d, String table) async => [
-        for (final r
-            in await d.customSelect('SELECT id FROM $table ORDER BY id').get())
-          r.read<String>('id'),
-      ];
+            for (final r in await d
+                .customSelect('SELECT id FROM $table ORDER BY id')
+                .get())
+              r.read<String>('id'),
+          ];
       expect(await ids(db, 'templates'), await ids(other, 'templates'));
       expect(
         await ids(db, 'template_items'),
@@ -213,7 +221,8 @@ void main() {
       );
     });
 
-    test('built-ins cannot be changed or deleted; duplicate makes a custom '
+    test(
+        'built-ins cannot be changed or deleted; duplicate makes a custom '
         'copy', () async {
       await templates.ensureBuiltIns();
       final id = builtinTemplateId('trip-packing');
@@ -281,25 +290,25 @@ void main() {
         () => templates.create(kind: 'task', name: ' '),
         () => templates.create(kind: 'task', name: 'x', estimatedDays: -1),
         () => templates.create(
-          kind: 'task',
-          name: 'x',
-          items: const [TemplateItemSpec(title: 'm', kind: 'milestone')],
-        ),
+              kind: 'task',
+              name: 'x',
+              items: const [TemplateItemSpec(title: 'm', kind: 'milestone')],
+            ),
         () => templates.create(
-          kind: 'project',
-          name: 'x',
-          items: const [TemplateItemSpec(title: ' ')],
-        ),
+              kind: 'project',
+              name: 'x',
+              items: const [TemplateItemSpec(title: ' ')],
+            ),
         () => templates.create(
-          kind: 'task',
-          name: 'x',
-          items: const [TemplateItemSpec(title: 'a', dayOffset: -1)],
-        ),
+              kind: 'task',
+              name: 'x',
+              items: const [TemplateItemSpec(title: 'a', dayOffset: -1)],
+            ),
         () => templates.create(
-          kind: 'note',
-          name: 'x',
-          items: const [TemplateItemSpec(title: 'a')],
-        ),
+              kind: 'note',
+              name: 'x',
+              items: const [TemplateItemSpec(title: 'a')],
+            ),
         () => templates.create(kind: 'note', name: 'x', body: 'not a delta'),
       ]) {
         await expectLater(bad(), throwsA(isA<ArgumentError>()));
@@ -311,7 +320,8 @@ void main() {
       );
     });
 
-    test('setItems keeps ids by position, inserts extras and tombstones '
+    test(
+        'setItems keeps ids by position, inserts extras and tombstones '
         'the surplus', () async {
       final t = await templates.create(
         kind: 'task',
@@ -337,14 +347,11 @@ void main() {
         1,
       );
 
-      final h =
-          (await db
-                  .customSelect(
-                    'SELECT hlc FROM template_items WHERE id = ?',
-                    variables: [Variable<String>(ids[0])],
-                  )
-                  .getSingle())
-              .read<String>('hlc');
+      final h = (await db.customSelect(
+        'SELECT hlc FROM template_items WHERE id = ?',
+        variables: [Variable<String>(ids[0])],
+      ).getSingle())
+          .read<String>('hlc');
       out = await templates.setItems(t.template.id, const [
         TemplateItemSpec(title: 'one'),
         TemplateItemSpec(title: 'TWO', dayOffset: 3),
@@ -352,12 +359,10 @@ void main() {
       ]);
       expect(out, hasLength(3));
       expect(
-        (await db
-                .customSelect(
-                  'SELECT hlc FROM template_items WHERE id = ?',
-                  variables: [Variable<String>(ids[0])],
-                )
-                .getSingle())
+        (await db.customSelect(
+          'SELECT hlc FROM template_items WHERE id = ?',
+          variables: [Variable<String>(ids[0])],
+        ).getSingle())
             .read<String>('hlc'),
         h,
         reason: 'an unchanged item is not rewritten',
@@ -412,7 +417,8 @@ void main() {
       },
     );
 
-    test('create from a project keeps its milestones and tasks, dated from '
+    test(
+        'create from a project keeps its milestones and tasks, dated from '
         'the earliest', () async {
       final p = await projects.create(name: 'Launch');
       await milestones.create(
