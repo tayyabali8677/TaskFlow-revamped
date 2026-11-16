@@ -306,6 +306,7 @@ These are read off the component board's states, not separately labelled with pi
 | Component | Height | Padding (h) | Radius | Notes |
 |---|---|---|---|---|
 | Primary / Secondary / Tertiary button | `size.l` (40px) | `spacing.5` (16px) | `radius.md` | 5 states: default, hover, focus, pressed, disabled |
+| Tertiary button affordance (P17-P) | — | — | — | The label stays `text.primary` (contrast of body text on every surface in all nine palettes, including the tinted info banner) and is **underlined** in that same colour. A dialog's dismissive action turns the underline off. A back link is not a tertiary button: it is the leading arrow icon button of `TfPageHeader` |
 | Destructive button | 40px | 16px | `radius.md` | Same shape as primary, `color.danger` fill |
 | Icon button | `size.l` (40px) square | — | `radius.md` | Square, icon-only |
 | Text field / search field | 40px | 12px | `radius.md` | Focus = 2px `focusRing.color` border; error = 1px `color.danger` border + inline message below |

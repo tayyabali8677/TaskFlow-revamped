@@ -122,6 +122,12 @@ abstract final class TfIcons {
   static const IconData folderMove = Symbols.drive_file_move;
   static const IconData filter = Symbols.filter_list;
 
+  /// Today's header actions on a phone, where they are icons: the day's note,
+  /// the layout menu, and arranging the board.
+  static const IconData dailyNote = Symbols.edit_note;
+  static const IconData layout = Symbols.dashboard;
+  static const IconData customise = Symbols.tune;
+
   /// §18.5, repeating tasks (P1-T18, T19): skip one occurrence, resume a
   /// paused rule.
   static const IconData skip = _skipNext;

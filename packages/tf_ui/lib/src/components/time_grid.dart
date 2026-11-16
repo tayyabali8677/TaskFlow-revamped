@@ -768,7 +768,13 @@ final class _TfTimeGridState extends State<TfTimeGrid> {
   }) {
     final vs = math.max(b.startMinute, _rangeStart);
     final ve = math.min(b.endMinute, _rangeEnd);
-    final height = math.max((ve - vs) * _ppm, 20.0);
+    // A short block keeps a finger-sized height on a touch screen (a 25
+    // minute block is about 22 px at a phone's hour height); the next block
+    // in its lane is drawn over its foot, the title stays readable.
+    final height = math.max(
+      (ve - vs) * _ppm,
+      touch ? TfTouchTarget.android : 20.0,
+    );
     final count = ghost ? 1 : b.laneCount;
     final lane = ghost ? 0 : b.lane;
     final span = ghost ? 1 : b.laneSpan;

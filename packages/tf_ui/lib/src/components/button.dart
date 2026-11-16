@@ -35,6 +35,7 @@ final class TfButton extends StatefulWidget {
     super.key,
   })  : _variant = _TfButtonVariant.primary,
         icon = null,
+        underline = false,
         semanticLabel = null;
 
   const TfButton.secondary({
@@ -45,13 +46,15 @@ final class TfButton extends StatefulWidget {
     this.icon,
     this.semanticLabel,
     super.key,
-  }) : _variant = _TfButtonVariant.secondary;
+  })  : _variant = _TfButtonVariant.secondary,
+        underline = false;
 
   const TfButton.tertiary({
     required this.label,
     required this.onPressed,
     this.disabledReason,
     this.autofocus = false,
+    this.underline = true,
     super.key,
   })  : _variant = _TfButtonVariant.tertiary,
         icon = null,
@@ -65,6 +68,7 @@ final class TfButton extends StatefulWidget {
     super.key,
   })  : _variant = _TfButtonVariant.destructive,
         icon = null,
+        underline = false,
         semanticLabel = null;
 
   final _TfButtonVariant _variant;
@@ -82,6 +86,13 @@ final class TfButton extends StatefulWidget {
 
   /// A leading icon (secondary only), drawn in the label colour.
   final IconData? icon;
+
+  /// Tertiary only: underlines the label. A tertiary button has no fill or
+  /// border, so the underline (in the label's own colour, which keeps the
+  /// contrast of the body text on every surface and in every theme) is what
+  /// says "this is tappable". A dialog turns it off for its dismissive action,
+  /// where the button row already reads as buttons.
+  final bool underline;
 
   /// What a screen reader says instead of [label], for a button whose short
   /// visible label leans on its icon ("Drink water" with a plus says "Add
@@ -159,9 +170,17 @@ final class TfButtonState extends State<TfButton> {
   }
 
   Widget _content(BuildContext context, Color colour) {
+    final underlined = widget.underline &&
+        widget._variant == _TfButtonVariant.tertiary &&
+        !_disabled;
     final text = Text(
       widget.label,
-      style: Theme.of(context).textTheme.labelMedium?.copyWith(color: colour),
+      style: Theme.of(context).textTheme.labelMedium?.copyWith(
+            color: colour,
+            decoration: underlined ? TextDecoration.underline : null,
+            decorationColor: underlined ? colour : null,
+            decorationThickness: underlined ? 1 : null,
+          ),
     );
     final icon = widget.icon;
     if (widget.semanticLabel != null) {

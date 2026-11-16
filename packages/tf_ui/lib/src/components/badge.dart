@@ -99,6 +99,9 @@ final class TfBadge extends StatelessWidget {
             text,
             maxLines: 1,
             softWrap: false,
+            // Only bites when a parent limits the width (a long tag in a
+            // narrow table cell); otherwise the badge is as wide as its text.
+            overflow: TextOverflow.ellipsis,
             style: Theme.of(context)
                 .textTheme
                 .labelLarge

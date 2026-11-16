@@ -511,6 +511,7 @@ Future<TfUnsavedChoice> showTfUnsavedChangesDialog(
       message: message,
       actions: [
         TfButton.tertiary(
+          underline: false,
           label: discardLabel,
           onPressed: () => Navigator.of(ctx).pop(TfUnsavedChoice.discard),
         ),

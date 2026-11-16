@@ -339,6 +339,7 @@ const _expectedComponentFiles = {
   // P12-T08, Today v2: the segmented progress ring.
   'segmented_ring', //
   'strike_sweep', // P16-L4
+  'page_header', // P17-P: the shared page header
 };
 
 void main() {

@@ -26,6 +26,7 @@ export 'src/theme/page_transitions.dart';
 export 'src/foundation/motion_widgets.dart';
 export 'src/foundation/overlay_route.dart';
 export 'src/components/button.dart';
+export 'src/components/page_header.dart';
 export 'src/components/form_field.dart';
 export 'src/components/search_field.dart';
 export 'src/components/text_area.dart';
