@@ -17,6 +17,8 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taskflow/src/app.dart';
+import 'package:taskflow/src/core/theme/appearance.dart';
+import 'package:taskflow/src/di/theme_providers.dart';
 import 'package:taskflow/src/di/platform.dart';
 import 'package:taskflow/src/di/providers.dart';
 import 'package:taskflow/src/features/reminders/reminder_service_providers.dart';
@@ -139,6 +141,10 @@ Future<AppHarness> pumpApp(
   bool useApp = false,
   Locale? locale,
 
+  /// Draws [home] or [router] in this palette (light and dark) and makes it
+  /// the active palette; null keeps the default theme.
+  TfPalette? palette,
+
   /// Replaces the localisation delegates (the pseudo-locale sweep serves
   /// `pseudo_l10n.dart` strings this way).
   List<LocalizationsDelegate<dynamic>>? delegates,
@@ -184,6 +190,7 @@ Future<AppHarness> pumpApp(
           wallClock: () => wallClock.millisecondsSinceEpoch,
         );
       }),
+      if (palette != null) activePaletteProvider.overrideWithValue(palette),
       ...overrides,
     ],
   );
@@ -220,8 +227,15 @@ Future<AppHarness> pumpApp(
             data: TfTheme.localize(Theme.of(context), active), child: scoped);
   }
 
-  final theme = TfTheme.light().copyWith(platform: themePlatform);
-  final darkTheme = TfTheme.dark().copyWith(platform: themePlatform);
+  final theme = (palette == null
+          ? TfTheme.light()
+          : appearanceTheme(Brightness.light, defaultAccentId,
+              palette: palette))
+      .copyWith(platform: themePlatform);
+  final darkTheme = (palette == null
+          ? TfTheme.dark()
+          : appearanceTheme(Brightness.dark, defaultAccentId, palette: palette))
+      .copyWith(platform: themePlatform);
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,

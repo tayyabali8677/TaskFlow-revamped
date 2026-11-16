@@ -25,6 +25,7 @@ import 'package:taskflow/src/features/tasks/view_mode.dart';
 import 'package:taskflow/src/router/app_router.dart';
 import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
+import 'package:tf_ui/tf_ui.dart' show TfPalette;
 
 import '../features/finance/finance_harness.dart';
 import '../support/pseudo_l10n.dart';
@@ -336,6 +337,7 @@ Future<List<String>> runSweep(
   SweepCase c, {
   List<SweepRoute>? routes,
   bool empty = false,
+  TfPalette? palette,
 }) async {
   PackageInfo.setMockInitialValues(
     appName: 'TaskFlow',
@@ -362,6 +364,7 @@ Future<List<String>> runSweep(
     locale: c.locale.locale,
     delegates:
         c.locale.pseudo == null ? null : pseudoDelegates(c.locale.pseudo!),
+    palette: palette,
     overrides: [
       fileStoreProvider.overrideWith((ref) async => MemoryFileStore()),
     ],
