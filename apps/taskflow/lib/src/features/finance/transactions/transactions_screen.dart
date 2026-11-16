@@ -74,6 +74,12 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
           TxFilter(
             accountId: account,
             categoryId: link.categoryId,
+            // Spending with no category: only expenses, as the Trends figure
+            // counts (income with no category is not "spending").
+            uncategorised: link.uncategorised && link.categoryId == null,
+            type: link.uncategorised && link.categoryId == null
+                ? EntryType.expense
+                : null,
             from: link.from,
             to: link.to,
             currency: link.currency,

@@ -723,6 +723,7 @@ final class FinanceTransactionsRoute extends AppRoute {
   const FinanceTransactionsRoute({
     this.accountId,
     this.categoryId,
+    this.uncategorised = false,
     this.from,
     this.to,
     this.currency,
@@ -733,13 +734,21 @@ final class FinanceTransactionsRoute extends AppRoute {
   /// A category drill-down (S-69): the category, the period and the currency
   /// the list opens on. A malformed value is ignored, never an error.
   final String? categoryId;
+
+  /// The spending that has no category (`uncategorised=1`, P17-N4): the list
+  /// opens on the expenses with no category. A [categoryId] wins over it.
+  final bool uncategorised;
   final LocalDate? from;
   final LocalDate? to;
   final Currency? currency;
 
   /// Whether the link narrows the list beyond the account.
   bool get isDrillDown =>
-      categoryId != null || from != null || to != null || currency != null;
+      categoryId != null ||
+      uncategorised ||
+      from != null ||
+      to != null ||
+      currency != null;
 
   factory FinanceTransactionsRoute.fromState(GoRouterState state) {
     final q = state.uri.queryParameters;
@@ -756,6 +765,7 @@ final class FinanceTransactionsRoute extends AppRoute {
     return FinanceTransactionsRoute(
       accountId: _nonBlank(q['account']),
       categoryId: _nonBlank(q['category']),
+      uncategorised: q['uncategorised'] == '1',
       from: date('from'),
       to: date('to'),
       currency: currency,
@@ -767,6 +777,7 @@ final class FinanceTransactionsRoute extends AppRoute {
     final query = <String, String>{
       if (accountId != null) 'account': accountId!,
       if (categoryId != null) 'category': categoryId!,
+      if (uncategorised && categoryId == null) 'uncategorised': '1',
       if (from != null) 'from': from.toString(),
       if (to != null) 'to': to.toString(),
       if (currency != null) 'currency': currency!.code,

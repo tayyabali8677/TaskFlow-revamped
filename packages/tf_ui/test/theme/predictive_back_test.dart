@@ -128,4 +128,80 @@ void main() {
     await _pump(tester);
     expect(await _send('startBackGesture', 0, true), isFalse);
   });
+
+  testWidgets('reduced motion: no scale, a fade that follows the finger', (
+    tester,
+  ) async {
+    await _pump(tester, reduced: true);
+    expect(await _send('startBackGesture'), isTrue);
+    await _send('updateBackGestureProgress', 0.6);
+    await tester.pump();
+    final bridge = find.byType(TfBackGestureBridge).last;
+    final fade = tester.widget<Opacity>(
+      find.descendant(of: bridge, matching: find.byType(Opacity)).first,
+    );
+    expect(fade.opacity, closeTo(0.5 + 0.5 * 0.4, 0.02));
+    for (final t in tester.widgetList<Transform>(
+      find.descendant(of: bridge, matching: find.byType(Transform)),
+    )) {
+      expect(t.transform.storage[0], isNot(closeTo(0.95, 0.04)),
+          reason: 'no drag scale under reduced motion');
+    }
+    await _send('cancelBackGesture');
+    await tester.pumpAndSettle();
+    expect(find.text('second'), findsOneWidget);
+    await _send('startBackGesture');
+    await _send('commitBackGesture');
+    await tester.pumpAndSettle();
+    expect(find.text('second'), findsNothing);
+  });
+
+  group('drawer pages (CustomTransitionPage bodies)', () {
+    Future<void> pumpDrawer(WidgetTester tester, {bool blocks = false}) async {
+      final nav = GlobalKey<NavigatorState>();
+      await tester.pumpWidget(
+        MaterialApp(
+          navigatorKey: nav,
+          theme: TfTheme.light(),
+          home: const Scaffold(body: Text('home')),
+        ),
+      );
+      unawaited(
+        nav.currentState!.push<void>(
+          PageRouteBuilder<void>(
+            opaque: false,
+            pageBuilder: (_, __, ___) => PopScope(
+              canPop: !blocks,
+              child: const Scaffold(body: Text('drawer')),
+            ),
+            transitionsBuilder: (context, animation, _, child) =>
+                TfPageTransition.drawerWithBackGesture(
+              context,
+              animation,
+              child,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('follows the finger and a commit closes it', (tester) async {
+      await pumpDrawer(tester);
+      expect(await _send('startBackGesture'), isTrue);
+      await _send('updateBackGestureProgress', 0.5);
+      await tester.pump();
+      final route = ModalRoute.of(tester.element(find.text('drawer')))!;
+      expect(route.animation!.value, closeTo(0.5, 0.01));
+      await _send('commitBackGesture');
+      await tester.pumpAndSettle();
+      expect(find.text('drawer'), findsNothing);
+    });
+
+    testWidgets('a drawer that blocks back is not dragged', (tester) async {
+      await pumpDrawer(tester, blocks: true);
+      expect(await _send('startBackGesture'), isFalse);
+      expect(find.text('drawer'), findsOneWidget);
+    });
+  });
 }

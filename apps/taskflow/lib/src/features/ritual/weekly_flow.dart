@@ -22,6 +22,7 @@ import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_routes.dart';
 import '../review/review_actions.dart';
+import '../calendar/calendar_providers.dart' show weekStartProvider;
 import '../review/review_providers.dart';
 import '../review/review_sections.dart';
 import 'ritual_providers.dart';
@@ -99,8 +100,11 @@ class _WeeklyFlowState extends ConsumerState<WeeklyFlow> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final today = ref.watch(todayProvider);
-    final week = WeekRange.containing(today);
-    final monday = week.start;
+    final week = WeekRange.containing(
+      today,
+      weekStart: ref.watch(weekStartProvider),
+    );
+    final monday = week.key;
     final row = ref.watch(reviewRowProvider(monday));
     final explained = ref.watch(ritualExplainedProvider(weeklyKind));
 

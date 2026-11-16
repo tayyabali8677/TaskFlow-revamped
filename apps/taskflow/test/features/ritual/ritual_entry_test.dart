@@ -12,6 +12,7 @@ import 'package:taskflow/src/router/app_router.dart';
 import 'package:taskflow/src/router/app_routes.dart';
 import 'package:taskflow/src/shell/app_shell.dart';
 
+import '../../support/monday_weeks.dart';
 import '../../support/pump_app.dart';
 import '../../support/seed.dart';
 import 'ritual_harness.dart';
@@ -57,6 +58,7 @@ void main() {
         final h = await pumpApp(
           tester,
           router: router,
+          overrides: [mondayWeeks],
           platform: platform,
           size: platform == TfPlatformKind.desktop
               ? const Size(1280, 2400)
@@ -75,6 +77,7 @@ void main() {
       final h = await pumpApp(
         tester,
         router: router,
+        overrides: [mondayWeeks],
         size: const Size(1280, 2400),
       );
       await waitLoaded(tester, h);
@@ -91,6 +94,7 @@ void main() {
       final h = await pumpApp(
         tester,
         home: const SingleChildScrollView(child: RitualTodayCard()),
+        overrides: [mondayWeeks],
         seed: (s) async {
           if (seed != null) await seed(s);
         },
@@ -140,6 +144,7 @@ void main() {
       final h = await pumpApp(
         tester,
         router: router,
+        overrides: [mondayWeeks],
         size: const Size(1280, 2400),
       );
       await waitLoaded(tester, h);

@@ -20,6 +20,7 @@ import '../value_objects/money.dart';
 import 'category_flow.dart';
 import 'ledger.dart';
 import 'ledger_record.dart';
+import 'payee_name.dart';
 
 final class MonthFlow {
   const MonthFlow({
@@ -554,9 +555,11 @@ abstract final class FinanceAnalytics {
 
   /// The [limit] descriptions with the most spending in [from]..[to].
   ///
-  /// Descriptions are compared ignoring case and surrounding or repeated
-  /// whitespace; the spelling shown is the alphabetically first one seen.
-  /// Entries with no description, and refunds, are left out.
+  /// Descriptions are grouped as [PayeeName] reads them (case, whitespace,
+  /// invisible marks, edge punctuation, Arabic and Urdu letter variants and
+  /// numerals, Latin vowel accents); the spelling shown is the alphabetically
+  /// first tidied one seen. Entries with no description, and refunds, are
+  /// left out.
   static List<DescriptionTotal> topDescriptions(
     Iterable<LedgerEntry> entries, {
     required Currency currency,
@@ -571,9 +574,9 @@ abstract final class FinanceAnalytics {
       if (e.date < from || e.date > to) continue;
       final spend = CategoryFlow.spending(e);
       if (!spend.isPositive) continue;
-      final text = (e.description ?? '').trim().replaceAll(RegExp(r'\s+'), ' ');
+      final text = PayeeName.tidy(e.description);
       if (text.isEmpty) continue;
-      final key = text.toLowerCase();
+      final key = PayeeName.key(text);
       totals[key] = (totals[key] ?? Money.zero(currency)) + spend;
       counts[key] = (counts[key] ?? 0) + 1;
       final shown = display[key];

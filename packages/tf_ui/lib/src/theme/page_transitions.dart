@@ -54,7 +54,7 @@ final class TfPageTransitionsBuilder extends PageTransitionsBuilder {
 /// Pushing and a back button press play the ordinary transition. A back
 /// gesture hands the route's controller to the finger: the animation value is
 /// the gesture progress, so the page slides, fades and (only here) shrinks to
-/// 92 percent as it is dragged, a cancel brings it back, a commit finishes the
+/// 92 percent as it is dragged (under reduced motion it only fades), a cancel brings it back, a commit finishes the
 /// pop. The route decides whether a pop is allowed (`PopScope`, a dismiss
 /// guard), so a page that blocks back is never dragged away.
 final class TfAndroidPageTransitionsBuilder extends TfPageTransitionsBuilder {
@@ -68,27 +68,10 @@ final class TfAndroidPageTransitionsBuilder extends TfPageTransitionsBuilder {
     Animation<double> secondaryAnimation,
     Widget child,
   ) =>
-      TfBackGestureBridge(
-        route: route,
-        child: AnimatedBuilder(
-          animation: animation,
-          child: TfPageTransition.push(
-            context,
-            animation,
-            secondaryAnimation,
-            child,
-          ),
-          builder: (context, pushed) {
-            final motion = TfMotion.of(context);
-            if (!route.popGestureInProgress || !motion.allowsMovement) {
-              return pushed!;
-            }
-            return Transform.scale(
-              scale: 0.92 + 0.08 * animation.value.clamp(0.0, 1.0),
-              child: pushed,
-            );
-          },
-        ),
+      TfPageTransition.withBackGesture(
+        route,
+        animation,
+        TfPageTransition.push(context, animation, secondaryAnimation, child),
       );
 }
 
@@ -208,6 +191,48 @@ abstract final class TfPageTransition {
         child: child,
       ),
     );
+  }
+
+  /// [pushed] with the visual of a system back gesture while one is in
+  /// progress on [route] (and the bridge that forwards the gesture to it).
+  ///
+  /// Moving: the page shrinks to 92 percent as it is dragged. Reduced motion
+  /// (section 17.5, opacity only): no scale, no movement, the page fades to
+  /// half as it is dragged and comes back on cancel. Outside a gesture the
+  /// child is returned untouched.
+  static Widget withBackGesture(
+    PageRoute<dynamic> route,
+    Animation<double> animation,
+    Widget pushed,
+  ) =>
+      TfBackGestureBridge(
+        route: route,
+        child: AnimatedBuilder(
+          animation: animation,
+          child: pushed,
+          builder: (context, pushed) {
+            if (!route.popGestureInProgress) return pushed!;
+            final v = animation.value.clamp(0.0, 1.0);
+            if (!TfMotion.of(context).allowsMovement) {
+              return Opacity(opacity: 0.5 + 0.5 * v, child: pushed);
+            }
+            return Transform.scale(scale: 0.92 + 0.08 * v, child: pushed);
+          },
+        ),
+      );
+
+  /// [drawer] that follows a system back gesture too (the task detail
+  /// drawer, a `CustomTransitionPage`). A route that blocks back is not
+  /// dragged (the bridge asks the route).
+  static Widget drawerWithBackGesture(
+    BuildContext context,
+    Animation<double> animation,
+    Widget child,
+  ) {
+    final drawn = drawer(context, animation, child);
+    final route = ModalRoute.of(context);
+    if (route is! PageRoute<dynamic>) return drawn;
+    return withBackGesture(route, animation, drawn);
   }
 
   /// A drawer that opens beside the page below: it fades and slides a few

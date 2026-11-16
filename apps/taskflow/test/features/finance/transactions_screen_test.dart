@@ -365,6 +365,25 @@ void main() {
       await unmount(tester);
     });
 
+    testWidgets('filter by no category (P17)', (tester) async {
+      await _open(tester, seed: (s) async {
+        await seedMixed(s);
+        await s.expense(_world!.cash, 800, description: 'Loose change');
+      });
+      final select = find.byWidgetPredicate(
+        (w) => w is TfSelect<String> && w.semanticLabel == 'Category',
+      );
+      await tester.tap(select);
+      await _pump(tester);
+      await tester.tap(find.text('No category').first);
+      await _pump(tester);
+      expect(find.text('Loose change'), findsOneWidget);
+      expect(find.text('Lunch at Zoe'), findsNothing);
+      expect(find.text('Petrol'), findsNothing);
+      expect(find.text('Pay'), findsNothing);
+      await unmount(tester);
+    });
+
     testWidgets('a link from an account card opens the list on that account',
         (tester) async {
       await _open(tester, seed: (s) async {

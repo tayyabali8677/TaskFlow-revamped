@@ -37,6 +37,7 @@ export 'src/finance/debt_position.dart';
 export 'src/finance/debt_repayment.dart';
 export 'src/finance/ledger.dart';
 export 'src/finance/finance_analytics.dart';
+export 'src/finance/payee_name.dart';
 export 'src/finance/ledger_record.dart';
 export 'src/finance/loan_schedule.dart';
 export 'src/finance/savings_contribution.dart';

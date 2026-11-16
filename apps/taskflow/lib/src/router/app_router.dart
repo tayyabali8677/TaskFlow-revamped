@@ -278,7 +278,8 @@ List<RouteBase> _childrenOf(TfDestination destination) => switch (destination) {
                   ? TfMotion.of(context).slow
                   : TfMotion.of(context).base,
               transitionsBuilder: (context, animation, _, child) =>
-                  TfPageTransition.drawer(context, animation, child),
+                  TfPageTransition.drawerWithBackGesture(
+                      context, animation, child),
               child: TaskDetailScreen(
                 taskId: TaskDetailRoute.fromState(state).id,
               ),

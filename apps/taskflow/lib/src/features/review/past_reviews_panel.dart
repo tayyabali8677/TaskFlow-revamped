@@ -8,6 +8,7 @@ import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
 import '../../l10n/l10n.dart';
+import '../calendar/calendar_providers.dart' show weekStartProvider;
 import 'review_labels.dart';
 import 'review_providers.dart';
 import 'review_sections.dart';
@@ -15,7 +16,7 @@ import 'review_sections.dart';
 class PastReviewsPanel extends ConsumerWidget {
   const PastReviewsPanel({super.key, required this.onOpen});
 
-  /// Opens the review of the week starting on the given Monday.
+  /// Opens the review stored under the given Monday (the key of its week).
   final void Function(LocalDate monday) onOpen;
 
   @override
@@ -23,6 +24,7 @@ class PastReviewsPanel extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final c = TfColorSet.of(context);
+    final weekStart = ref.watch(weekStartProvider);
     return ReviewCard(
       title: l10n.reviewPastTitle,
       child: ReviewSectionBody<List<WeeklyReviewRow>>(
@@ -53,7 +55,10 @@ class PastReviewsPanel extends ConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              weekLabel(l10n, WeekRange(r.weekStart)),
+                              weekLabel(
+                                  l10n,
+                                  WeekRange.forKey(r.weekStart,
+                                      weekStart: weekStart)),
                               style: theme.textTheme.titleSmall,
                             ),
                             if ((r.reflection ?? '').trim().isNotEmpty)

@@ -16,6 +16,7 @@ import 'package:tf_ui/tf_ui.dart';
 import '../../di/providers.dart';
 import '../../l10n/l10n.dart';
 import '../../router/app_routes.dart';
+import '../calendar/calendar_providers.dart' show weekStartProvider;
 import '../review/review_providers.dart';
 import 'evening_flow.dart';
 import 'morning_flow.dart';
@@ -33,8 +34,12 @@ class RitualTodayCard extends ConsumerWidget {
         ref.watch(ritualRowProvider((kind: morningKind, date: today))).value;
     final evening =
         ref.watch(ritualRowProvider((kind: eveningKind, date: today))).value;
-    final review =
-        ref.watch(reviewRowProvider(WeekRange.containing(today).start)).value;
+    final review = ref
+        .watch(reviewRowProvider(
+          WeekRange.containing(today, weekStart: ref.watch(weekStartProvider))
+              .key,
+        ))
+        .value;
 
     String label(String name, String resume, String done, RitualLogRow? r) =>
         r == null

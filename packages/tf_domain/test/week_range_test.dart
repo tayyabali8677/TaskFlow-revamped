@@ -37,6 +37,43 @@ void main() {
       expect(() => WeekRange(LocalDate(2026, 11, 3)), throwsArgumentError);
     });
 
+    test('a Tuesday start is still refused; Saturday and Sunday are fine', () {
+      expect(() => WeekRange(LocalDate(2026, 11, 3)), throwsArgumentError);
+      expect(WeekRange(LocalDate(2026, 11, 1)).end, LocalDate(2026, 11, 7));
+      expect(WeekRange(LocalDate(2026, 10, 31)).end, LocalDate(2026, 11, 6));
+    });
+
+    test('every first day keeps the review key on the Monday inside', () {
+      // P17-N3: rows are keyed by Monday, whichever day weeks start on.
+      final monday = LocalDate(2026, 11, 2);
+      for (final ws in WeekStart.values) {
+        final w = WeekRange.forKey(monday, weekStart: ws);
+        expect(w.start.weekday, ws.isoWeekday, reason: '$ws');
+        expect(w.key, monday, reason: '$ws');
+        expect(w.contains(monday), isTrue);
+        expect(w.days, hasLength(7));
+        expect(w.previous.key, monday.addDays(-7));
+        expect(w.next.key, monday.addDays(7));
+        for (final d in w.days) {
+          expect(WeekRange.containing(d, weekStart: ws).key, monday,
+              reason: '$ws $d');
+        }
+      }
+      expect(WeekRange.forKey(monday, weekStart: WeekStart.sunday).start,
+          LocalDate(2026, 11, 1));
+      expect(WeekRange.forKey(monday, weekStart: WeekStart.saturday).start,
+          LocalDate(2026, 10, 31));
+      expect(
+          () => WeekRange.forKey(LocalDate(2026, 11, 3)), throwsArgumentError);
+    });
+
+    test('around a year end the key is still the Monday', () {
+      final w = WeekRange.containing(LocalDate(2027, 1, 1),
+          weekStart: WeekStart.sunday); // Sun 27 Dec to Sat 2 Jan
+      expect(w.start, LocalDate(2026, 12, 27));
+      expect(w.key, LocalDate(2026, 12, 28));
+    });
+
     test('isOver is true once the Sunday has passed', () {
       final w = WeekRange.containing(LocalDate(2026, 11, 4));
       expect(w.isOver(LocalDate(2026, 11, 8)), isFalse);
