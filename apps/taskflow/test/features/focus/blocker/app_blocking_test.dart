@@ -201,8 +201,7 @@ void main() {
 
     test('English and Arabic', () async {
       expect((await wordsFor(const Locale('en')))!.back, 'Back to TaskFlow');
-      expect(
-          (await wordsFor(const Locale('ar')))!.title, 'محظور أثناء التركيز');
+      expect((await wordsFor(const Locale('ar')))!.title, 'محظور الآن');
     });
   });
 

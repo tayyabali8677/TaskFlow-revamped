@@ -37,6 +37,7 @@ const String _kEnabled = 'blocker.enabled';
 const String _kStrict = 'blocker.strict';
 const String _kFocusLock = 'blocker.focusLock';
 const String _kLog = 'blocker.log';
+const String _kSchedule = 'blocker.schedule';
 
 /// Something that went wrong and was not the person's doing.
 enum BlockerProblem {
@@ -60,6 +61,8 @@ final class BlockerState {
     this.log = const [],
     this.enforcing = false,
     this.problem,
+    this.schedule = const BlockSchedule(),
+    this.scheduleActive = false,
   });
 
   /// Whether the stored choices have been read.
@@ -82,6 +85,16 @@ final class BlockerState {
   final bool enforcing;
   final BlockerProblem? problem;
 
+  /// The weekly blocking schedule (P16-K6). Off until the person turns it on.
+  final BlockSchedule schedule;
+
+  /// Whether the schedule holds now (read from the clock, kept current by
+  /// one timer to its next start or end).
+  final bool scheduleActive;
+
+  /// A blocking period: a focus session, or a scheduled window.
+  bool get periodActive => sessionActive || scheduleActive;
+
   bool get permissionsMissing => caps.needsPermission.isNotEmpty;
 
   /// Whether blocking should be running now.
@@ -90,18 +103,18 @@ final class BlockerState {
       !permissionsMissing &&
       BlockerRules.isBlockingOn(
         enabled: enabled,
-        sessionActive: sessionActive,
+        sessionActive: periodActive,
         list: list,
       );
 
   bool get canEditList => BlockerRules.canEditBlocklist(
         strict: strict,
-        sessionActive: sessionActive,
+        sessionActive: periodActive,
       );
 
   bool get canOverride => BlockerRules.canOverride(
         strict: strict,
-        sessionActive: sessionActive,
+        sessionActive: periodActive,
         blockingOn: blockingOn && enforcing,
       );
 
@@ -119,6 +132,8 @@ final class BlockerState {
     bool? enforcing,
     BlockerProblem? problem,
     bool clearProblem = false,
+    BlockSchedule? schedule,
+    bool? scheduleActive,
   }) =>
       BlockerState(
         loaded: loaded ?? this.loaded,
@@ -132,6 +147,8 @@ final class BlockerState {
         log: log ?? this.log,
         enforcing: enforcing ?? this.enforcing,
         problem: clearProblem ? null : problem ?? this.problem,
+        schedule: schedule ?? this.schedule,
+        scheduleActive: scheduleActive ?? this.scheduleActive,
       );
 }
 
@@ -155,17 +172,25 @@ class BlockerController extends Notifier<BlockerState> {
   /// The list the platform is enforcing now, to notice a change.
   Blocklist? _enforcedList;
 
+  /// Wakes at the schedule's next start or end.
+  Timer? _scheduleTimer;
+
   @override
   BlockerState build() {
     final platform = _platform = ref.read(blockerPlatformProvider);
     ref.listen<bool>(blockerSessionActiveProvider, (_, active) {
       state = state.copyWith(
         sessionActive: active,
-        clearOverride: !active,
+        // An override ends with the blocking period, not with the session
+        // while a scheduled window still holds.
+        clearOverride: !active && !state.scheduleActive,
       );
       unawaited(_apply());
     });
-    ref.onDispose(() => unawaited(_quiet(platform.stopEnforcing)));
+    ref.onDispose(() {
+      _scheduleTimer?.cancel();
+      unawaited(_quiet(platform.stopEnforcing));
+    });
     unawaited(_restore());
     return BlockerState(sessionActive: ref.read(blockerSessionActiveProvider));
   }
@@ -186,6 +211,7 @@ class BlockerController extends Notifier<BlockerState> {
       final strict = (await prefs.get(_kStrict)) == 'true';
       final lock = (await prefs.get(_kFocusLock)) != 'false';
       final log = OverrideLogEntry.decode(await prefs.get(_kLog));
+      final schedule = BlockSchedule.decode(await prefs.get(_kSchedule));
       if (!ref.mounted) return;
       if (_touched) {
         state = state.copyWith(loaded: true, caps: caps);
@@ -198,13 +224,53 @@ class BlockerController extends Notifier<BlockerState> {
           strict: strict,
           focusLock: lock,
           log: log,
+          schedule: schedule,
         );
       }
     } on Object {
       if (!ref.mounted) return;
       state = state.copyWith(loaded: true, caps: caps);
     }
+    await _evaluateSchedule();
+  }
+
+  // ─── Schedule (P16-K6) ────────────────────────────────────────────────
+
+  /// Reads whether the schedule holds now, arms one timer for its next
+  /// change, and starts or stops enforcement to match.
+  Future<void> _evaluateSchedule() async {
+    if (!ref.mounted) return;
+    _scheduleTimer?.cancel();
+    _scheduleTimer = null;
+    final now = ref.read(clockProvider)();
+    final schedule = state.schedule;
+    final active = schedule.activeAt(now);
+    final ended = state.scheduleActive && !active;
+    state = state.copyWith(
+      scheduleActive: active,
+      clearOverride: ended && !state.sessionActive,
+    );
+    final next = schedule.nextChange(now);
+    if (next != null) {
+      var wait = next.difference(now);
+      if (wait < const Duration(seconds: 1)) wait = const Duration(seconds: 1);
+      _scheduleTimer = ref.read(blockerScheduleTimerProvider)(
+        wait,
+        () => unawaited(_evaluateSchedule()),
+      );
+    }
     await _apply();
+  }
+
+  /// Stores a new schedule. Refused while strict mode holds the list (a
+  /// blocking period with strict on).
+  Future<void> setSchedule(BlockSchedule schedule) async {
+    if (!state.canEditList) return;
+    _touched = true;
+    if (await _save(_kSchedule, schedule.encode())) {
+      state = state.copyWith(schedule: schedule, clearProblem: true);
+      await _evaluateSchedule();
+    }
   }
 
   /// Stores one value. False (and a notice) when it could not be stored.
@@ -276,7 +342,7 @@ class BlockerController extends Notifier<BlockerState> {
   /// session is refused: that is the point of it.
   Future<void> setStrict(bool on) async {
     if (!state.caps.strictMode) return;
-    if (!on && state.strict && state.sessionActive) return;
+    if (!on && state.strict && state.periodActive) return;
     _touched = true;
     if (await _save(_kStrict, '$on')) {
       state = state.copyWith(strict: on, clearProblem: true);
@@ -291,7 +357,7 @@ class BlockerController extends Notifier<BlockerState> {
   }
 
   /// Lets blocked things through for a while. Logged. Refused outside a
-  /// session, when nothing is being blocked, and in strict mode.
+  /// blocking period (a session or a scheduled window), when nothing is being blocked, and in strict mode.
   Future<bool> grantOverride(OverrideChoice choice) async {
     if (!state.canOverride) return false;
     final now = ref.read(clockProvider)();
@@ -316,7 +382,8 @@ class BlockerController extends Notifier<BlockerState> {
     } on Object {
       // Keep what was known.
     }
-    await _apply();
+    // The app may have slept through a start or an end of the schedule.
+    await _evaluateSchedule();
   }
 
   /// Opens the system page for [p]. False when no page could be opened.

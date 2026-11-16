@@ -38476,7 +38476,7 @@ abstract class AppLocalizations {
   /// No description provided for @appblockPickerBody.
   ///
   /// In en, this message translates to:
-  /// **'Apps you switch on are blocked during focus sessions while blocking is on. Nothing is blocked outside a session.'**
+  /// **'Apps you switch on are blocked during focus sessions, and during your blocking schedule if you set one, while blocking is on.'**
   String get appblockPickerBody;
 
   /// No description provided for @appblockPickerSearch.
@@ -38524,13 +38524,13 @@ abstract class AppLocalizations {
   /// No description provided for @appblockScreenTitle.
   ///
   /// In en, this message translates to:
-  /// **'Blocked during focus'**
+  /// **'Blocked for now'**
   String get appblockScreenTitle;
 
   /// No description provided for @appblockScreenBody.
   ///
   /// In en, this message translates to:
-  /// **'This app is on your list while a focus session runs. Go back to TaskFlow, or open it there with an override.'**
+  /// **'This app is on your blocking list right now. Go back to TaskFlow, or open it there with an override.'**
   String get appblockScreenBody;
 
   /// No description provided for @appblockScreenBack.
@@ -38538,6 +38538,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to TaskFlow'**
   String get appblockScreenBack;
+
+  /// Heading of the blocker panel for blocking on chosen days and hours without a focus session.
+  ///
+  /// In en, this message translates to:
+  /// **'Block on a schedule'**
+  String get appblockScheduleTitle;
+
+  /// No description provided for @appblockScheduleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Also block the apps on your list on these days and hours, without a focus session. Blocking must be switched on above.'**
+  String get appblockScheduleBody;
+
+  /// No description provided for @appblockScheduleToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the schedule'**
+  String get appblockScheduleToggle;
+
+  /// Label of the weekday chips of the blocking schedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get appblockScheduleDays;
+
+  /// Label of the start time field of the blocking schedule.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get appblockScheduleFrom;
+
+  /// Label of the end time field of the blocking schedule. An end before the start means the next day.
+  ///
+  /// In en, this message translates to:
+  /// **'Until'**
+  String get appblockScheduleUntil;
+
+  /// No description provided for @appblockScheduleOvernight.
+  ///
+  /// In en, this message translates to:
+  /// **'The end is before the start, so each window runs past midnight into the next day.'**
+  String get appblockScheduleOvernight;
+
+  /// No description provided for @appblockScheduleNoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one day.'**
+  String get appblockScheduleNoDays;
+
+  /// No description provided for @appblockScheduleSame.
+  ///
+  /// In en, this message translates to:
+  /// **'The start and the end are the same time, so the schedule blocks nothing.'**
+  String get appblockScheduleSame;
+
+  /// Status line under the blocker switch while the blocking schedule holds.
+  ///
+  /// In en, this message translates to:
+  /// **'The schedule is on now, until {time}.'**
+  String appblockScheduleNow(DateTime time);
+
+  /// Status line under the blocker switch when the schedule is on but not now. when is a weekday and a time, such as Monday 9:00 AM.
+  ///
+  /// In en, this message translates to:
+  /// **'Next scheduled block: {when}.'**
+  String appblockScheduleNext(String when);
+
+  /// Honest limit of scheduled blocking, shown in the schedule panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled blocking works only while TaskFlow is running. Outside a focus session nothing keeps it running, so Android may close it, and then nothing is blocked until you open TaskFlow again.'**
+  String get appblockScheduleLimit;
+
+  /// No description provided for @appblockScheduleLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Strict mode holds the schedule while it blocks.'**
+  String get appblockScheduleLocked;
+
+  /// No description provided for @appblockScheduleSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The schedule could not be saved. Nothing was changed.'**
+  String get appblockScheduleSaveFailed;
 }
 
 class _AppLocalizationsDelegate

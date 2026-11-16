@@ -24853,7 +24853,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appblockPickerBody =>
-      'Apps you switch on are blocked during focus sessions while blocking is on. Nothing is blocked outside a session.';
+      'Apps you switch on are blocked during focus sessions, and during your blocking schedule if you set one, while blocking is on.';
 
   @override
   String get appblockPickerSearch => 'Search apps';
@@ -24880,12 +24880,67 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appblockPickerDone => 'Done';
 
   @override
-  String get appblockScreenTitle => 'Blocked during focus';
+  String get appblockScreenTitle => 'Blocked for now';
 
   @override
   String get appblockScreenBody =>
-      'This app is on your list while a focus session runs. Go back to TaskFlow, or open it there with an override.';
+      'This app is on your blocking list right now. Go back to TaskFlow, or open it there with an override.';
 
   @override
   String get appblockScreenBack => 'Back to TaskFlow';
+
+  @override
+  String get appblockScheduleTitle => 'Block on a schedule';
+
+  @override
+  String get appblockScheduleBody =>
+      'Also block the apps on your list on these days and hours, without a focus session. Blocking must be switched on above.';
+
+  @override
+  String get appblockScheduleToggle => 'Use the schedule';
+
+  @override
+  String get appblockScheduleDays => 'Days';
+
+  @override
+  String get appblockScheduleFrom => 'From';
+
+  @override
+  String get appblockScheduleUntil => 'Until';
+
+  @override
+  String get appblockScheduleOvernight =>
+      'The end is before the start, so each window runs past midnight into the next day.';
+
+  @override
+  String get appblockScheduleNoDays => 'Choose at least one day.';
+
+  @override
+  String get appblockScheduleSame =>
+      'The start and the end are the same time, so the schedule blocks nothing.';
+
+  @override
+  String appblockScheduleNow(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'The schedule is on now, until $timeString.';
+  }
+
+  @override
+  String appblockScheduleNext(String when) {
+    return 'Next scheduled block: $when.';
+  }
+
+  @override
+  String get appblockScheduleLimit =>
+      'Scheduled blocking works only while TaskFlow is running. Outside a focus session nothing keeps it running, so Android may close it, and then nothing is blocked until you open TaskFlow again.';
+
+  @override
+  String get appblockScheduleLocked =>
+      'Strict mode holds the schedule while it blocks.';
+
+  @override
+  String get appblockScheduleSaveFailed =>
+      'The schedule could not be saved. Nothing was changed.';
 }

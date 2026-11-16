@@ -25015,7 +25015,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get appblockPickerBody =>
-      'Las apps que actives se bloquean durante las sesiones de enfoque mientras el bloqueo esté activado. Fuera de una sesión no se bloquea nada.';
+      'Las apps que actives se bloquean durante las sesiones de enfoque, y durante tu horario de bloqueo si lo configuras, mientras el bloqueo esté activado.';
 
   @override
   String get appblockPickerSearch => 'Buscar apps';
@@ -25042,12 +25042,67 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appblockPickerDone => 'Listo';
 
   @override
-  String get appblockScreenTitle => 'Bloqueada durante el enfoque';
+  String get appblockScreenTitle => 'Bloqueada por ahora';
 
   @override
   String get appblockScreenBody =>
-      'Esta app está en tu lista mientras dura una sesión de enfoque. Vuelve a TaskFlow o ábrela allí con una excepción.';
+      'Esta app está en tu lista de bloqueo en este momento. Vuelve a TaskFlow o ábrela desde allí con una excepción.';
 
   @override
   String get appblockScreenBack => 'Volver a TaskFlow';
+
+  @override
+  String get appblockScheduleTitle => 'Bloquear según un horario';
+
+  @override
+  String get appblockScheduleBody =>
+      'Bloquea también las apps de tu lista en estos días y horas, sin una sesión de enfoque. El bloqueo debe estar activado arriba.';
+
+  @override
+  String get appblockScheduleToggle => 'Usar el horario';
+
+  @override
+  String get appblockScheduleDays => 'Días';
+
+  @override
+  String get appblockScheduleFrom => 'Desde';
+
+  @override
+  String get appblockScheduleUntil => 'Hasta';
+
+  @override
+  String get appblockScheduleOvernight =>
+      'El final es anterior al inicio, así que cada franja sigue después de medianoche hasta el día siguiente.';
+
+  @override
+  String get appblockScheduleNoDays => 'Elige al menos un día.';
+
+  @override
+  String get appblockScheduleSame =>
+      'El inicio y el final son a la misma hora, así que el horario no bloquea nada.';
+
+  @override
+  String appblockScheduleNow(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'El horario está activo ahora, hasta las $timeString.';
+  }
+
+  @override
+  String appblockScheduleNext(String when) {
+    return 'Próximo bloqueo programado: $when.';
+  }
+
+  @override
+  String get appblockScheduleLimit =>
+      'El bloqueo programado solo funciona mientras TaskFlow está en ejecución. Fuera de una sesión de enfoque nada lo mantiene activo, así que Android puede cerrarlo, y entonces no se bloquea nada hasta que vuelvas a abrir TaskFlow.';
+
+  @override
+  String get appblockScheduleLocked =>
+      'El modo estricto bloquea el horario mientras está activo.';
+
+  @override
+  String get appblockScheduleSaveFailed =>
+      'No se pudo guardar el horario. No se cambió nada.';
 }

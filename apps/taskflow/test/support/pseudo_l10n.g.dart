@@ -10210,6 +10210,30 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get appblockScreenBack => _p(super.appblockScreenBack);
   @override
+  String get appblockScheduleTitle => _p(super.appblockScheduleTitle);
+  @override
+  String get appblockScheduleBody => _p(super.appblockScheduleBody);
+  @override
+  String get appblockScheduleToggle => _p(super.appblockScheduleToggle);
+  @override
+  String get appblockScheduleDays => _p(super.appblockScheduleDays);
+  @override
+  String get appblockScheduleFrom => _p(super.appblockScheduleFrom);
+  @override
+  String get appblockScheduleUntil => _p(super.appblockScheduleUntil);
+  @override
+  String get appblockScheduleOvernight => _p(super.appblockScheduleOvernight);
+  @override
+  String get appblockScheduleNoDays => _p(super.appblockScheduleNoDays);
+  @override
+  String get appblockScheduleSame => _p(super.appblockScheduleSame);
+  @override
+  String get appblockScheduleLimit => _p(super.appblockScheduleLimit);
+  @override
+  String get appblockScheduleLocked => _p(super.appblockScheduleLocked);
+  @override
+  String get appblockScheduleSaveFailed => _p(super.appblockScheduleSaveFailed);
+  @override
   String navInboxCount(int count) => _p(super.navInboxCount(count));
   @override
   String todayDate(DateTime date) => _p(super.todayDate(date));
@@ -13491,4 +13515,10 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String appblockPickerRow(String label, String package) =>
       _p(super.appblockPickerRow(label, package));
+  @override
+  String appblockScheduleNow(DateTime time) =>
+      _p(super.appblockScheduleNow(time));
+  @override
+  String appblockScheduleNext(String when) =>
+      _p(super.appblockScheduleNext(when));
 }

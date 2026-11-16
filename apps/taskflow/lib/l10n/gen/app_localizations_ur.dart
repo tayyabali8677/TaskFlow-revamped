@@ -24849,7 +24849,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get appblockPickerBody =>
-      'جو ایپس آپ آن کریں وہ بلاکنگ آن ہونے پر فوکس سیشنز کے دوران بلاک ہوتی ہیں۔ سیشن کے باہر کچھ بلاک نہیں ہوتا۔';
+      'جو ایپس آپ آن کریں وہ فوکس سیشن کے دوران، اور اگر آپ نے شیڈول بنایا ہو تو اس کے دوران بھی، بلاک ہوتی ہیں، جب تک بلاک کرنا آن ہو۔';
 
   @override
   String get appblockPickerSearch => 'ایپس تلاش کریں';
@@ -24876,12 +24876,67 @@ class AppLocalizationsUr extends AppLocalizations {
   String get appblockPickerDone => 'مکمل';
 
   @override
-  String get appblockScreenTitle => 'فوکس کے دوران بلاک';
+  String get appblockScreenTitle => 'فی الحال بلاک ہے';
 
   @override
   String get appblockScreenBody =>
-      'فوکس سیشن کے دوران یہ ایپ آپ کی فہرست میں ہے۔ TaskFlow پر واپس جائیں، یا وہاں استثنا سے اسے کھولیں۔';
+      'یہ ایپ ابھی آپ کی بلاک فہرست میں ہے۔ TaskFlow پر واپس جائیں، یا وہاں سے استثنا کے ساتھ اسے کھولیں۔';
 
   @override
   String get appblockScreenBack => 'TaskFlow پر واپس';
+
+  @override
+  String get appblockScheduleTitle => 'شیڈول کے مطابق بلاک کریں';
+
+  @override
+  String get appblockScheduleBody =>
+      'ان دنوں اور گھنٹوں میں بھی اپنی فہرست کی ایپس بلاک کریں، فوکس سیشن کے بغیر۔ اوپر بلاک کرنا آن ہونا چاہیے۔';
+
+  @override
+  String get appblockScheduleToggle => 'شیڈول استعمال کریں';
+
+  @override
+  String get appblockScheduleDays => 'دن';
+
+  @override
+  String get appblockScheduleFrom => 'از';
+
+  @override
+  String get appblockScheduleUntil => 'تک';
+
+  @override
+  String get appblockScheduleOvernight =>
+      'اختتام کا وقت آغاز سے پہلے ہے، اس لیے ہر وقفہ آدھی رات کے بعد اگلے دن تک چلتا ہے۔';
+
+  @override
+  String get appblockScheduleNoDays => 'کم از کم ایک دن چنیں۔';
+
+  @override
+  String get appblockScheduleSame =>
+      'آغاز اور اختتام کا وقت ایک ہی ہے، اس لیے شیڈول کچھ بلاک نہیں کرتا۔';
+
+  @override
+  String appblockScheduleNow(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'شیڈول ابھی چل رہا ہے، $timeString تک۔';
+  }
+
+  @override
+  String appblockScheduleNext(String when) {
+    return 'اگلا شیڈول شدہ بلاک: ⁨$when⁩۔';
+  }
+
+  @override
+  String get appblockScheduleLimit =>
+      'شیڈول کے مطابق بلاک کرنا صرف اس وقت کام کرتا ہے جب TaskFlow چل رہا ہو۔ فوکس سیشن کے باہر اسے چلتا رکھنے والا کچھ نہیں، اس لیے Android اسے بند کر سکتا ہے، اور پھر جب تک آپ TaskFlow دوبارہ نہ کھولیں کچھ بلاک نہیں ہوتا۔';
+
+  @override
+  String get appblockScheduleLocked =>
+      'سخت موڈ بلاک کے دوران شیڈول کو بند رکھتا ہے۔';
+
+  @override
+  String get appblockScheduleSaveFailed =>
+      'شیڈول محفوظ نہیں ہو سکا۔ کچھ تبدیل نہیں ہوا۔';
 }

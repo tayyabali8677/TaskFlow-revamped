@@ -74,7 +74,7 @@ String statusLine(
   if (!s.list.items.any((i) => i.enabled && i.mode == BlockMode.block)) {
     return l10n.blockerStatusNoItems;
   }
-  if (!s.sessionActive) return l10n.blockerStatusWaiting;
+  if (!s.periodActive) return l10n.blockerStatusWaiting;
   final o = s.override;
   if (o != null && o.isOpen(now)) {
     final end = o.endsAt;

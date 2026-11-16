@@ -25544,7 +25544,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appblockPickerBody =>
-      'تُحظَر التطبيقات التي تشغّلها خلال جلسات التركيز ما دام الحظر مُشغَّلًا. لا يُحظَر شيء خارج الجلسة.';
+      'تُحظر التطبيقات التي تشغّلها أثناء جلسات التركيز، وخلال جدول الحظر إن ضبطته، ما دام الحظر مشغّلاً.';
 
   @override
   String get appblockPickerSearch => 'البحث في التطبيقات';
@@ -25571,12 +25571,65 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appblockPickerDone => 'تم';
 
   @override
-  String get appblockScreenTitle => 'محظور أثناء التركيز';
+  String get appblockScreenTitle => 'محظور الآن';
 
   @override
   String get appblockScreenBody =>
-      'هذا التطبيق في قائمتك أثناء جلسة التركيز. عُد إلى TaskFlow، أو افتحه من هناك باستثناء.';
+      'هذا التطبيق في قائمة الحظر لديك الآن. عد إلى TaskFlow، أو افتحه من هناك باستثناء مؤقت.';
 
   @override
   String get appblockScreenBack => 'العودة إلى TaskFlow';
+
+  @override
+  String get appblockScheduleTitle => 'الحظر حسب جدول';
+
+  @override
+  String get appblockScheduleBody =>
+      'احظر أيضاً التطبيقات الموجودة في قائمتك في هذه الأيام والساعات، دون جلسة تركيز. يجب تشغيل الحظر في الأعلى.';
+
+  @override
+  String get appblockScheduleToggle => 'استخدام الجدول';
+
+  @override
+  String get appblockScheduleDays => 'الأيام';
+
+  @override
+  String get appblockScheduleFrom => 'من';
+
+  @override
+  String get appblockScheduleUntil => 'حتى';
+
+  @override
+  String get appblockScheduleOvernight =>
+      'وقت النهاية قبل وقت البداية، لذا تمتد كل فترة بعد منتصف الليل إلى اليوم التالي.';
+
+  @override
+  String get appblockScheduleNoDays => 'اختر يوماً واحداً على الأقل.';
+
+  @override
+  String get appblockScheduleSame =>
+      'وقت البداية والنهاية متماثلان، لذا لا يحظر الجدول شيئاً.';
+
+  @override
+  String appblockScheduleNow(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'الجدول يعمل الآن حتى $timeString.';
+  }
+
+  @override
+  String appblockScheduleNext(String when) {
+    return 'الحظر المجدول التالي: ⁨$when⁩.';
+  }
+
+  @override
+  String get appblockScheduleLimit =>
+      'يعمل الحظر المجدول فقط أثناء تشغيل TaskFlow. خارج جلسة التركيز لا شيء يبقيه يعمل، لذا قد يغلقه Android، وعندها لا يُحظر شيء حتى تفتح TaskFlow مرة أخرى.';
+
+  @override
+  String get appblockScheduleLocked => 'يقفل الوضع الصارم الجدول أثناء الحظر.';
+
+  @override
+  String get appblockScheduleSaveFailed => 'تعذّر حفظ الجدول. لم يتغير شيء.';
 }
