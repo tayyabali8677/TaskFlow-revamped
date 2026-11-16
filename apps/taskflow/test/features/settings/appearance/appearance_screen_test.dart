@@ -394,8 +394,8 @@ void main() {
     testWidgets('Enter or Space on a focused card chooses it', (tester) async {
       final h = await _pump(tester);
       // Back button, then the eight cards in picker order: Grove, Alpine
-      // Ledger, Velvet Graphite, Ember Moss, Kiln, Etch, Tidewater.
-      for (var i = 0; i < 8; i++) {
+      // Ledger, Velvet Graphite, Ember Moss, Kiln, Etch, Hero, Tidewater.
+      for (var i = 0; i < 9; i++) {
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       }
       await tester.pump();
@@ -543,9 +543,9 @@ void main() {
   group('keyboard', () {
     testWidgets('the theme control works by keys alone', (tester) async {
       final h = await _pump(tester);
-      // Back button first, the eight theme cards, then the light or dark
+      // Back button first, the nine theme cards, then the light or dark
       // control (selected segment).
-      for (var i = 0; i < 10; i++) {
+      for (var i = 0; i < 11; i++) {
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       }
       await tester.pump();

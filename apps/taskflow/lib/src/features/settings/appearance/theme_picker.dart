@@ -21,6 +21,7 @@ String paletteGroupTitle(AppLocalizations l10n, TfPaletteGroup g) =>
       TfPaletteGroup.calm => l10n.appearPaletteGroupCalm,
       TfPaletteGroup.warm => l10n.appearPaletteGroupWarm,
       TfPaletteGroup.minimal => l10n.appearPaletteGroupMinimal,
+      TfPaletteGroup.bold => l10n.appearPaletteGroupBold,
       TfPaletteGroup.previous => l10n.appearPaletteGroupPrevious,
     };
 
@@ -33,6 +34,7 @@ String paletteCharacter(AppLocalizations l10n, TfPalette p) => switch (p.id) {
       'ember_moss' => l10n.appearPaletteEmberMossLine,
       'kiln' => l10n.appearPaletteKilnLine,
       'etch' => l10n.appearPaletteEtchLine,
+      'hero' => l10n.appearPaletteHeroLine,
       'tidewater' => l10n.appearPaletteTidewaterLine,
       'classic' => l10n.appearPaletteClassicLine,
       _ => '',

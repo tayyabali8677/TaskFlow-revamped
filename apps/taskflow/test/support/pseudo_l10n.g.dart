@@ -6139,6 +6139,8 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get appearPaletteGroupMinimal => _p(super.appearPaletteGroupMinimal);
   @override
+  String get appearPaletteGroupBold => _p(super.appearPaletteGroupBold);
+  @override
   String get appearPaletteGroupPrevious => _p(super.appearPaletteGroupPrevious);
   @override
   String get appearPaletteGroveLine => _p(super.appearPaletteGroveLine);
@@ -6158,6 +6160,8 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String get appearPaletteKilnLine => _p(super.appearPaletteKilnLine);
   @override
   String get appearPaletteEtchLine => _p(super.appearPaletteEtchLine);
+  @override
+  String get appearPaletteHeroLine => _p(super.appearPaletteHeroLine);
   @override
   String get appearPaletteInUse => _p(super.appearPaletteInUse);
   @override

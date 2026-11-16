@@ -4,7 +4,7 @@
 >
 > This is the **exact-value layer** in the chain of authority described in `README.md`: reference images set direction, this file sets numbers, `tf_ui` implements this file. Where a token below is inferred rather than read directly off a board, it is marked **(inferred)** — verify it in Phase 0 rather than trusting it blindly.
 
-> **Theme engine, 2026-11-15 (P10).** The colour values are now per palette: section 21 holds every palette's full light and dark tables (Grove, the default; Alpine Ledger; Velvet Graphite; Ember Moss; Kiln; Etch; Tidewater (current); Classic). The colour sections below (1 to 6b, 11, 12, 16.1, 16.2, 19) define the roles and keep Tidewater's measured values as the worked example. Fonts come from the palette's three roles (heading, body, numerals; section 7).
+> **Theme engine, 2026-11-15 (P10).** The colour values are now per palette: section 21 holds every palette's full light and dark tables (Grove, the default; Alpine Ledger; Velvet Graphite; Ember Moss; Kiln; Etch; Hero; Tidewater (current); Classic). The colour sections below (1 to 6b, 11, 12, 16.1, 16.2, 19) define the roles and keep Tidewater's measured values as the worked example. Fonts come from the palette's three roles (heading, body, numerals; section 7).
 
 > ### Palette revision, 2026-11-14 (Tidewater)
 >
@@ -439,7 +439,7 @@ In Flutter, read `MediaQuery.of(context).disableAnimations`. When it is true:
 
 ### 17.6 Platform notes
 
-- **Android predictive back** (14+) drives the page transition from a gesture, so page transitions must be interruptible and progress-driven, not fire-and-forget. Build them as a driven animation from the start; retrofitting is painful.
+- **Android predictive back** (14+) drives the page transition from a gesture, so page transitions must be interruptible and progress-driven, not fire-and-forget. Build them as a driven animation from the start; retrofitting is painful. Implemented in P16-L3: the manifest opts in (`android:enableOnBackInvokedCallback="true"`), `TfAndroidPageTransitionsBuilder` (Android's entry in the theme) hands the route's controller to the finger during a system back gesture (the page follows it, slides and fades as in 17.7, and shrinks to 92 percent only while dragged; cancel restores it, commit finishes the pop). A route that blocks back (`PopScope` with `canPop: false`: discard confirm, focus lock, select mode, the shell's back to Today) is never dragged and falls back to the plain back the guard handles. Under reduced motion the route has no gesture visual (a plain swap). Routes built as a `CustomTransitionPage` (the task detail drawer) keep a plain back.
 - **Windows** has no system back gesture and no predictive back. Desktop navigation is instant per §17.3.
 - **Low-end Android** is the performance floor. Keep transitions to opacity and transform, which are cheap. Avoid animating layout, blur or shadow.
 
@@ -449,7 +449,7 @@ In Flutter, read `MediaQuery.of(context).disableAnimations`. When it is true:
 
 - **Page transitions:** a push fades over the first 75% of the run and slides 24 px from the end side (RTL aware); the page below shifts 12 px the other way. 280 ms in, 200 ms back; `emphasized` curve in, `exit` out. Android bottom-bar tab switches use a fade plus a 16 px shift and keep each branch's state. Desktop sidebar navigation stays instant.
 - **List rows:** an inserted row fades and rises 8 px, staggered 30 ms over the first 8 rows. A removed row collapses in place over `fast` (120 ms) with the `exit` curve, shorter than the enter. At most 8 inserts and 3 removals animate per update. Nothing animates on first paint, on a sort, density or grouping change, when a section appears or disappears, in lists over 100 rows, or under reduced motion.
-- **Complete:** the checkbox draws its tick as a stroke over `fast`; a light haptic fires on Android.
+- **Complete:** the checkbox draws its tick as a stroke over `fast`; a light haptic fires on Android. (P16-L4) The title's strike-through draws across it from the start edge to the end edge over `base` with `standard` easing (right to left in RTL), only when the task is completed while its row is on screen: a title that is already struck when it first builds or scrolls into view shows its line at once, un-completing removes it at once, and reduced motion makes both instant. `TfStrikeSweep` in tf_ui, used by task rows, the board, gallery and table cards and the Today schedule; editable titles (the detail title, subtasks) keep a plain decoration.
 - **Overlays:** dialogs fade and rise 8 px, menus fade and rise 6 px, bottom sheets fade, scale from 0.96 at the bottom centre and slide. They leave over `base` (200 ms). The FAB scales from 0.9 and fades in once.
 - **Press feedback:** buttons, icon buttons, cards and the FAB scale to 0.97 while pressed; full-width rows scale to 0.985.
 - **Number tweens:** dashboard counts, focus minutes, progress ring and bar, and the analytics score tween to a new value with tabular figures. The first build never animates. **Money totals stay static** (17.4).
@@ -723,12 +723,12 @@ The desktop sidebar is a per-theme set carried by `TfColorSet.sidebar` (`TfSideb
 Every colour the app draws comes from a **palette**: a `TfPalette` in `packages/tf_ui/lib/src/tokens/palettes/<id>.dart` (one const file per palette, the only files in `tf_ui` that write a colour). A palette has:
 
 - an **id** (stored in `device_preferences` as `appearance.theme`, never shown, never renamed) and a **name** (a proper name, shown untranslated in every language);
-- a **group** for the picker (`TfPaletteGroup`: Recommended, Calm, Warm, Minimal, Previous looks; a group with no palette is not shown);
+- a **group** for the picker (`TfPaletteGroup`: Recommended, Calm, Warm, Minimal, Bold, Previous looks; a group with no palette is not shown);
 - a **light** and a **dark** `TfColorSet`, each carrying every token of sections 1 to 6b plus the signal, tooltip, scrim, status (16.1), priority (16.2) and sidebar (19) tokens;
 - a **font set** (`TfFontSet`) with three roles, heading, body and numerals (numerals defaults to body; `numeralsWeight` defaults to 500), plus a fallback list (`TfSymbols` first in every palette) tried before the script fallbacks of section 7 (Naskh, then the system CJK fonts), the variable-weight and optical-size families and the per-font line height scale. Every family must be declared in `packages/tf_ui/pubspec.yaml` (a test checks it);
 - a **signal rule** (`TfSignalRule`): the signal tokens are `signal.text` (words, 4.5:1) and `signal.fill` (marks, 3:1), with `signal.soft` behind signal text and `onSignal` on a signal fill. The rule lists where the signal may appear (today label, now line, in progress, high priority, the one bright moment); never on buttons, links, tabs, selection, charts or decoration. `packages/tf_ui/test/tokens/signal_usage_test.dart` scans the source and fails if a signal token is referenced from any file outside a written allow-list (P11-T05); signal as TEXT is always `signal.text` (4.5:1), never the fill.
 
-`TfPalettes` is the ordered registry (`all`, `byId`, `resolve`, `grouped`), in picker order: Grove (Recommended); Alpine Ledger, Velvet Graphite (Calm); Ember Moss, Kiln (Warm); Etch (Minimal); Tidewater (current), Classic (Previous looks). The default is **Grove** (decision D-1). An unknown or removed id falls back to the default. `TfColorSet.light` and `.dark` are the default palette's sets. The custom accent (section 3, Settings > Appearance) is applied on top of whichever palette is chosen; its default is **Theme default**, which leaves the palette untouched.
+`TfPalettes` is the ordered registry (`all`, `byId`, `resolve`, `grouped`), in picker order: Grove (Recommended); Alpine Ledger, Velvet Graphite (Calm); Ember Moss, Kiln (Warm); Etch (Minimal); Hero (Bold); Tidewater (current), Classic (Previous looks). The default is **Grove** (decision D-1). An unknown or removed id falls back to the default. `TfColorSet.light` and `.dark` are the default palette's sets. The custom accent (section 3, Settings > Appearance) is applied on top of whichever palette is chosen; its default is **Theme default**, which leaves the palette untouched.
 
 **Verification.** `python3 tool/verify_tokens.py` reads every palette file and checks every pair the app draws, in light and dark (text 4.5:1; large text, icons, borders, marks, focus rings 3:1; the dark layer separation targets of section 2; the rail against the canvas), and checks that every hex in a palette file appears in that palette's subsection below (the `<!-- palette:id -->` markers). `packages/tf_ui/test/tokens/palette_contrast_test.dart` runs the same pairs in Dart, `palette_registry_test.dart` checks ids, the default and the fonts, and `verify_tokens_script_test.dart` proves the script fails on `tool/fixtures/verify_tokens/broken_palette.dart.txt`. Refresh a table below with `python3 tool/verify_tokens.py --tables <id>`.
 
@@ -1397,5 +1397,90 @@ Source: `docs/design/references-2026-11-15/etch/ETCH-THEME.md` (the Etch app, `s
 | Sidebar (19) | `sidebar.divider` | `#DAD7D0` | `#262422` |
 | Sidebar (19) | `sidebar.focusRing` | `#1C1B19` | `#EEEBE5` |
 | Sidebar (19) | `sidebar.wordmark` | `#1C1B19` | `#EEEBE5` |
+
+<!-- palette:hero -->
+### 21.9 Hero (group Bold)
+
+A command-deck look: navy canvas and royal blue in dark, cool slate and royal blue in light, with one cyan "reactor" signal (its own hue). Fonts: **Sora** (headings and numerals, weight 600) + **Inter** (body), `TfSymbols` first in the fallback; all three are already bundled. Signal: cyan, allowed on the today label, the now line, the in-progress dot, the high priority glyph and the one bright moment.
+
+Source: `docs/design/references-2026-11-15/hero-command-dark-blue.jpg` and `hero-command-light.jpg` (stretch decision D-10). Used: the deep navy canvas and card surfaces, the blue primary button, the cyan focus reactor ring, the cool grey-lavender light canvas with white cards. **Not used**, per the reference README: the red primary of the light and red boards (the primary is blue in both modes), the mask emblem, the greeting headline, "mission" wording (nothing in the UI is renamed) and the decorative reactor art. Derived here:
+
+- **Primary.** Light `#1D4ED8` (6.7:1 on white, white label on it 6.7:1); dark `#5B9BFF` with a navy label `#06122B`. The accent fill is the brighter `#2B5FE6` / `#3B82F6` (marks, the FAB).
+- **Signal.** Cyan is its own hue (`sharesAccent` false): light text `#0A6680`, fill `#0B7F9B` (4.1:1 on the canvas, white label 4.6:1), soft `#DDF3F8`; dark text `#3CD6F0`, fill `#22D3EE`, navy label `#04202A`. The in-progress status uses the signal fill.
+- **Light fills.** Amber fill (warning, pending) `#B87500` and high priority `#9E4A08`, darkened from the first pass to reach 3:1 on the canvas and 4.5:1 on the selected row.
+- **Dark layers.** Canvas `#070E1C`, surface `#121F3A` (1.18:1 over the canvas), raised `#1A2B4D`, muted `#1E3052`, divider `#273A5E`; the blue-grey neutrals carry no pure grey.
+- **Rail.** Light `#E2E8F4`, darker than the canvas, with a blue-tinted pill; dark `#050A16`, darker than the canvas, with the cyan focus ring.
+- **Semantics.** Green, amber, coral red and blue are the shared hues; red is only ever a semantic danger, never the primary or the signal.
+- Tooltip navy `#0E1A33` (light) / `#1E3052` (dark); scrim navy at 40 and 60 percent.
+
+| Group | Token | Light | Dark |
+|---|---|---|---|
+| Surfaces | `color.background` | `#EEF1F8` | `#070E1C` |
+| Surfaces | `color.surface` | `#FFFFFF` | `#121F3A` |
+| Surfaces | `color.surfaceSubtle` | `#E4E9F3` | `#1E3052` |
+| Surfaces | `color.surfaceRaised` | `#FFFFFF` | `#1A2B4D` |
+| Surfaces | `color.selected` | `#DCE6FA` | `#14305A` |
+| Primary and accent | `color.primary` | `#1D4ED8` | `#5B9BFF` |
+| Primary and accent | `color.primary.hover` | `#1A43B8` | `#7DB1FF` |
+| Primary and accent | `color.primary.pressed` | `#16399A` | `#4685EB` |
+| Primary and accent | `color.onPrimary` | `#FFFFFF` | `#06122B` |
+| Primary and accent | `accent.text` | `#1D4ED8` | `#5B9BFF` |
+| Primary and accent | `accent.fill` | `#2B5FE6` | `#3B82F6` |
+| Primary and accent | `accent.subtle` | `#E0E8FB` | `#12294F` |
+| Primary and accent | `onAccent (icon)` | `#FFFFFF` | `#06122B` |
+| Signal | `signal.text` | `#0A6680` | `#3CD6F0` |
+| Signal | `signal.fill` | `#0B7F9B` | `#22D3EE` |
+| Signal | `signal.soft` | `#DDF3F8` | `#0E3140` |
+| Signal | `onSignal` | `#FFFFFF` | `#04202A` |
+| Semantic | `success.text` | `#1F7A45` | `#5FD38B` |
+| Semantic | `success.fill` | `#2E9A5C` | `#5FD38B` |
+| Semantic | `success.soft` | `#E0F2E7` | `#123222` |
+| Semantic | `warning.text` | `#8A5A00` | `#F2B84B` |
+| Semantic | `warning.fill` | `#B87500` | `#F2B84B` |
+| Semantic | `warning.soft` | `#FBF0D6` | `#33290F` |
+| Semantic | `danger.text` | `#BE2A2A` | `#F58A84` |
+| Semantic | `danger.fill` | `#D23A3A` | `#F58A84` |
+| Semantic | `danger.soft` | `#FCE9E6` | `#3A1E1F` |
+| Semantic | `info.text` | `#1A62B0` | `#7DB4F2` |
+| Semantic | `info.fill` | `#2B7BD0` | `#7DB4F2` |
+| Semantic | `info.soft` | `#E4EFFA` | `#14283F` |
+| Semantic | `color.onDanger` | `#FFFFFF` | `#1F0A0A` |
+| Text | `text.primary` | `#0E1A33` | `#E8EEFA` |
+| Text | `text.secondary` | `#38476A` | `#B6C3DB` |
+| Text | `text.muted` | `#4A5A7C` | `#93A3BF` |
+| Text | `text.disabled` | `#8C98B2` | `#5E6E8A` |
+| Borders | `border.divider` | `#D8DFEE` | `#273A5E` |
+| Borders | `border.interactive` | `#6B7B9C` | `#6078A0` |
+| Borders | `border.strong` | `#4D5E80` | `#8DA2C4` |
+| Borders | `border.focus (focus ring)` | `#0B6FA0` | `#5CD2F2` |
+| Tooltip and scrim | `tooltip` | `#0E1A33` | `#1E3052` |
+| Tooltip and scrim | `onTooltip` | `#FFFFFF` | `#FFFFFF` |
+| Tooltip and scrim | `scrim (ARGB)` | `#660E1A33` | `#99030812` |
+| Chart | `chart.lead` | `#2B5FE6` | `#3B82F6` |
+| Chart | `chart.step1` | `#4A5A78` | `#B3C1DA` |
+| Chart | `chart.step2` | `#66768F` | `#93A3BF` |
+| Chart | `chart.step3` | `#7C8AA2` | `#7888A4` |
+| Chart | `chart.step4` | `#8795AB` | `#6C7C98` |
+| Status (16.1) | `status.completed` | `#2E9A5C` | `#5FD38B` |
+| Status (16.1) | `status.inProgress` | `#0B7F9B` | `#22D3EE` |
+| Status (16.1) | `status.pending` | `#B87500` | `#F2B84B` |
+| Status (16.1) | `status.notStarted` | `#6B7B9C` | `#93A3BF` |
+| Status (16.1) | `status.onHold` | `#7A5AA8` | `#B096DA` |
+| Status (16.1) | `status.cancelled` | `#D23A3A` | `#F58A84` |
+| Priority (16.2) | `priority.veryHigh` | `#B3261E` | `#F58A84` |
+| Priority (16.2) | `priority.high` | `#9E4A08` | `#EE9B55` |
+| Priority (16.2) | `priority.medium` | `#6E5A00` | `#D8BC4E` |
+| Priority (16.2) | `priority.low` | `#1F6283` | `#6FB6E2` |
+| Priority (16.2) | `priority.veryLow` | `#4D5E80` | `#93A3BF` |
+| Sidebar (19) | `sidebar.background` | `#E2E8F4` | `#050A16` |
+| Sidebar (19) | `sidebar.text` | `#16233F` | `#D5DFF3` |
+| Sidebar (19) | `sidebar.textMuted` | `#4A5C7C` | `#93A3C0` |
+| Sidebar (19) | `sidebar.textActive` | `#123FA8` | `#8FBBFF` |
+| Sidebar (19) | `sidebar.textDisabled` | `#8593AD` | `#5D6C88` |
+| Sidebar (19) | `sidebar.pillActive` | `#CFDCF6` | `#12274D` |
+| Sidebar (19) | `sidebar.pillHover` | `#D9E3F6` | `#0C1830` |
+| Sidebar (19) | `sidebar.divider` | `#D0D9EA` | `#16233F` |
+| Sidebar (19) | `sidebar.focusRing` | `#0B6FA0` | `#5CD2F2` |
+| Sidebar (19) | `sidebar.wordmark` | `#0E1A33` | `#E8EEFA` |
 
 <!-- /palettes -->

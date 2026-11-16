@@ -363,11 +363,14 @@ class _Row extends StatelessWidget {
             time,
             style: text.bodySmall?.copyWith(color: c.textSecondary),
           ),
-          Text(
-            title,
-            style: text.bodyMedium?.copyWith(
-              color: done ? c.textSecondary : c.textPrimary,
-              decoration: done ? TextDecoration.lineThrough : null,
+          TfStrikeSweep(
+            struck: done,
+            color: done ? c.textSecondary : c.textPrimary,
+            child: Text(
+              title,
+              style: text.bodyMedium?.copyWith(
+                color: done ? c.textSecondary : c.textPrimary,
+              ),
             ),
           ),
         ],

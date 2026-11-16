@@ -15343,6 +15343,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appearPaletteGroupMinimal => 'بسيطة';
 
   @override
+  String get appearPaletteGroupBold => 'جريء';
+
+  @override
   String get appearPaletteGroupPrevious => 'مظاهر سابقة';
 
   @override
@@ -15374,6 +15377,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appearPaletteEtchLine => 'رمادي فحمي دافئ وحبر، مع لون جمري واحد.';
+
+  @override
+  String get appearPaletteHeroLine =>
+      'كحلي لوحة القيادة وأزرق ملكي، مع إشارة سماوية واحدة.';
 
   @override
   String appearPaletteRowLabel(String name, String character) {

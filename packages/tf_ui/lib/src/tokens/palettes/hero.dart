@@ -1,0 +1,205 @@
+/// Hero: command-deck navy and royal blue with a cyan "reactor" signal. A
+/// game-flavoured look with no mission wording, no mask and no red primary.
+///
+/// Reference: `docs/design/references-2026-11-15/hero-command-*.jpg` (the
+/// dark blue and light boards; the red boards are not used). The values are
+/// derived and listed in `docs/design/TOKENS.md` section 21.
+library;
+
+import 'dart:ui' show Brightness, Color, FontWeight;
+
+import '../colors.dart';
+import '../palette.dart';
+
+const TfSidebarSet heroSidebarLight = TfSidebarSet(
+  background: Color(0xFFE2E8F4),
+  text: Color(0xFF16233F),
+  textMuted: Color(0xFF4A5C7C),
+  textActive: Color(0xFF123FA8),
+  textDisabled: Color(0xFF8593AD),
+  pillActive: Color(0xFFCFDCF6),
+  pillHover: Color(0xFFD9E3F6),
+  divider: Color(0xFFD0D9EA),
+  focusRing: Color(0xFF0B6FA0),
+  wordmark: Color(0xFF0E1A33),
+);
+
+const TfSidebarSet heroSidebarDark = TfSidebarSet(
+  background: Color(0xFF050A16),
+  text: Color(0xFFD5DFF3),
+  textMuted: Color(0xFF93A3C0),
+  textActive: Color(0xFF8FBBFF),
+  textDisabled: Color(0xFF5D6C88),
+  pillActive: Color(0xFF12274D),
+  pillHover: Color(0xFF0C1830),
+  divider: Color(0xFF16233F),
+  focusRing: Color(0xFF5CD2F2),
+  wordmark: Color(0xFFE8EEFA),
+);
+
+const TfColorSet heroLight = TfColorSet(
+  brightness: Brightness.light,
+  background: Color(0xFFEEF1F8),
+  surface: Color(0xFFFFFFFF),
+  surfaceSubtle: Color(0xFFE4E9F3),
+  surfaceRaised: Color(0xFFFFFFFF),
+  primary: Color(0xFF1D4ED8),
+  primaryHover: Color(0xFF1A43B8),
+  primaryPressed: Color(0xFF16399A),
+  onPrimary: Color(0xFFFFFFFF),
+  onDanger: Color(0xFFFFFFFF),
+  onCopper: Color(0xFFFFFFFF),
+  copperText: Color(0xFF1D4ED8),
+  copperFill: Color(0xFF2B5FE6),
+  copperSubtle: Color(0xFFE0E8FB),
+  selected: Color(0xFFDCE6FA),
+  signalText: Color(0xFF0A6680),
+  signalFill: Color(0xFF0B7F9B),
+  signalSoft: Color(0xFFDDF3F8),
+  onSignal: Color(0xFFFFFFFF),
+  successText: Color(0xFF1F7A45),
+  successFill: Color(0xFF2E9A5C),
+  successSoft: Color(0xFFE0F2E7),
+  warningText: Color(0xFF8A5A00),
+  warningFill: Color(0xFFB87500),
+  warningSoft: Color(0xFFFBF0D6),
+  dangerText: Color(0xFFBE2A2A),
+  dangerFill: Color(0xFFD23A3A),
+  dangerSoft: Color(0xFFFCE9E6),
+  infoText: Color(0xFF1A62B0),
+  infoFill: Color(0xFF2B7BD0),
+  infoSoft: Color(0xFFE4EFFA),
+  textPrimary: Color(0xFF0E1A33),
+  textSecondary: Color(0xFF38476A),
+  textMuted: Color(0xFF4A5A7C),
+  textDisabled: Color(0xFF8C98B2),
+  borderDivider: Color(0xFFD8DFEE),
+  borderInteractive: Color(0xFF6B7B9C),
+  borderStrong: Color(0xFF4D5E80),
+  focusRing: Color(0xFF0B6FA0),
+  tooltip: Color(0xFF0E1A33),
+  onTooltip: Color(0xFFFFFFFF),
+  scrim: Color(0x660E1A33),
+  chart: [
+    Color(0xFF2B5FE6),
+    Color(0xFF4A5A78),
+    Color(0xFF66768F),
+    Color(0xFF7C8AA2),
+    Color(0xFF8795AB),
+  ],
+  status: TfStatusColors(
+    completed: Color(0xFF2E9A5C),
+    inProgress: Color(0xFF0B7F9B),
+    pending: Color(0xFFB87500),
+    notStarted: Color(0xFF6B7B9C),
+    onHold: Color(0xFF7A5AA8),
+    cancelled: Color(0xFFD23A3A),
+  ),
+  priority: TfPriorityColors(
+    veryHigh: Color(0xFFB3261E),
+    high: Color(0xFF9E4A08),
+    medium: Color(0xFF6E5A00),
+    low: Color(0xFF1F6283),
+    veryLow: Color(0xFF4D5E80),
+  ),
+  sidebar: heroSidebarLight,
+);
+
+const TfColorSet heroDark = TfColorSet(
+  brightness: Brightness.dark,
+  background: Color(0xFF070E1C),
+  surface: Color(0xFF121F3A),
+  surfaceSubtle: Color(0xFF1E3052),
+  surfaceRaised: Color(0xFF1A2B4D),
+  primary: Color(0xFF5B9BFF),
+  primaryHover: Color(0xFF7DB1FF),
+  primaryPressed: Color(0xFF4685EB),
+  onPrimary: Color(0xFF06122B),
+  onDanger: Color(0xFF1F0A0A),
+  onCopper: Color(0xFF06122B),
+  copperText: Color(0xFF5B9BFF),
+  copperFill: Color(0xFF3B82F6),
+  copperSubtle: Color(0xFF12294F),
+  selected: Color(0xFF14305A),
+  signalText: Color(0xFF3CD6F0),
+  signalFill: Color(0xFF22D3EE),
+  signalSoft: Color(0xFF0E3140),
+  onSignal: Color(0xFF04202A),
+  successText: Color(0xFF5FD38B),
+  successFill: Color(0xFF5FD38B),
+  successSoft: Color(0xFF123222),
+  warningText: Color(0xFFF2B84B),
+  warningFill: Color(0xFFF2B84B),
+  warningSoft: Color(0xFF33290F),
+  dangerText: Color(0xFFF58A84),
+  dangerFill: Color(0xFFF58A84),
+  dangerSoft: Color(0xFF3A1E1F),
+  infoText: Color(0xFF7DB4F2),
+  infoFill: Color(0xFF7DB4F2),
+  infoSoft: Color(0xFF14283F),
+  textPrimary: Color(0xFFE8EEFA),
+  textSecondary: Color(0xFFB6C3DB),
+  textMuted: Color(0xFF93A3BF),
+  textDisabled: Color(0xFF5E6E8A),
+  borderDivider: Color(0xFF273A5E),
+  borderInteractive: Color(0xFF6078A0),
+  borderStrong: Color(0xFF8DA2C4),
+  focusRing: Color(0xFF5CD2F2),
+  tooltip: Color(0xFF1E3052),
+  onTooltip: Color(0xFFFFFFFF),
+  scrim: Color(0x99030812),
+  chart: [
+    Color(0xFF3B82F6),
+    Color(0xFFB3C1DA),
+    Color(0xFF93A3BF),
+    Color(0xFF7888A4),
+    Color(0xFF6C7C98),
+  ],
+  status: TfStatusColors(
+    completed: Color(0xFF5FD38B),
+    inProgress: Color(0xFF22D3EE),
+    pending: Color(0xFFF2B84B),
+    notStarted: Color(0xFF93A3BF),
+    onHold: Color(0xFFB096DA),
+    cancelled: Color(0xFFF58A84),
+  ),
+  priority: TfPriorityColors(
+    veryHigh: Color(0xFFF58A84),
+    high: Color(0xFFEE9B55),
+    medium: Color(0xFFD8BC4E),
+    low: Color(0xFF6FB6E2),
+    veryLow: Color(0xFF93A3BF),
+  ),
+  sidebar: heroSidebarDark,
+);
+
+/// Hero's fonts. Sora (a geometric, slightly technical face) leads headings
+/// and numerals, Inter carries the body; both are bundled by
+/// `packages/tf_ui/pubspec.yaml`, and the `TfSymbols` subset leads the
+/// fallback so the currency signs the fonts lack never draw as empty boxes.
+const TfPalette heroPalette = TfPalette(
+  id: 'hero',
+  name: 'Hero',
+  group: TfPaletteGroup.bold,
+  light: heroLight,
+  dark: heroDark,
+  fonts: TfFontSet(
+    heading: 'Sora',
+    body: 'Inter',
+    numerals: 'Sora',
+    numeralsWeight: FontWeight.w600,
+    fallback: ['TfSymbols'],
+    variableWeight: {'Sora'},
+    lineHeightScale: {'Sora': 1.05},
+  ),
+  signal: TfSignalRule(
+    sharesAccent: false,
+    allowed: {
+      TfSignalUse.todayLabel,
+      TfSignalUse.nowLine,
+      TfSignalUse.inProgress,
+      TfSignalUse.highPriority,
+      TfSignalUse.brightMoment,
+    },
+  ),
+);

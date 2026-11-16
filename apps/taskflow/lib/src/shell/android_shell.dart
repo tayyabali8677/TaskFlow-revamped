@@ -9,6 +9,7 @@ import '../features/search/command_palette_launcher.dart';
 import '../features/tour/tour_layer.dart';
 import '../features/tour/tour_steps.dart';
 import '../l10n/l10n.dart';
+import 'fab_visibility.dart';
 import 'focus_overlay.dart';
 
 /// The four destinations with their own slot in the bottom bar, in order; the
@@ -86,96 +87,104 @@ class AndroidShell extends ConsumerWidget {
     final visible = ref.watch(visibleDestinationsProvider);
     final onMore = !androidPrimaryDestinations.contains(current);
 
-    return PopScope(
-      canPop: currentIndex == 0,
-      onPopInvokedWithResult: (didPop, result) {
-        if (!didPop) navigationShell.goBranch(0);
-      },
-      child: Scaffold(
-        backgroundColor: c.background,
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const _TopBar(),
-            // Sibling destinations fade and shift a little when the bar
-            // switches (a shared-axis feel); the branches keep their state.
-            Expanded(
-              child: TfSiblingTransition(
-                index: currentIndex,
-                child: navigationShell,
-              ),
-            ),
-          ],
-        ),
-        // The scaffold's button slot sits above the bottom bar, never over
-        // it. A later focus-session control belongs in this same slot's
-        // column so the two cannot collide (CI-INV C-39).
-        floatingActionButton: TourAnchor(
-          target: TourTarget.capture,
-          child: _AddButton(
-            label: l10n.shellCaptureTitle,
-            onPressed: () => launchCapture(context, ref, asSheet: true),
-          ),
-        ),
-        bottomNavigationBar: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // The focus timer sits in the bottom bar, above the navigation:
-            // the add button floats above the whole bar, so none of the
-            // three can overlap.
-            FocusMiniBar(
-              hidden: isFocusHubPath(
-                navigationShell.shellRouteContext.routerState.uri.path,
-              ),
-            ),
-            TourAnchor(
-              target: TourTarget.navigation,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: c.surface,
-                  border: Border(top: BorderSide(color: c.borderDivider)),
+    return _FabScope(
+      resetKey: currentIndex,
+      builder: (context, fab) => PopScope(
+        canPop: currentIndex == 0,
+        onPopInvokedWithResult: (didPop, result) {
+          if (!didPop) navigationShell.goBranch(0);
+        },
+        child: Scaffold(
+          backgroundColor: c.background,
+          body: NotificationListener<ScrollNotification>(
+            onNotification: fab.onNotification,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const _TopBar(),
+                // Sibling destinations fade and shift a little when the bar
+                // switches (a shared-axis feel); the branches keep their state.
+                Expanded(
+                  child: TfSiblingTransition(
+                    index: currentIndex,
+                    child: navigationShell,
+                  ),
                 ),
-                child: SafeArea(
-                  top: false,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: TfSpacing.s3,
-                      vertical: TfSpacing.s2,
-                    ),
-                    child: Row(
-                      children: [
-                        for (final destination in androidPrimaryDestinations)
-                          if (visible.contains(destination))
-                            Expanded(
-                              child: _anchored(
-                                destination,
-                                TfNavItem.bottom(
-                                  key: ValueKey('bottom-${destination.name}'),
-                                  icon:
-                                      TfNavDestinationIcon.iconOf(destination),
-                                  label: destinationLabel(context, destination),
-                                  selected: destination == current,
-                                  onPressed: () => _goTo(destination),
+              ],
+            ),
+          ),
+          // The scaffold's button slot sits above the bottom bar, never over
+          // it. A later focus-session control belongs in this same slot's
+          // column so the two cannot collide (CI-INV C-39).
+          floatingActionButton: TourAnchor(
+            target: TourTarget.capture,
+            child: _AddButton(
+              visibility: fab,
+              label: l10n.shellCaptureTitle,
+              onPressed: () => launchCapture(context, ref, asSheet: true),
+            ),
+          ),
+          bottomNavigationBar: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // The focus timer sits in the bottom bar, above the navigation:
+              // the add button floats above the whole bar, so none of the
+              // three can overlap.
+              FocusMiniBar(
+                hidden: isFocusHubPath(
+                  navigationShell.shellRouteContext.routerState.uri.path,
+                ),
+              ),
+              TourAnchor(
+                target: TourTarget.navigation,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: c.surface,
+                    border: Border(top: BorderSide(color: c.borderDivider)),
+                  ),
+                  child: SafeArea(
+                    top: false,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: TfSpacing.s3,
+                        vertical: TfSpacing.s2,
+                      ),
+                      child: Row(
+                        children: [
+                          for (final destination in androidPrimaryDestinations)
+                            if (visible.contains(destination))
+                              Expanded(
+                                child: _anchored(
+                                  destination,
+                                  TfNavItem.bottom(
+                                    key: ValueKey('bottom-${destination.name}'),
+                                    icon: TfNavDestinationIcon.iconOf(
+                                        destination),
+                                    label:
+                                        destinationLabel(context, destination),
+                                    selected: destination == current,
+                                    onPressed: () => _goTo(destination),
+                                  ),
                                 ),
                               ),
+                          Expanded(
+                            child: TfNavItem.bottom(
+                              key: const ValueKey('bottom-more'),
+                              icon: TfIcons.more,
+                              label: l10n.navMore,
+                              selected: onMore,
+                              onPressed: () => _openMore(context, visible),
                             ),
-                        Expanded(
-                          child: TfNavItem.bottom(
-                            key: const ValueKey('bottom-more'),
-                            icon: TfIcons.more,
-                            label: l10n.navMore,
-                            selected: onMore,
-                            onPressed: () => _openMore(context, visible),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -236,9 +245,45 @@ class _TopBar extends ConsumerWidget {
   }
 }
 
-class _AddButton extends StatefulWidget {
-  const _AddButton({required this.label, required this.onPressed});
+/// Owns the scroll-driven visibility of the add button and puts it back when
+/// the destination changes.
+class _FabScope extends StatefulWidget {
+  const _FabScope({required this.resetKey, required this.builder});
 
+  final int resetKey;
+  final Widget Function(BuildContext context, FabScrollVisibility fab) builder;
+
+  @override
+  State<_FabScope> createState() => _FabScopeState();
+}
+
+class _FabScopeState extends State<_FabScope> {
+  final FabScrollVisibility _fab = FabScrollVisibility();
+
+  @override
+  void didUpdateWidget(_FabScope old) {
+    super.didUpdateWidget(old);
+    if (old.resetKey != widget.resetKey) _fab.show();
+  }
+
+  @override
+  void dispose() {
+    _fab.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder(context, _fab);
+}
+
+class _AddButton extends StatefulWidget {
+  const _AddButton({
+    required this.label,
+    required this.onPressed,
+    required this.visibility,
+  });
+
+  final FabScrollVisibility visibility;
   final String label;
   final VoidCallback onPressed;
 
@@ -280,6 +325,51 @@ class _AddButtonState extends State<_AddButton>
     final c = TfColorSet.of(context);
     final motion = TfMotion.of(context);
     final curved = CurvedAnimation(parent: _appear, curve: motion.enter);
+    // A screen reader user does not scroll by flicking, so the button never
+    // hides for them. Keyboard focus on the button brings it back (below).
+    final alwaysShown = MediaQuery.accessibleNavigationOf(context);
+    return ListenableBuilder(
+      listenable: widget.visibility,
+      builder: (context, child) {
+        final shown = alwaysShown || widget.visibility.visible;
+        // Reduced motion: opacity only, and `base` is zero, so it is instant.
+        return IgnorePointer(
+          key: const ValueKey('shell-fab-ignore'),
+          ignoring: !shown,
+          child: AnimatedSlide(
+            key: const ValueKey('shell-fab-slide'),
+            offset: shown || !motion.allowsMovement
+                ? Offset.zero
+                : const Offset(0, 2),
+            duration: motion.base,
+            curve: shown ? motion.enter : motion.exit,
+            child: AnimatedOpacity(
+              key: const ValueKey('shell-fab-fade'),
+              opacity: shown ? 1 : 0,
+              duration: motion.base,
+              curve: shown ? motion.enter : motion.exit,
+              child: child,
+            ),
+          ),
+        );
+      },
+      child: Focus(
+        canRequestFocus: false,
+        skipTraversal: true,
+        onFocusChange: (focused) {
+          if (focused) widget.visibility.show();
+        },
+        child: _button(context, c, motion, curved),
+      ),
+    );
+  }
+
+  Widget _button(
+    BuildContext context,
+    TfColorSet c,
+    TfMotion motion,
+    Animation<double> curved,
+  ) {
     return FadeTransition(
       opacity: curved,
       child: ScaleTransition(

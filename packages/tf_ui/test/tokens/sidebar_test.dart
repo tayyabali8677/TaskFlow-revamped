@@ -26,6 +26,8 @@ const _treatment = <String, ({_Rail light, _Rail dark})>{
   'kiln': (light: _Rail.darker, dark: _Rail.lighter),
   // Etch: surface-2 rail (#EFEDE9) in light, #0F0E0D (darker) in dark.
   'etch': (light: _Rail.darker, dark: _Rail.darker),
+  // Hero: cool slate rail in light, a navy darker than the canvas in dark.
+  'hero': (light: _Rail.darker, dark: _Rail.darker),
   'tidewater': (light: _Rail.darker, dark: _Rail.darker),
   'classic': (light: _Rail.darker, dark: _Rail.lighter),
 };

@@ -15060,6 +15060,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appearPaletteGroupMinimal => 'Minimalista';
 
   @override
+  String get appearPaletteGroupBold => 'Llamativo';
+
+  @override
   String get appearPaletteGroupPrevious => 'Aspectos anteriores';
 
   @override
@@ -15093,6 +15096,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get appearPaletteEtchLine =>
       'Grafito cálido y tinta, con un único acento de brasa.';
+
+  @override
+  String get appearPaletteHeroLine =>
+      'Azul marino de cabina de mando y azul real, con una señal cian.';
 
   @override
   String appearPaletteRowLabel(String name, String character) {

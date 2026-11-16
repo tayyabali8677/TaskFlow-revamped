@@ -14959,6 +14959,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearPaletteGroupMinimal => 'Minimal';
 
   @override
+  String get appearPaletteGroupBold => 'Bold';
+
+  @override
   String get appearPaletteGroupPrevious => 'Previous looks';
 
   @override
@@ -14991,6 +14994,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get appearPaletteEtchLine =>
       'Warm graphite and ink, with a single ember accent.';
+
+  @override
+  String get appearPaletteHeroLine =>
+      'Command-deck navy and royal blue, with one cyan reactor signal.';
 
   @override
   String appearPaletteRowLabel(String name, String character) {

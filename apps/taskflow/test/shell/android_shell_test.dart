@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -281,6 +282,30 @@ void main() {
       await _pump(tester);
       final handled = await tester.binding.handlePopRoute();
       expect(handled, isFalse);
+    });
+
+    testWidgets(
+        'the system back gesture is left to the shell on another destination '
+        '(predictive back, P16-L3)', (tester) async {
+      final router = await _pump(tester, initialLocation: '/finance');
+      // The Android embedding starts a gesture; the shell blocks the pop
+      // (back goes to Today), so no route is dragged.
+      const codec = StandardMethodCodec();
+      bool? started;
+      await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+        'flutter/backgesture',
+        codec.encodeMethodCall(const MethodCall('startBackGesture', {
+          'touchOffset': <double>[5.0, 300.0],
+          'progress': 0.0,
+          'swipeEdge': 0,
+        })),
+        (data) => started = codec.decodeEnvelope(data!) as bool?,
+      );
+      expect(started, isFalse);
+      // Then the system falls back to a plain back, which the shell handles.
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(router.state.uri.path, '/today');
     });
 
     testWidgets('back closes the More sheet first and stays put', (

@@ -23264,6 +23264,12 @@ abstract class AppLocalizations {
   /// **'Minimal'**
   String get appearPaletteGroupMinimal;
 
+  /// No description provided for @appearPaletteGroupBold.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold'**
+  String get appearPaletteGroupBold;
+
   /// No description provided for @appearPaletteGroupPrevious.
   ///
   /// In en, this message translates to:
@@ -23317,6 +23323,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Warm graphite and ink, with a single ember accent.'**
   String get appearPaletteEtchLine;
+
+  /// No description provided for @appearPaletteHeroLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Command-deck navy and royal blue, with one cyan reactor signal.'**
+  String get appearPaletteHeroLine;
 
   /// Spoken label of one theme in the picker: the theme name (a proper name, never translated) and its one-line character.
   ///

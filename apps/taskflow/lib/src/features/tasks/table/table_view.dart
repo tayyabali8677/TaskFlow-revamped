@@ -292,13 +292,16 @@ class _Cell extends ConsumerWidget {
       case TableColumn.title:
         return _PressLink(
           onOpen: () => TaskDetailRoute(task.id).go(context),
-          child: Text(
-            task.title,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: text.bodyMedium!.copyWith(
-              decoration: closed ? TextDecoration.lineThrough : null,
-              color: closed ? c.textMuted : c.textPrimary,
+          child: TfStrikeSweep(
+            struck: closed,
+            color: c.textMuted,
+            child: Text(
+              task.title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: text.bodyMedium!.copyWith(
+                color: closed ? c.textMuted : c.textPrimary,
+              ),
             ),
           ),
         );

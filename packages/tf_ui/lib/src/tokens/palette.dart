@@ -17,6 +17,7 @@ import 'palettes/classic.dart';
 import 'palettes/ember_moss.dart';
 import 'palettes/etch.dart';
 import 'palettes/grove.dart';
+import 'palettes/hero.dart';
 import 'palettes/kiln.dart';
 import 'palettes/tidewater.dart';
 import 'palettes/velvet_graphite.dart';
@@ -35,6 +36,9 @@ enum TfPaletteGroup {
 
   /// Black and white minimal: Etch.
   minimal,
+
+  /// Bold, game-flavoured looks: Hero.
+  bold,
 
   /// Looks the app shipped before, kept for anyone who liked them.
   previous,
@@ -193,12 +197,13 @@ abstract final class TfPalettes {
   static const TfPalette emberMoss = emberMossPalette;
   static const TfPalette kiln = kilnPalette;
   static const TfPalette etch = etchPalette;
+  static const TfPalette hero = heroPalette;
   static const TfPalette tidewater = tidewaterPalette;
   static const TfPalette classic = classicPalette;
 
   /// Every palette, in the order the picker lists them within a group
   /// (groups in [TfPaletteGroup] order: Recommended, Calm, Warm, Minimal,
-  /// Previous looks).
+  /// Bold, Previous looks).
   static const List<TfPalette> all = [
     grove,
     alpineLedger,
@@ -206,6 +211,7 @@ abstract final class TfPalettes {
     emberMoss,
     kiln,
     etch,
+    hero,
     tidewater,
     classic,
   ];

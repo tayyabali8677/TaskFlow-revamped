@@ -392,14 +392,16 @@ class _BoardCard extends ConsumerWidget {
                           ),
                         ),
                       Expanded(
-                        child: Text(
-                          task.title,
-                          maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
-                          style: text.bodyMedium!.copyWith(
-                            decoration:
-                                closed ? TextDecoration.lineThrough : null,
-                            color: closed ? c.textMuted : c.textPrimary,
+                        child: TfStrikeSweep(
+                          struck: closed,
+                          color: c.textMuted,
+                          child: Text(
+                            task.title,
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                            style: text.bodyMedium!.copyWith(
+                              color: closed ? c.textMuted : c.textPrimary,
+                            ),
                           ),
                         ),
                       ),

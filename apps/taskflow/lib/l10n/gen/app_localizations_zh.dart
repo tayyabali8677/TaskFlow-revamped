@@ -14441,6 +14441,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appearPaletteGroupMinimal => '极简';
 
   @override
+  String get appearPaletteGroupBold => '醒目';
+
+  @override
   String get appearPaletteGroupPrevious => '以前的外观';
 
   @override
@@ -14466,6 +14469,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get appearPaletteEtchLine => '暖石墨与墨色，只有一种余烬强调色。';
+
+  @override
+  String get appearPaletteHeroLine => '指挥台海军蓝与宝蓝，配一抹青色信号。';
 
   @override
   String appearPaletteRowLabel(String name, String character) {
