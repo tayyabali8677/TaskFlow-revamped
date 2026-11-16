@@ -885,7 +885,9 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
       return wrap(
         TfEmptyState.firstUse(
           title: l10n.tasklistEmptyFirstTitle,
-          message: l10n.tasklistEmptyFirst,
+          message: tfIsTouchPlatform(context)
+              ? l10n.tasklistEmptyFirstTouch
+              : l10n.tasklistEmptyFirst,
           actionLabel: l10n.tasklistEmptyFirstAction,
           onAction: () => launchCapture(
             context,

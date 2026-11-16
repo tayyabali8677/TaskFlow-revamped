@@ -122,38 +122,49 @@ class _WeekNavigator extends StatelessWidget {
       dateTimeOf(week.monday),
       dateTimeOf(week.sunday),
     );
+    // The arrows stay beside the date field at any width: the field gives way
+    // (up to 280) instead of pushing the next arrow onto a second line.
     return Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
       spacing: TfSpacing.s2,
       runSpacing: TfSpacing.s2,
       children: [
-        TfIconButton(
-          icon: TfIcons.previous,
-          semanticLabel: l10n.wbrPrevWeek,
-          onPressed: () => onChanged(week.previous.monday),
-        ),
-        SizedBox(
-          width: 280,
-          child: TfDateField(
-            value: toTfDate(week.monday),
-            displayText: label,
-            semanticLabel: l10n.wbrWeekField,
-            labels: datePickerLabels(context),
-            today: tfToday(today),
-            maxDate: toTfDate(today),
-            reserveErrorSpace: false,
-            onChanged: (d) {
-              final next = fromTfDate(d);
-              if (next != null) onChanged(next);
-            },
-          ),
-        ),
-        TfIconButton(
-          icon: TfIcons.next,
-          semanticLabel: l10n.wbrNextWeek,
-          onPressed: week.next.monday > today
-              ? null
-              : () => onChanged(week.next.monday),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TfIconButton(
+              icon: TfIcons.previous,
+              semanticLabel: l10n.wbrPrevWeek,
+              onPressed: () => onChanged(week.previous.monday),
+            ),
+            const SizedBox(width: TfSpacing.s2),
+            Flexible(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 280),
+                child: TfDateField(
+                  value: toTfDate(week.monday),
+                  displayText: label,
+                  semanticLabel: l10n.wbrWeekField,
+                  labels: datePickerLabels(context),
+                  today: tfToday(today),
+                  maxDate: toTfDate(today),
+                  reserveErrorSpace: false,
+                  onChanged: (d) {
+                    final next = fromTfDate(d);
+                    if (next != null) onChanged(next);
+                  },
+                ),
+              ),
+            ),
+            const SizedBox(width: TfSpacing.s2),
+            TfIconButton(
+              icon: TfIcons.next,
+              semanticLabel: l10n.wbrNextWeek,
+              onPressed: week.next.monday > today
+                  ? null
+                  : () => onChanged(week.next.monday),
+            ),
+          ],
         ),
         if (week != thisWeek)
           TfButton.tertiary(

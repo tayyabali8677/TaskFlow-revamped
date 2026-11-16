@@ -204,9 +204,12 @@ void main() {
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
       expect(find.text('Panel body'), findsOneWidget);
-      // Full width: the title row spans the screen.
-      expect(tester.getRect(find.text('Prepare launch presentation')).left,
-          lessThan(40));
+      // Full width: the back button leads the title row, at the start edge.
+      expect(tester.getRect(find.byType(TfIconButton)).left, lessThan(40));
+      expect(
+        tester.getRect(find.text('Prepare launch presentation')).left,
+        greaterThan(tester.getRect(find.byType(TfIconButton)).left),
+      );
       expect(tester.getSize(find.byType(TfIconButton)).shortestSide, 48);
       await androidBack(tester);
       expect(find.text('Panel body'), findsNothing);

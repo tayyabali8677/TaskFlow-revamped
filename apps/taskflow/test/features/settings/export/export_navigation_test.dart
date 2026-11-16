@@ -68,7 +68,7 @@ void main() {
     await tester.tap(find.widgetWithText(TfButton, 'Export your data'));
     await h.settle();
     expect(_path(router), '/settings/export');
-    await tester.tap(find.widgetWithText(TfButton, 'Settings'));
+    await tester.tap(find.widgetWithText(TfButton, 'Back to Settings'));
     await h.settle();
     expect(_path(router), '/settings');
   });
