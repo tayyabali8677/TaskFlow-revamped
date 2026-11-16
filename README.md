@@ -27,6 +27,11 @@ A short guide to using the app is in [`docs/user-guide.md`](docs/user-guide.md).
 | P6 | Money: accounts, transactions, transfers, budgets, savings goals, debts, receipts, dashboard. Money is stored as integer minor units and the ledger is append-only (correct, reverse, void) |
 | P7 | Custom fields, people and votes, Eisenhower matrix, sprints, Gantt timeline, mind map, dependencies, whiteboard, knowledge graph, analytics, automations, RPG progression, configurable Today dashboard, Student mode, onboarding, distraction blocker, voice capture, PDF and other print outputs |
 | P9 | Five languages, language and number-format selector, right-to-left layout, accessibility pass, large-data budgets, release pipelines |
+| P10, P11 | Eight colour themes, each with its own light and dark set and fonts: Grove (default), Alpine Ledger, Velvet Graphite, Ember Moss, Kiln, Etch, Tidewater and Classic. Pick one in Settings, Appearance or during setup; light, dark or system and an accent colour apply on top |
+| P12 | Today v2: one lead card with a segmented ring, schedule, focus timer, mini calendar, habits, projects and money panels, and three layouts (Simple, Balanced, Full dashboard) plus Custom |
+| P13 | Smart defaults in the forms, setup that counts real choices, an honest backup-age notice, streaks from Day 1, amounts shown against budgets, fewer choices up front |
+| P14 | Theme pass: every new screen checked in all eight themes, light and dark (layout at 360 px and 2x text, contrast, labelled controls) |
+| P15 | The old app's missing features: Logbook, Today's note, Saved views, Schedule, year heatmap, monthly statements (PDF and CSV), finance trends, a guided tour, an update check, offline voice input (Android, English, model downloaded on request) and app blocking during focus (Android) |
 
 P8 (old app retirement) was dropped: the old app holds no real data.
 
@@ -36,22 +41,16 @@ English, Urdu (اردو), Simplified Chinese (简体中文), Arabic (العرب�
 
 ### What is not built
 
-From the census in [`docs/handoff/P7-census.md`](docs/handoff/P7-census.md) (items T45-a to T45-h):
+Every item of the census in [`docs/handoff/P7-census.md`](docs/handoff/P7-census.md) is built (the T45 items in P15). Still missing:
 
-- Logbook (completed tasks by day)
-- Daily note (the note for a date)
-- Saved views (named filters)
-- Schedule (a screen of upcoming repeating-task occurrences)
-- Calendar-wide heatmap (habits have their own year heatmap)
-- Monthly account statements
-- Finance trend analytics beyond the Money dashboard
-- (T45-h, very large data, is done: see the ship report and `docs/handoff/P9-perf-budgets.md`.)
-
-Also: web is not a target, and golden (screenshot) tests are not built.
+- Parts of the newer screens (no Logbook date range or export, today's note only, no reordering or syncing of saved views, a fixed 30-day Schedule, no period comparison in finance trends); see the end of [`docs/user-guide.md`](docs/user-guide.md).
+- Voice input in languages other than English, and on Windows. Website blocking, and app blocking on Windows.
+- The optional game-style Hero theme (later).
+- Web is not a target, and golden (screenshot) tests are not built (candidates for approval are in `docs/screenshots/p12/` and `docs/screenshots/p14/`).
 
 ### What is not verified
 
-Headless tests pass for everything above. These have **never run on a real device**: Windows toast with the app closed, Android exact alarms, the Android focus foreground service, sync across three devices, Android IME in the notes editor, FTS5 search on both platforms, Chinese fonts on device, TalkBack and Narrator. The list is in [`docs/handoff/OWNER-CHECKLIST.md`](docs/handoff/OWNER-CHECKLIST.md).
+Headless tests pass for everything above. These have **never run on a real device**: Windows toast with the app closed, Android exact alarms, the Android focus foreground service, sync across three devices, Android IME in the notes editor, FTS5 search on both platforms, Chinese fonts on device, TalkBack and Narrator, voice recognition and app blocking on an Android phone, the update check against a real release, and the eight themes on a real screen. The list is in [`docs/handoff/OWNER-CHECKLIST.md`](docs/handoff/OWNER-CHECKLIST.md).
 
 ---
 
