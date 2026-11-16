@@ -401,14 +401,19 @@ class _Row extends StatelessWidget {
           Expanded(
             child: Padding(
               padding: const EdgeInsets.only(bottom: TfSpacing.s4),
+              // The action goes under the words, so a long title or large
+              // text never squeezes either of them.
               child: action == null
                   ? words
-                  : Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Expanded(child: words),
-                        const SizedBox(width: TfSpacing.s3),
-                        action!,
+                        words,
+                        const SizedBox(height: TfSpacing.s2),
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: action,
+                        ),
                       ],
                     ),
             ),
