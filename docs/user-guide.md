@@ -62,6 +62,12 @@ Today has a quiet "Today's note" link (and a palette command). It opens the note
 
 Accounts, transactions, transfers, budgets, savings goals, debts and receipts, with a dashboard. Amounts are stored as whole minor units (cents, paisa), never as decimals. You do not edit a posted transaction: you correct it, reverse it or void it, and the history stays visible. Currencies include USD, PKR and CNY.
 
+## Year heatmap, statements and trends
+
+- **Year heatmap** (Calendar, "Year view", or the palette): one square for every day of a year, darker for more tasks finished and habits ticked. Choose tasks, habits or both, and step between years. Under the grid it shows the total, the current and longest streak and the best day; select a square (tap, or the arrow keys) to read its date and count, or switch to the table for the same numbers by month. The week starts on the day your language uses, and in Arabic and Urdu the year runs from right to left. On a phone the year scrolls sideways inside its box.
+- **Monthly statements** (Finance, Statements, or the account's "Statement" button): pick an account and a month and read it like a bank statement, with the opening balance, every row and the balance after it, the closing balance and the money in and out. A row you corrected shows "edited"; voided or replaced rows are left out and counted in a note, with a link to the audit view. "Export PDF" and "Export CSV" write the same statement (the CSV in whole minor units); they are also listed on the Export screen, and a cancel writes nothing. Both go away if you hide the Money module.
+- **Finance trends** (Finance, Trends, or the palette): net worth at the end of each month, income against expenses by month, your biggest spending categories and how the top three moved, for the last 3, 6 or 12 months or everything, in one currency at a time. Every chart has "Show the numbers" with the same figures as text. Nothing is drawn when there is too little data; the chart says what it needs instead.
+
 ## Sync between devices
 
 Settings, Sync. One device starts a group and shows a **pairing code**; the others join with it. Data is encrypted with a key derived from that code.
@@ -93,6 +99,6 @@ On Windows press Ctrl+/ for the full list, grouped by context (global, list, edi
 
 ## What is not built
 
-- A calendar-wide heatmap, monthly account Statements, and Finance trend analytics (items T45-e to T45-g in `docs/handoff/P7-census.md`).
+- Logbook (completed tasks by day), Daily note, Saved views, a Schedule screen of upcoming occurrences, (items T45-a to T45-d in `docs/handoff/P7-census.md`; the heatmap, statements and finance trends are built).
 - Importing the old app's data is available but the old app has no real data, and no further work goes into it.
 - Custom shortcut bindings, pinyin sorting for Chinese, translated capture words, and a web version.

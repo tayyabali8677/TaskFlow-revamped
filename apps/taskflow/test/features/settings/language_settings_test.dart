@@ -40,7 +40,26 @@ Future<AppHarness> _app(
   );
   h.container.read(appRouterProvider).go('/settings/$appearancePath');
   await _settle(tester, h);
+  // The page is a lazy list and the theme cards come first: scroll down.
+  await _reveal(tester, find.byKey(const ValueKey('language-select')));
   return h;
+}
+
+/// Scrolls the page until [target] is built, then onto the screen.
+Future<void> _reveal(WidgetTester tester, Finder target) async {
+  if (target.evaluate().isEmpty) {
+    await tester.scrollUntilVisible(
+      target,
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const ValueKey('appearance-screen')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+  }
+  await tester.ensureVisible(target);
 }
 
 Future<void> _settle(WidgetTester tester, AppHarness h) async {
@@ -52,7 +71,7 @@ Future<void> _settle(WidgetTester tester, AppHarness h) async {
 
 Future<void> _choose(WidgetTester tester, AppHarness h, String label) async {
   final select = find.byKey(const ValueKey('language-select'));
-  await tester.ensureVisible(select);
+  await _reveal(tester, select);
   await tester.pump();
   await tester.tap(select);
   await tester.pumpAndSettle();
@@ -77,7 +96,7 @@ void main() {
       (tester) async {
     final h = await _app(tester, FlakyStore());
     final select = find.byKey(const ValueKey('language-select'));
-    await tester.ensureVisible(select);
+    await _reveal(tester, select);
     await tester.pump();
     await tester.tap(select);
     await tester.pumpAndSettle();
@@ -192,7 +211,7 @@ void main() {
 
     // Back to Western digits.
     final select = find.byKey(const ValueKey('number-format-select'));
-    await tester.ensureVisible(select);
+    await _reveal(tester, select);
     await tester.pump();
     await tester.tap(select);
     await tester.pumpAndSettle();

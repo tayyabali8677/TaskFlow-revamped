@@ -174,4 +174,97 @@ void main() {
     expect(read.single.end, LocalDate(2026, 12, 31));
     expect(read.single.keyResults.single, (current: 4.0, target: 10.0));
   });
+
+  group('completion days (the year heatmap)', () {
+    // A device 5 hours ahead of UTC (Pakistan time).
+    DateTime pkt(int ms) => DateTime.fromMillisecondsSinceEpoch(ms, isUtc: true)
+        .add(const Duration(hours: 5));
+
+    Future<void> doneAt(DateTime utc, {String title = 't'}) async {
+      fixture.clock.millis = utc.millisecondsSinceEpoch;
+      final t = await tasks.create(title: title);
+      await tasks.setStatus(t.id, TaskStatus.completed);
+    }
+
+    test('tasks count on their local day, not the UTC day', () async {
+      // 22:30 UTC on the 3rd is 03:30 on the 4th in Pakistan.
+      await doneAt(DateTime.utc(2026, 3, 3, 22, 30));
+      await doneAt(DateTime.utc(2026, 3, 4, 10));
+      // 18:59 UTC is 23:59 local, still the 4th; 19:00 UTC is the 5th.
+      await doneAt(DateTime.utc(2026, 3, 4, 18, 59));
+      await doneAt(DateTime.utc(2026, 3, 4, 19));
+      final r = await AnalyticsReader(db, toLocal: pkt)
+          .completionDays(LocalDate(2026, 3, 1), LocalDate(2026, 3, 31));
+      expect(r.tasks, {LocalDate(2026, 3, 4): 3, LocalDate(2026, 3, 5): 1});
+    });
+
+    test('the same instants in UTC land on other days', () async {
+      await doneAt(DateTime.utc(2026, 3, 3, 22, 30));
+      final r = await AnalyticsReader(
+        db,
+        toLocal: (ms) => DateTime.fromMillisecondsSinceEpoch(ms, isUtc: true),
+      ).completionDays(LocalDate(2026, 3, 1), LocalDate(2026, 3, 31));
+      expect(r.tasks, {LocalDate(2026, 3, 3): 1});
+    });
+
+    test('the range is applied to the local day at both ends', () async {
+      await doneAt(DateTime.utc(2026, 2, 28, 20)); // 1 March, 01:00 local
+      await doneAt(DateTime.utc(2026, 3, 31, 20)); // 1 April, 01:00 local
+      final r = await AnalyticsReader(db, toLocal: pkt)
+          .completionDays(LocalDate(2026, 3, 1), LocalDate(2026, 3, 31));
+      expect(r.tasks, {LocalDate(2026, 3, 1): 1});
+    });
+
+    test('open, deleted and template tasks do not count', () async {
+      fixture.clock.millis =
+          DateTime.utc(2026, 3, 3, 10).millisecondsSinceEpoch;
+      await tasks.create(title: 'open');
+      final gone = await tasks.create(title: 'gone');
+      await tasks.setStatus(gone.id, TaskStatus.completed);
+      await tasks.delete(gone.id);
+      final kept = await tasks.create(title: 'kept');
+      await tasks.setStatus(kept.id, TaskStatus.completed);
+      final r = await AnalyticsReader(db, toLocal: pkt)
+          .completionDays(LocalDate(2026, 3, 1), LocalDate(2026, 3, 31));
+      expect(r.tasks, {LocalDate(2026, 3, 3): 1});
+    });
+
+    test('habit completions count per stored day, live habits only', () async {
+      final habits = HabitRepository(db, fixture.sync, tombstones);
+      final a =
+          await habits.create(name: 'Run', startDate: LocalDate(2026, 3, 1));
+      final b =
+          await habits.create(name: 'Read', startDate: LocalDate(2026, 3, 1));
+      final c =
+          await habits.create(name: 'Old', startDate: LocalDate(2026, 3, 1));
+      await habits.complete(a.id, LocalDate(2026, 3, 2));
+      await habits.complete(b.id, LocalDate(2026, 3, 2));
+      await habits.complete(a.id, LocalDate(2026, 3, 3));
+      await habits.complete(c.id, LocalDate(2026, 3, 3));
+      await habits.complete(a.id, LocalDate(2026, 4, 1)); // out of range
+      await habits.archive(b.id); // history stays
+      await habits.delete(c.id); // gone with the habit
+      final r = await AnalyticsReader(db, toLocal: pkt)
+          .completionDays(LocalDate(2026, 3, 1), LocalDate(2026, 3, 31));
+      expect(r.habits, {LocalDate(2026, 3, 2): 2, LocalDate(2026, 3, 3): 1});
+    });
+
+    test('the heatmap total equals the sum of the days', () async {
+      for (var i = 0; i < 6; i++) {
+        await doneAt(DateTime.utc(2026, 5, 1 + i, 21), title: 'x$i');
+      }
+      final reader = AnalyticsReader(db, toLocal: pkt);
+      final r = await reader.completionDays(
+          LocalDate(2026, 1, 1), LocalDate(2026, 12, 31));
+      final map = CompletionHeatmap.build(
+        from: LocalDate(2026, 1, 1),
+        to: LocalDate(2026, 12, 31),
+        tasks: r.tasks,
+        habits: r.habits,
+      );
+      expect(map.total, 6);
+      expect(map.countOn(LocalDate(2026, 5, 2)), 1,
+          reason: '21:00 UTC is 02:00 the next day in Pakistan');
+    });
+  });
 }

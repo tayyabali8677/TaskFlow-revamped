@@ -23846,4 +23846,491 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get schedPaletteCommand => 'شیڈول پر جائیں';
+
+  @override
+  String get heatTitle => 'سالانہ ہیٹ میپ';
+
+  @override
+  String get heatSubtitle =>
+      'مکمل کیے گئے کام اور نشان زد عادتیں، ہر دن کے لیے ایک خانہ۔';
+
+  @override
+  String get heatOpen => 'سال کا منظر';
+
+  @override
+  String get heatBack => 'کیلنڈر پر واپس';
+
+  @override
+  String get heatPaletteCommand => 'سالانہ ہیٹ میپ کھولیں';
+
+  @override
+  String get heatYearLabel => 'سال';
+
+  @override
+  String get heatPreviousYear => 'پچھلا سال';
+
+  @override
+  String get heatNextYear => 'اگلا سال';
+
+  @override
+  String get heatThisYear => 'اس سال';
+
+  @override
+  String get heatMetricLabel => 'کیا گننا ہے';
+
+  @override
+  String get heatMetricAll => 'کام اور عادتیں';
+
+  @override
+  String get heatMetricTasks => 'کام';
+
+  @override
+  String get heatMetricHabits => 'عادتیں';
+
+  @override
+  String get heatTotal => 'مکمل';
+
+  @override
+  String get heatCurrentStreak => 'موجودہ سلسلہ';
+
+  @override
+  String get heatLongestStreak => 'سب سے لمبا سلسلہ';
+
+  @override
+  String get heatBestDay => 'بہترین دن';
+
+  @override
+  String get heatActiveDays => 'وہ دن جن میں کچھ مکمل ہوا';
+
+  @override
+  String get heatNone => 'ابھی کوئی نہیں';
+
+  @override
+  String heatDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دن',
+      one: '$count دن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String heatCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تکمیلات',
+      one: '$count تکمیل',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String heatBestDayValue(DateTime date, int count) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تکمیلات',
+      one: '$count تکمیل',
+    );
+    return '$dateString، $_temp0';
+  }
+
+  @override
+  String heatDayLabel(DateTime date, int count) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تکمیلات',
+      one: '$count تکمیل',
+      zero: 'کچھ مکمل نہیں ہوا',
+    );
+    return '$dateString: $_temp0';
+  }
+
+  @override
+  String heatDayBreakdown(int tasks, int habits) {
+    String _temp0 = intl.Intl.pluralLogic(
+      tasks,
+      locale: localeName,
+      other: '$tasks کام',
+      one: '$tasks کام',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      habits,
+      locale: localeName,
+      other: 'عادتوں کے $habits دن',
+      one: 'عادت کا $habits دن',
+    );
+    return '$_temp0، $_temp1';
+  }
+
+  @override
+  String get heatSelectHint =>
+      'یہ دیکھنے کے لیے کہ کیا مکمل ہوا، کوئی دن چنیں۔ کی بورڈ سے تیر کی کلیدیں استعمال کریں۔';
+
+  @override
+  String heatGridLabel(String year, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تکمیلات',
+      one: '$count تکمیل',
+    );
+    return 'سال ⁨$year⁩ کا ہیٹ میپ: $_temp0';
+  }
+
+  @override
+  String heatMonthShort(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String heatMonthLong(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get heatLegendLess => 'کم';
+
+  @override
+  String get heatLegendMore => 'زیادہ';
+
+  @override
+  String get heatShowTable => 'جدول کی صورت میں دکھائیں';
+
+  @override
+  String get heatShowGrid => 'خانوں کی صورت میں دکھائیں';
+
+  @override
+  String get heatTableCaption => 'مہینے کے لحاظ سے تکمیلات';
+
+  @override
+  String get heatTableMonth => 'مہینہ';
+
+  @override
+  String get heatTableTasks => 'کام';
+
+  @override
+  String get heatTableHabits => 'عادتیں';
+
+  @override
+  String get heatTableTotal => 'کل';
+
+  @override
+  String heatEmptyTitle(String year) {
+    return '⁨$year⁩ میں کچھ مکمل نہیں ہوا';
+  }
+
+  @override
+  String get heatEmptyBody =>
+      'کوئی کام مکمل کریں یا کوئی عادت نشان زد کریں تو اس کا دن یہاں بھر جائے گا۔';
+
+  @override
+  String get heatErrorTitle => 'ہیٹ میپ لوڈ نہیں ہو سکا';
+
+  @override
+  String get heatErrorBody =>
+      'آپ کے کام اور عادتیں محفوظ ہیں۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get stmtTitle => 'اسٹیٹمنٹس';
+
+  @override
+  String get stmtPaletteCommand => 'ماہانہ اسٹیٹمنٹس کھولیں';
+
+  @override
+  String get stmtOpenForAccount => 'اسٹیٹمنٹ';
+
+  @override
+  String get stmtAccountLabel => 'اکاؤنٹ';
+
+  @override
+  String get stmtThisMonth => 'اس مہینے';
+
+  @override
+  String get stmtOpening => 'ابتدائی بیلنس';
+
+  @override
+  String get stmtClosing => 'اختتامی بیلنس';
+
+  @override
+  String get stmtMoneyIn => 'آمد';
+
+  @override
+  String get stmtMoneyOut => 'اخراج';
+
+  @override
+  String get stmtLinesTitle => 'اس مہینے کے اندراجات';
+
+  @override
+  String get stmtColDate => 'تاریخ';
+
+  @override
+  String get stmtColDescription => 'تفصیل';
+
+  @override
+  String get stmtColCategory => 'زمرہ';
+
+  @override
+  String get stmtColChange => 'تبدیلی';
+
+  @override
+  String get stmtColBalance => 'بیلنس';
+
+  @override
+  String stmtDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String stmtDateAndCategory(String date, String category) {
+    return '⁨$date⁩، ⁨$category⁩';
+  }
+
+  @override
+  String stmtRowLabel(
+      String date, String description, String change, String balance) {
+    return '⁨$date⁩، ⁨$description⁩، تبدیلی ⁨$change⁩، بیلنس ⁨$balance⁩';
+  }
+
+  @override
+  String stmtBalanceRowLabel(String date, String description, String balance) {
+    return '⁨$date⁩، ⁨$description⁩، بیلنس ⁨$balance⁩';
+  }
+
+  @override
+  String get stmtUncategorised => 'بغیر زمرہ';
+
+  @override
+  String get stmtKindTransfer => 'منتقلی';
+
+  @override
+  String get stmtKindContribution => 'بچت میں حصہ';
+
+  @override
+  String get stmtKindRepayment => 'قرض کی ادائیگی';
+
+  @override
+  String get stmtEdited => 'ترمیم شدہ';
+
+  @override
+  String get stmtReversal => 'الٹا اندراج';
+
+  @override
+  String get stmtByCategory => 'زمرے کے لحاظ سے اخراجات';
+
+  @override
+  String stmtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count منسوخ یا تبدیل شدہ اندراجات اس اسٹیٹمنٹ میں شامل نہیں۔',
+      one: '$count منسوخ یا تبدیل شدہ اندراج اس اسٹیٹمنٹ میں شامل نہیں۔',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stmtAuditLink => 'آڈٹ منظر کھولیں';
+
+  @override
+  String get stmtEmptyTitle => 'اس مہینے کوئی لین دین نہیں';
+
+  @override
+  String get stmtEmptyBody =>
+      'اکاؤنٹ میں کوئی سرگرمی نہیں ہوئی۔ ابتدائی اور اختتامی بیلنس برابر ہیں۔';
+
+  @override
+  String get stmtNoAccountsTitle => 'ابھی کوئی اکاؤنٹ نہیں';
+
+  @override
+  String get stmtNoAccountsBody =>
+      'اکاؤنٹ شامل کریں تو اس کے مہینے یہاں اسٹیٹمنٹ کی صورت میں نظر آئیں گے۔';
+
+  @override
+  String get stmtNoAccountsAction => 'اکاؤنٹ شامل کریں';
+
+  @override
+  String get stmtErrorTitle => 'اسٹیٹمنٹ دستیاب نہیں';
+
+  @override
+  String get stmtErrorBody =>
+      'کھاتہ پڑھا نہیں جا سکا، اس لیے کوئی بیلنس نہیں دکھایا جا رہا۔ آپ کے ریکارڈ جوں کے توں ہیں۔';
+
+  @override
+  String get stmtExportPdf => 'PDF برآمد کریں';
+
+  @override
+  String get stmtExportCsv => 'CSV برآمد کریں';
+
+  @override
+  String get stmtExportSection => 'ماہانہ اسٹیٹمنٹ';
+
+  @override
+  String get stmtExportPdfTitle => 'ماہانہ اسٹیٹمنٹ (PDF)';
+
+  @override
+  String get stmtExportCsvTitle => 'ماہانہ اسٹیٹمنٹ (CSV)';
+
+  @override
+  String stmtExportBody(String account, String month) {
+    return '⁨$account⁩، ⁨$month⁩۔ اکاؤنٹ اور مہینہ اسٹیٹمنٹس اسکرین پر چنیں۔';
+  }
+
+  @override
+  String get stmtExportNoAccount => 'اسٹیٹمنٹ چھاپنے کے لیے اکاؤنٹ شامل کریں۔';
+
+  @override
+  String get stmtExportChange => 'اکاؤنٹ اور مہینہ چنیں';
+
+  @override
+  String get stmtPrintTitle => 'اسٹیٹمنٹ';
+
+  @override
+  String get stmtPrintPeriod => 'مدت';
+
+  @override
+  String get fanlTitle => 'رجحانات';
+
+  @override
+  String get fanlSubtitle =>
+      'آپ کی رقم وقت کے ساتھ کیسے بدلی۔ ہر چارٹ کے اعداد ایک ٹیپ کی دوری پر ہیں۔';
+
+  @override
+  String get fanlPaletteCommand => 'مالیاتی رجحانات کھولیں';
+
+  @override
+  String get fanlPeriodLabel => 'مدت';
+
+  @override
+  String fanlPeriodMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مہینے',
+      one: '$count مہینہ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fanlPeriodAll => 'تمام وقت';
+
+  @override
+  String get fanlNoAccountsTitle => 'ابھی کوئی اکاؤنٹ نہیں';
+
+  @override
+  String get fanlNoAccountsBody =>
+      'اکاؤنٹ اور کچھ لین دین شامل کریں تو دیکھ سکیں گے کہ آپ کی رقم کیسے چلتی ہے۔';
+
+  @override
+  String get fanlNoAccountsAction => 'اکاؤنٹ شامل کریں';
+
+  @override
+  String fanlMonthShort(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get fanlUncategorised => 'بغیر زمرہ';
+
+  @override
+  String get fanlNetWorthTitle => 'مجموعی مالیت وقت کے ساتھ';
+
+  @override
+  String get fanlNetWorthSubtitle => 'آپ کے پاس جو کچھ ہے، ہر مہینے کے آخر میں';
+
+  @override
+  String get fanlNeedsNetWorth =>
+      'کم از کم ایک اکاؤنٹ اور موازنے کے لیے دو مہینے';
+
+  @override
+  String fanlNetWorthSummary(String first, String firstMonth, String last,
+      String lastMonth, String change) {
+    return 'مجموعی مالیت ⁨$firstMonth⁩ میں ⁨$first⁩ تھی اور ⁨$lastMonth⁩ میں ⁨$last⁩ ہو گئی، یعنی ⁨$change⁩ کی تبدیلی۔';
+  }
+
+  @override
+  String get fanlCashFlowTitle => 'ماہانہ آمدنی اور اخراجات';
+
+  @override
+  String get fanlCashFlowSubtitle => 'ہر مہینے کتنا آیا اور کتنا گیا';
+
+  @override
+  String get fanlNeedsCashFlow => 'اس مدت میں کم از کم ایک آمدنی یا خرچ';
+
+  @override
+  String get fanlLegendIncome => 'آمدنی';
+
+  @override
+  String get fanlLegendExpense => 'اخراجات';
+
+  @override
+  String fanlCashFlowSummary(String income, String expense, String net) {
+    return 'اس مدت میں آمدنی ⁨$income⁩، اخراجات ⁨$expense⁩، خالص ⁨$net⁩۔';
+  }
+
+  @override
+  String fanlCashFlowRow(String income, String expense, String net) {
+    return 'آمدنی ⁨$income⁩، اخراجات ⁨$expense⁩، خالص ⁨$net⁩';
+  }
+
+  @override
+  String get fanlCategoriesTitle => 'سب سے زیادہ خرچ والے زمرے';
+
+  @override
+  String get fanlCategoriesSubtitle => 'اس مدت کے خالص خرچ کے لحاظ سے';
+
+  @override
+  String get fanlNeedsCategories => 'اس مدت میں کم از کم ایک خرچ';
+
+  @override
+  String fanlShare(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String fanlCategoryValue(String amount, String share) {
+    return '⁨$amount⁩ (⁨$share⁩)';
+  }
+
+  @override
+  String fanlCategoriesSummary(String category, String amount, String share) {
+    return '⁨$category⁩ سب سے آگے ہے: ⁨$amount⁩، یعنی کل خرچ کا ⁨$share⁩۔';
+  }
+
+  @override
+  String get fanlTrendTitle => 'مہینے کے لحاظ سے زمرے کا خرچ';
+
+  @override
+  String get fanlTrendSubtitle => 'تین سب سے بڑے زمرے، مہینہ بہ مہینہ';
+
+  @override
+  String get fanlNeedsTrend => 'کم از کم دو مہینوں میں خرچ';
+
+  @override
+  String fanlTrendSummary(String category, String first, String last) {
+    return 'تین سب سے بڑے زمروں کا ماہانہ خرچ، ⁨$category⁩ سب سے آگے، ⁨$first⁩ سے ⁨$last⁩ تک۔';
+  }
 }

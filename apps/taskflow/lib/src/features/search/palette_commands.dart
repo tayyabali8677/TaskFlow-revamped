@@ -86,6 +86,10 @@ abstract final class PaletteCommandIds {
   static const goSchedule = 'go-schedule';
   static const goDailyNote = 'go-daily-note';
   static const openSavedViews = 'open-saved-views';
+
+  static const goHeatmap = 'go-heatmap';
+  static const goStatements = 'go-statements';
+  static const goFinanceAnalytics = 'go-finance-analytics';
 }
 
 PaletteCommand _go(
@@ -315,6 +319,38 @@ List<PaletteCommand> gapPaletteCommands(AppLocalizations l10n) => [
       ),
     ];
 
+/// The old-version gaps of P15 that live in Calendar and Finance: the year
+/// heatmap (S-23), monthly statements (S-68) and finance trends (S-69).
+List<PaletteCommand> p15PaletteCommands(AppLocalizations l10n) => [
+      PaletteCommand(
+        id: PaletteCommandIds.goHeatmap,
+        title: l10n.heatPaletteCommand,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.calendar]!,
+        keywords: const ['year', 'streak', 'consistency', 'completions'],
+        run: (run) async =>
+            run.context.go(const CalendarHeatmapRoute().location),
+      ),
+      PaletteCommand(
+        id: PaletteCommandIds.goStatements,
+        title: l10n.stmtPaletteCommand,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.finance]!,
+        keywords: const ['statement', 'bank', 'month', 'balance', 'print'],
+        run: (run) async =>
+            run.context.go(const FinanceStatementsRoute().location),
+      ),
+      PaletteCommand(
+        id: PaletteCommandIds.goFinanceAnalytics,
+        title: l10n.fanlPaletteCommand,
+        subtitle: l10n.paletteCmdNavigation,
+        icon: TfIcons.destination[TfDestination.finance]!,
+        keywords: const ['trends', 'net worth', 'cash flow', 'spending'],
+        run: (run) async =>
+            run.context.go(const FinanceAnalyticsRoute().location),
+      ),
+    ];
+
 /// Builders of every registered command list. Append to extend.
 final List<PaletteCommandBuilder> defaultPaletteCommandBuilders = [
   phase1PaletteCommands,
@@ -322,6 +358,7 @@ final List<PaletteCommandBuilder> defaultPaletteCommandBuilders = [
   phase7PaletteCommands,
   canvasPaletteCommands,
   gapPaletteCommands,
+  p15PaletteCommands,
 ];
 
 final paletteCommandBuildersProvider = Provider<List<PaletteCommandBuilder>>(

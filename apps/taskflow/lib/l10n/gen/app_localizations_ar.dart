@@ -24504,4 +24504,513 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get schedPaletteCommand => 'الانتقال إلى الجدول';
+
+  @override
+  String get heatTitle => 'الخريطة الحرارية للسنة';
+
+  @override
+  String get heatSubtitle => 'المهام المنجزة والعادات المسجلة، مربع لكل يوم.';
+
+  @override
+  String get heatOpen => 'عرض السنة';
+
+  @override
+  String get heatBack => 'العودة إلى التقويم';
+
+  @override
+  String get heatPaletteCommand => 'فتح الخريطة الحرارية للسنة';
+
+  @override
+  String get heatYearLabel => 'السنة';
+
+  @override
+  String get heatPreviousYear => 'السنة السابقة';
+
+  @override
+  String get heatNextYear => 'السنة التالية';
+
+  @override
+  String get heatThisYear => 'هذه السنة';
+
+  @override
+  String get heatMetricLabel => 'ما يُحتسب';
+
+  @override
+  String get heatMetricAll => 'المهام والعادات';
+
+  @override
+  String get heatMetricTasks => 'المهام';
+
+  @override
+  String get heatMetricHabits => 'العادات';
+
+  @override
+  String get heatTotal => 'المنجز';
+
+  @override
+  String get heatCurrentStreak => 'السلسلة الحالية';
+
+  @override
+  String get heatLongestStreak => 'أطول سلسلة';
+
+  @override
+  String get heatBestDay => 'أفضل يوم';
+
+  @override
+  String get heatActiveDays => 'أيام فيها إنجاز';
+
+  @override
+  String get heatNone => 'لا يوجد بعد';
+
+  @override
+  String heatDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      many: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String heatCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إنجاز',
+      many: '$count إنجازًا',
+      few: '$count إنجازات',
+      two: 'إنجازان',
+      one: 'إنجاز واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String heatBestDayValue(DateTime date, int count) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إنجاز',
+      many: '$count إنجازًا',
+      few: '$count إنجازات',
+      two: 'إنجازان',
+      one: 'إنجاز واحد',
+    );
+    return '$dateString، $_temp0';
+  }
+
+  @override
+  String heatDayLabel(DateTime date, int count) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إنجاز',
+      many: '$count إنجازًا',
+      few: '$count إنجازات',
+      two: 'إنجازان',
+      one: 'إنجاز واحد',
+      zero: 'لا إنجازات',
+    );
+    return '$dateString: $_temp0';
+  }
+
+  @override
+  String heatDayBreakdown(int tasks, int habits) {
+    String _temp0 = intl.Intl.pluralLogic(
+      tasks,
+      locale: localeName,
+      other: '$tasks مهمة',
+      many: '$tasks مهمة',
+      few: '$tasks مهام',
+      two: 'مهمتان',
+      one: 'مهمة واحدة',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      habits,
+      locale: localeName,
+      other: '$habits يوم عادات',
+      many: '$habits يوم عادات',
+      few: '$habits أيام عادات',
+      two: 'يوما عادة',
+      one: 'يوم عادة واحد',
+    );
+    return '$_temp0، $_temp1';
+  }
+
+  @override
+  String get heatSelectHint =>
+      'اختر يومًا لترى ما أُنجز فيه. باستخدام لوحة المفاتيح استعمل مفاتيح الأسهم.';
+
+  @override
+  String heatGridLabel(String year, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إنجاز',
+      many: '$count إنجازًا',
+      few: '$count إنجازات',
+      two: 'إنجازان',
+      one: 'إنجاز واحد',
+    );
+    return 'الخريطة الحرارية لسنة ⁨$year⁩: $_temp0';
+  }
+
+  @override
+  String heatMonthShort(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String heatMonthLong(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get heatLegendLess => 'أقل';
+
+  @override
+  String get heatLegendMore => 'أكثر';
+
+  @override
+  String get heatShowTable => 'عرض كجدول';
+
+  @override
+  String get heatShowGrid => 'عرض كشبكة';
+
+  @override
+  String get heatTableCaption => 'الإنجازات حسب الشهر';
+
+  @override
+  String get heatTableMonth => 'الشهر';
+
+  @override
+  String get heatTableTasks => 'المهام';
+
+  @override
+  String get heatTableHabits => 'العادات';
+
+  @override
+  String get heatTableTotal => 'المجموع';
+
+  @override
+  String heatEmptyTitle(String year) {
+    return 'لا إنجازات في ⁨$year⁩';
+  }
+
+  @override
+  String get heatEmptyBody => 'أنجز مهمة أو سجّل عادة ويمتلئ يومها هنا.';
+
+  @override
+  String get heatErrorTitle => 'تعذر تحميل الخريطة الحرارية';
+
+  @override
+  String get heatErrorBody => 'مهامك وعاداتك بأمان. حاول مرة أخرى.';
+
+  @override
+  String get stmtTitle => 'كشوف الحساب';
+
+  @override
+  String get stmtPaletteCommand => 'فتح كشوف الحساب الشهرية';
+
+  @override
+  String get stmtOpenForAccount => 'كشف الحساب';
+
+  @override
+  String get stmtAccountLabel => 'الحساب';
+
+  @override
+  String get stmtThisMonth => 'هذا الشهر';
+
+  @override
+  String get stmtOpening => 'الرصيد الافتتاحي';
+
+  @override
+  String get stmtClosing => 'الرصيد الختامي';
+
+  @override
+  String get stmtMoneyIn => 'الداخل';
+
+  @override
+  String get stmtMoneyOut => 'الخارج';
+
+  @override
+  String get stmtLinesTitle => 'حركات هذا الشهر';
+
+  @override
+  String get stmtColDate => 'التاريخ';
+
+  @override
+  String get stmtColDescription => 'الوصف';
+
+  @override
+  String get stmtColCategory => 'الفئة';
+
+  @override
+  String get stmtColChange => 'التغيير';
+
+  @override
+  String get stmtColBalance => 'الرصيد';
+
+  @override
+  String stmtDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String stmtDateAndCategory(String date, String category) {
+    return '⁨$date⁩، ⁨$category⁩';
+  }
+
+  @override
+  String stmtRowLabel(
+      String date, String description, String change, String balance) {
+    return '⁨$date⁩، ⁨$description⁩، التغيير ⁨$change⁩، الرصيد ⁨$balance⁩';
+  }
+
+  @override
+  String stmtBalanceRowLabel(String date, String description, String balance) {
+    return '⁨$date⁩، ⁨$description⁩، الرصيد ⁨$balance⁩';
+  }
+
+  @override
+  String get stmtUncategorised => 'بدون فئة';
+
+  @override
+  String get stmtKindTransfer => 'تحويل';
+
+  @override
+  String get stmtKindContribution => 'مساهمة ادخار';
+
+  @override
+  String get stmtKindRepayment => 'سداد دين';
+
+  @override
+  String get stmtEdited => 'معدّل';
+
+  @override
+  String get stmtReversal => 'عكس';
+
+  @override
+  String get stmtByCategory => 'الإنفاق حسب الفئة';
+
+  @override
+  String stmtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صف ملغى أو مستبدل ليست في هذا الكشف.',
+      many: '$count صفًا ملغى أو مستبدلًا ليست في هذا الكشف.',
+      few: '$count صفوف ملغاة أو مستبدلة ليست في هذا الكشف.',
+      two: 'صفان ملغيان أو مستبدلان ليسا في هذا الكشف.',
+      one: 'صف واحد ملغى أو مستبدل ليس في هذا الكشف.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stmtAuditLink => 'فتح عرض التدقيق';
+
+  @override
+  String get stmtEmptyTitle => 'لا توجد معاملات هذا الشهر';
+
+  @override
+  String get stmtEmptyBody =>
+      'لم يكن للحساب أي نشاط. الرصيد الافتتاحي والختامي متساويان.';
+
+  @override
+  String get stmtNoAccountsTitle => 'لا توجد حسابات بعد';
+
+  @override
+  String get stmtNoAccountsBody => 'أضف حسابًا لتظهر أشهره هنا ككشوف.';
+
+  @override
+  String get stmtNoAccountsAction => 'إضافة حساب';
+
+  @override
+  String get stmtErrorTitle => 'كشف الحساب غير متاح';
+
+  @override
+  String get stmtErrorBody =>
+      'تعذرت قراءة دفتر الحسابات، لذلك لا يُعرض أي رصيد. سجلاتك لم تتغير.';
+
+  @override
+  String get stmtExportPdf => 'تصدير PDF';
+
+  @override
+  String get stmtExportCsv => 'تصدير CSV';
+
+  @override
+  String get stmtExportSection => 'كشف الحساب الشهري';
+
+  @override
+  String get stmtExportPdfTitle => 'كشف الحساب الشهري (PDF)';
+
+  @override
+  String get stmtExportCsvTitle => 'كشف الحساب الشهري (CSV)';
+
+  @override
+  String stmtExportBody(String account, String month) {
+    return '⁨$account⁩، ⁨$month⁩. اختر الحساب والشهر في شاشة كشوف الحساب.';
+  }
+
+  @override
+  String get stmtExportNoAccount => 'أضف حسابًا لطباعة كشف.';
+
+  @override
+  String get stmtExportChange => 'اختيار الحساب والشهر';
+
+  @override
+  String get stmtPrintTitle => 'كشف الحساب';
+
+  @override
+  String get stmtPrintPeriod => 'الفترة';
+
+  @override
+  String get fanlTitle => 'الاتجاهات';
+
+  @override
+  String get fanlSubtitle =>
+      'كيف تحركت أموالك عبر الزمن. أرقام كل مخطط على بُعد نقرة واحدة.';
+
+  @override
+  String get fanlPaletteCommand => 'فتح اتجاهات المالية';
+
+  @override
+  String get fanlPeriodLabel => 'الفترة';
+
+  @override
+  String fanlPeriodMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count شهر',
+      many: '$count شهرًا',
+      few: '$count أشهر',
+      two: 'شهران',
+      one: 'شهر واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fanlPeriodAll => 'كل الفترات';
+
+  @override
+  String get fanlNoAccountsTitle => 'لا توجد حسابات بعد';
+
+  @override
+  String get fanlNoAccountsBody =>
+      'أضف حسابًا وبعض المعاملات لترى كيف تتحرك أموالك.';
+
+  @override
+  String get fanlNoAccountsAction => 'إضافة حساب';
+
+  @override
+  String fanlMonthShort(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get fanlUncategorised => 'بدون فئة';
+
+  @override
+  String get fanlNetWorthTitle => 'صافي الثروة عبر الزمن';
+
+  @override
+  String get fanlNetWorthSubtitle => 'كل ما تملكه في نهاية كل شهر';
+
+  @override
+  String get fanlNeedsNetWorth => 'حساب واحد على الأقل وشهران للمقارنة';
+
+  @override
+  String fanlNetWorthSummary(String first, String firstMonth, String last,
+      String lastMonth, String change) {
+    return 'تغيّر صافي الثروة من ⁨$first⁩ في ⁨$firstMonth⁩ إلى ⁨$last⁩ في ⁨$lastMonth⁩، بفارق ⁨$change⁩.';
+  }
+
+  @override
+  String get fanlCashFlowTitle => 'الدخل والمصروفات حسب الشهر';
+
+  @override
+  String get fanlCashFlowSubtitle => 'ما دخل وما خرج في كل شهر';
+
+  @override
+  String get fanlNeedsCashFlow => 'دخل أو مصروف واحد على الأقل في هذه الفترة';
+
+  @override
+  String get fanlLegendIncome => 'الدخل';
+
+  @override
+  String get fanlLegendExpense => 'المصروفات';
+
+  @override
+  String fanlCashFlowSummary(String income, String expense, String net) {
+    return 'الدخل ⁨$income⁩، المصروفات ⁨$expense⁩، الصافي ⁨$net⁩ خلال هذه الفترة.';
+  }
+
+  @override
+  String fanlCashFlowRow(String income, String expense, String net) {
+    return 'الدخل ⁨$income⁩، المصروفات ⁨$expense⁩، الصافي ⁨$net⁩';
+  }
+
+  @override
+  String get fanlCategoriesTitle => 'أعلى فئات الإنفاق';
+
+  @override
+  String get fanlCategoriesSubtitle => 'مرتبة حسب صافي الإنفاق في هذه الفترة';
+
+  @override
+  String get fanlNeedsCategories => 'مصروف واحد على الأقل في هذه الفترة';
+
+  @override
+  String fanlShare(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String fanlCategoryValue(String amount, String share) {
+    return '⁨$amount⁩ (⁨$share⁩)';
+  }
+
+  @override
+  String fanlCategoriesSummary(String category, String amount, String share) {
+    return '⁨$category⁩ هي الأعلى بمبلغ ⁨$amount⁩، أي ⁨$share⁩ من إجمالي الإنفاق.';
+  }
+
+  @override
+  String get fanlTrendTitle => 'إنفاق الفئات حسب الشهر';
+
+  @override
+  String get fanlTrendSubtitle => 'أكبر ثلاث فئات، شهرًا بشهر';
+
+  @override
+  String get fanlNeedsTrend => 'إنفاق في شهرين على الأقل';
+
+  @override
+  String fanlTrendSummary(String category, String first, String last) {
+    return 'الإنفاق الشهري لأكبر ثلاث فئات، تتصدرها ⁨$category⁩، من ⁨$first⁩ إلى ⁨$last⁩.';
+  }
 }

@@ -18,8 +18,6 @@ import 'package:flutter_test/flutter_test.dart';
 /// each with its reason in the manifest. Keep sorted.
 const Set<String> knownGaps = {
   'F-20', // five languages: P9
-  'S-68', // finance statements
-  'S-69', // finance analytics
   'ST-11', // very large data set: P9-T09
 };
 
@@ -35,7 +33,6 @@ const Set<String> knownPartials = {
   'ST-12', // same
   'F-10', // blocker: focus lock and honest screen, no OS enforcement
   'S-50', // same
-  'S-23', // heatmap: habits only
 };
 
 final class Entry {
@@ -225,6 +222,7 @@ const Set<String> _knownRoutePaths = {
   '/automations',
   '/student',
   '/calendar',
+  '/calendar/heatmap', // S-23 (P15-T05)
   '/plan',
   '/plan/energy',
   '/habits',
@@ -243,6 +241,8 @@ const Set<String> _knownRoutePaths = {
   '/reading',
   '/templates',
   '/finance',
+  '/finance/statements', // S-68 (P15-T06)
+  '/finance/analytics', // S-69 (P15-T07)
   '/rpg',
   '/roadmap',
   '/dependencies',

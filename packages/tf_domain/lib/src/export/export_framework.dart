@@ -10,7 +10,9 @@ library;
 
 import 'dart:typed_data';
 
+import '../value_objects/local_month.dart';
 import 'print_layout.dart';
+import 'statement_print.dart';
 
 enum ExportFormat {
   json('json', 'application/json'),
@@ -81,6 +83,9 @@ final class ExportOptions {
     this.csvUtf8Bom = false,
     this.dueLabel = 'Due',
     this.printLabels,
+    this.statementAccountId,
+    this.statementMonth,
+    this.statementLabels,
   });
 
   /// JSON only: also write rows that were deleted (tombstones). Off by
@@ -96,6 +101,12 @@ final class ExportOptions {
   /// Print outputs only: the words of the layouts, in the person's language.
   /// English when null.
   final PrintLabels? printLabels;
+
+  /// Statement outputs only: which account and month to print, and the words
+  /// and number format to print them with (S-68).
+  final String? statementAccountId;
+  final LocalMonth? statementMonth;
+  final StatementLabels? statementLabels;
 }
 
 /// Everything one run gets.
