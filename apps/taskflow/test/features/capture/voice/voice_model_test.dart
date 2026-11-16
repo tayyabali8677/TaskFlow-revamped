@@ -33,6 +33,7 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../../support/settings_hub.dart';
 import '../../../support/pump_app.dart';
 
 /// A two-file model served by a local server.
@@ -586,10 +587,11 @@ void main() {
         ],
       );
       await app.settle();
+      // Voice input is one of the rows under More settings (P16-K5).
+      await openMoreSettings(tester);
       final row = find.text('Speak tasks into quick capture, recognised on '
           'this device');
-      await tester.scrollUntilVisible(row, 200,
-          scrollable: find.byType(Scrollable).first);
+      await revealInSettingsHub(tester, row);
       await tester.tap(row);
       await app.settle();
       await tester.pumpAndSettle();

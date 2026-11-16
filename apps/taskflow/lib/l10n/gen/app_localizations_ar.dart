@@ -15150,6 +15150,27 @@ class AppLocalizationsAr extends AppLocalizations {
       'البيانات النسخ الاحتياطي الاستعادة الاستيراد التصدير ملف data backup restore import export file';
 
   @override
+  String get shubMoreTitle => 'إعدادات أخرى';
+
+  @override
+  String shubMoreBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إعداد آخر، مثل التصدير وسلامة قاعدة البيانات',
+      many: '$count إعداداً آخر، مثل التصدير وسلامة قاعدة البيانات',
+      few: '$count إعدادات أخرى، مثل التصدير وسلامة قاعدة البيانات',
+      two: 'إعدادان آخران، مثل التصدير وسلامة قاعدة البيانات',
+      one: 'إعداد واحد آخر، مثل التصدير وسلامة قاعدة البيانات',
+      zero: 'لا إعدادات أخرى',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shubMoreBodyOpen => 'معروضة أدناه. انقر مرة أخرى لإخفائها.';
+
+  @override
   String get appearTitle => 'المظهر';
 
   @override

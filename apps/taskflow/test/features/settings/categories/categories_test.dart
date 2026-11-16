@@ -16,6 +16,7 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../../support/settings_hub.dart';
 import '../../../support/overlay_helpers.dart';
 import '../../../support/pump_app.dart';
 import '../../../support/seed.dart';
@@ -370,9 +371,10 @@ void main() {
       final app = await pumpApp(t, useApp: true, size: const Size(1280, 2000));
       app.container.read(appRouterProvider).go('/settings');
       await app.settle();
+      // Categories is one of the rows under More settings (P16-K5).
+      await openMoreSettings(t);
       final row = find.text('Rename or merge the categories on your tasks');
-      await t.scrollUntilVisible(row, 120,
-          scrollable: find.byType(Scrollable).first);
+      await revealInSettingsHub(t, row);
       await t.tap(row);
       await app.settle();
       expect(app.container.read(appRouterProvider).state.uri.path,

@@ -14788,6 +14788,24 @@ class AppLocalizationsUr extends AppLocalizations {
       'ڈیٹا بیک اپ بحال امپورٹ ایکسپورٹ فائل data backup restore import export file';
 
   @override
+  String get shubMoreTitle => 'مزید ترتیبات';
+
+  @override
+  String shubMoreBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مزید ترتیبات، جیسے ایکسپورٹ اور ڈیٹا بیس کی صحت',
+      one: '1 مزید ترتیب، جیسے ایکسپورٹ اور ڈیٹا بیس کی صحت',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shubMoreBodyOpen =>
+      'نیچے دکھائی گئی ہیں۔ چھپانے کے لیے دوبارہ ٹیپ کریں۔';
+
+  @override
   String get appearTitle => 'ظاہری شکل';
 
   @override

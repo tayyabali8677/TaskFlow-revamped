@@ -6038,6 +6038,10 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get shubKeywordsData => _p(super.shubKeywordsData);
   @override
+  String get shubMoreTitle => _p(super.shubMoreTitle);
+  @override
+  String get shubMoreBodyOpen => _p(super.shubMoreBodyOpen);
+  @override
   String get appearTitle => _p(super.appearTitle);
   @override
   String get appearBack => _p(super.appearBack);
@@ -12204,6 +12208,8 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
       _p(super.fdashSliceSpoken(name, percent));
   @override
   String shubNoMatchTitle(String query) => _p(super.shubNoMatchTitle(query));
+  @override
+  String shubMoreBody(int count) => _p(super.shubMoreBody(count));
   @override
   String appearTextPercent(int percent) => _p(super.appearTextPercent(percent));
   @override

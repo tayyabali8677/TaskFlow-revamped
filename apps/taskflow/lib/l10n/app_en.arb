@@ -4761,6 +4761,12 @@
   "shubKeywordsEnergy": "energy zones focus time of day planner",
   "shubKeywordsSync": "sync devices pair phone computer",
   "shubKeywordsData": "data backup restore import export file",
+  "shubMoreTitle": "More settings",
+  "@shubMoreTitle": {"description": "Row at the end of the Settings hub that opens the rarely used settings."},
+  "shubMoreBody": "{count, plural, one{1 more setting, such as export and database health} other{{count} more settings, such as export and database health}}",
+  "@shubMoreBody": {"description": "Second line of the closed More settings row: how many rows it holds.", "placeholders": {"count": {"type": "int"}}},
+  "shubMoreBodyOpen": "Shown below. Tap again to hide them.",
+  "@shubMoreBodyOpen": {"description": "Second line of the open More settings row."},
 
   "appearTitle": "Appearance",
   "appearBack": "Back to Settings",

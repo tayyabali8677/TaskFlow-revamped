@@ -14771,6 +14771,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shubKeywordsData => 'data backup restore import export file';
 
   @override
+  String get shubMoreTitle => 'More settings';
+
+  @override
+  String shubMoreBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more settings, such as export and database health',
+      one: '1 more setting, such as export and database health',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shubMoreBodyOpen => 'Shown below. Tap again to hide them.';
+
+  @override
   String get appearTitle => 'Appearance';
 
   @override

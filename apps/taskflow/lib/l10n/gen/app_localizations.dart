@@ -22934,6 +22934,24 @@ abstract class AppLocalizations {
   /// **'data backup restore import export file'**
   String get shubKeywordsData;
 
+  /// Row at the end of the Settings hub that opens the rarely used settings.
+  ///
+  /// In en, this message translates to:
+  /// **'More settings'**
+  String get shubMoreTitle;
+
+  /// Second line of the closed More settings row: how many rows it holds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 more setting, such as export and database health} other{{count} more settings, such as export and database health}}'**
+  String shubMoreBody(int count);
+
+  /// Second line of the open More settings row.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown below. Tap again to hide them.'**
+  String get shubMoreBodyOpen;
+
   /// No description provided for @appearTitle.
   ///
   /// In en, this message translates to:

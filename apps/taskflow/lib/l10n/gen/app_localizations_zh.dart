@@ -14261,6 +14261,22 @@ class AppLocalizationsZh extends AppLocalizations {
       '数据 备份 恢复 导入 导出 文件 data backup restore import export file';
 
   @override
+  String get shubMoreTitle => '更多设置';
+
+  @override
+  String shubMoreBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '另有 $count 项设置，例如导出和数据库健康状况',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shubMoreBodyOpen => '显示在下方。再次点按可隐藏。';
+
+  @override
   String get appearTitle => '外观';
 
   @override

@@ -17,6 +17,7 @@ import 'package:tf_data/tf_data.dart';
 import 'package:tf_domain/tf_domain.dart';
 import 'package:tf_ui/tf_ui.dart';
 
+import '../../support/settings_hub.dart';
 import '../../support/overlay_helpers.dart';
 import '../../support/pump_app.dart';
 
@@ -313,7 +314,11 @@ void main() {
       addTearDown(router.dispose);
       await pumpApp(tester, router: router, now: DateTime(2026, 11, 2, 9));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Energy zones'));
+      // Energy zones is one of the rows under More settings (P16-K5).
+      await openMoreSettings(tester);
+      final row = find.text('Energy zones');
+      await revealInSettingsHub(tester, row);
+      await tester.tap(row);
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('energy-zones')), findsOneWidget);
       await _unmount(tester);

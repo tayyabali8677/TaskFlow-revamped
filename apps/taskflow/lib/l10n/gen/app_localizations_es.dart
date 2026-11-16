@@ -14868,6 +14868,25 @@ class AppLocalizationsEs extends AppLocalizations {
       'datos copia de seguridad respaldo restaurar importar exportar archivo';
 
   @override
+  String get shubMoreTitle => 'Más ajustes';
+
+  @override
+  String shubMoreBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count ajustes más, como la exportación y el estado de la base de datos',
+      one: '1 ajuste más, como la exportación y el estado de la base de datos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shubMoreBodyOpen =>
+      'Se muestran abajo. Toca de nuevo para ocultarlos.';
+
+  @override
   String get appearTitle => 'Apariencia';
 
   @override
