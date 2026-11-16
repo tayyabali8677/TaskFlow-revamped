@@ -159,6 +159,10 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get commonDismiss => _p(super.commonDismiss);
   @override
+  String get commonBackToTasks => _p(super.commonBackToTasks);
+  @override
+  String get commonBackToProjects => _p(super.commonBackToProjects);
+  @override
   String get errorGenericTitle => _p(super.errorGenericTitle);
   @override
   String get errorGenericBody => _p(super.errorGenericBody);
@@ -2321,6 +2325,8 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   String get calFilterRepeating => _p(super.calFilterRepeating);
   @override
   String get calFilterFocus => _p(super.calFilterFocus);
+  @override
+  String get calMoreLabel => _p(super.calMoreLabel);
   @override
   String get calAllDay => _p(super.calAllDay);
   @override
@@ -11447,6 +11453,9 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String wbrWeekLabel(DateTime start, DateTime end) =>
       _p(super.wbrWeekLabel(start, end));
+  @override
+  String wbrWeekLabelThisYear(DateTime start, DateTime end) =>
+      _p(super.wbrWeekLabelThisYear(start, end));
   @override
   String wbrGlasses(String value) => _p(super.wbrGlasses(value));
   @override

@@ -620,6 +620,18 @@ abstract class AppLocalizations {
   /// **'Dismiss'**
   String get commonDismiss;
 
+  /// No description provided for @commonBackToTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Tasks'**
+  String get commonBackToTasks;
+
+  /// No description provided for @commonBackToProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Projects'**
+  String get commonBackToProjects;
+
   /// Shown by ErrorBoundary for any provider error. It never includes the exception text.
   ///
   /// In en, this message translates to:
@@ -8421,6 +8433,12 @@ abstract class AppLocalizations {
   /// **'Focus sessions'**
   String get calFilterFocus;
 
+  /// Phone calendar: the one button that opens the filters, the daily plan and the year view.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters and more'**
+  String get calMoreLabel;
+
   /// No description provided for @calAllDay.
   ///
   /// In en, this message translates to:
@@ -12873,8 +12891,14 @@ abstract class AppLocalizations {
   /// A week as Monday to Sunday, for example Oct 26 to Nov 1, 2026.
   ///
   /// In en, this message translates to:
-  /// **'{start} to {end}'**
+  /// **'{start} – {end}'**
   String wbrWeekLabel(DateTime start, DateTime end);
+
+  /// A week of the current year as Monday to Sunday without the year, so it fits a phone, for example Oct 26 – Nov 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – {end}'**
+  String wbrWeekLabelThisYear(DateTime start, DateTime end);
 
   /// No description provided for @wbrLoadErrorTitle.
   ///
@@ -22433,7 +22457,7 @@ abstract class AppLocalizations {
   /// No description provided for @frcptStorage.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{No receipt files} one{1 receipt file} other{{count} receipt files}} using {size}'**
+  /// **'{count, plural, =0{No receipt files} one{1 receipt file using {size}} other{{count} receipt files using {size}}}'**
   String frcptStorage(int count, String size);
 
   /// No description provided for @frcptStorageError.

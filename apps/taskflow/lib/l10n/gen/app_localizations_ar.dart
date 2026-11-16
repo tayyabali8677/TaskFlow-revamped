@@ -323,6 +323,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get commonDismiss => 'إخفاء';
 
   @override
+  String get commonBackToTasks => 'العودة إلى المهام';
+
+  @override
+  String get commonBackToProjects => 'الرجوع إلى المشاريع';
+
+  @override
   String get errorGenericTitle => 'تعذّر تحميل هذه الشاشة';
 
   @override
@@ -5435,6 +5441,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get calFilterFocus => 'جلسات التركيز';
 
   @override
+  String get calMoreLabel => 'عوامل التصفية والمزيد';
+
+  @override
   String get calAllDay => 'طوال اليوم';
 
   @override
@@ -8496,7 +8505,17 @@ class AppLocalizationsAr extends AppLocalizations {
     final intl.DateFormat endDateFormat = intl.DateFormat.yMMMd(localeName);
     final String endString = endDateFormat.format(end);
 
-    return 'من $startString إلى $endString';
+    return '$startString – $endString';
+  }
+
+  @override
+  String wbrWeekLabelThisYear(DateTime start, DateTime end) {
+    final intl.DateFormat startDateFormat = intl.DateFormat.MMMd(localeName);
+    final String startString = startDateFormat.format(start);
+    final intl.DateFormat endDateFormat = intl.DateFormat.MMMd(localeName);
+    final String endString = endDateFormat.format(end);
+
+    return '$startString – $endString';
   }
 
   @override
@@ -14776,14 +14795,14 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count ملف إيصال',
-      many: '$count ملف إيصال',
-      few: '$count ملفات إيصالات',
-      two: 'ملفا إيصال',
-      one: 'ملف إيصال واحد',
+      other: '$count ملف إيصال تشغل ⁨$size⁩',
+      many: '$count ملف إيصال تشغل ⁨$size⁩',
+      few: '$count ملفات إيصالات تشغل ⁨$size⁩',
+      two: 'ملفا إيصال يشغلان ⁨$size⁩',
+      one: 'ملف إيصال واحد يشغل ⁨$size⁩',
       zero: 'لا ملفات إيصالات',
     );
-    return '$_temp0 تشغل ⁨$size⁩';
+    return '$_temp0';
   }
 
   @override

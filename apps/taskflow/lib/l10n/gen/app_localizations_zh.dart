@@ -309,6 +309,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonDismiss => '关闭';
 
   @override
+  String get commonBackToTasks => '返回任务';
+
+  @override
+  String get commonBackToProjects => '返回项目';
+
+  @override
   String get errorGenericTitle => '无法加载此页面';
 
   @override
@@ -5067,6 +5073,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get calFilterFocus => '专注时段';
 
   @override
+  String get calMoreLabel => '筛选和更多';
+
+  @override
   String get calAllDay => '全天';
 
   @override
@@ -8007,7 +8016,17 @@ class AppLocalizationsZh extends AppLocalizations {
     final intl.DateFormat endDateFormat = intl.DateFormat.yMMMd(localeName);
     final String endString = endDateFormat.format(end);
 
-    return '$startString 至 $endString';
+    return '$startString – $endString';
+  }
+
+  @override
+  String wbrWeekLabelThisYear(DateTime start, DateTime end) {
+    final intl.DateFormat startDateFormat = intl.DateFormat.MMMd(localeName);
+    final String startString = startDateFormat.format(start);
+    final intl.DateFormat endDateFormat = intl.DateFormat.MMMd(localeName);
+    final String endString = endDateFormat.format(end);
+
+    return '$startString – $endString';
   }
 
   @override
@@ -13921,10 +13940,10 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 个收据文件',
+      other: '$count 个收据文件，占用 $size',
       zero: '没有收据文件',
     );
-    return '$_temp0，占用 $size';
+    return '$_temp0';
   }
 
   @override

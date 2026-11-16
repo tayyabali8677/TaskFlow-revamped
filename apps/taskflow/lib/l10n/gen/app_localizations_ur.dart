@@ -318,6 +318,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get commonDismiss => 'ہٹائیں';
 
   @override
+  String get commonBackToTasks => 'کاموں پر واپس جائیں';
+
+  @override
+  String get commonBackToProjects => 'منصوبوں پر واپس';
+
+  @override
   String get errorGenericTitle => 'یہ سکرین لوڈ نہیں ہو سکی';
 
   @override
@@ -5285,6 +5291,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get calFilterFocus => 'توجہ کے سیشن';
 
   @override
+  String get calMoreLabel => 'فلٹر اور مزید';
+
+  @override
   String get calAllDay => 'سارا دن';
 
   @override
@@ -8300,7 +8309,17 @@ class AppLocalizationsUr extends AppLocalizations {
     final intl.DateFormat endDateFormat = intl.DateFormat.yMMMd(localeName);
     final String endString = endDateFormat.format(end);
 
-    return '$startString تا $endString';
+    return '$startString – $endString';
+  }
+
+  @override
+  String wbrWeekLabelThisYear(DateTime start, DateTime end) {
+    final intl.DateFormat startDateFormat = intl.DateFormat.MMMd(localeName);
+    final String startString = startDateFormat.format(start);
+    final intl.DateFormat endDateFormat = intl.DateFormat.MMMd(localeName);
+    final String endString = endDateFormat.format(end);
+
+    return '$startString – $endString';
   }
 
   @override
@@ -14435,11 +14454,11 @@ class AppLocalizationsUr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'رسید کی $count فائلیں',
-      one: 'رسید کی 1 فائل',
+      other: 'رسید کی $count فائلیں، ⁨$size⁩ استعمال ہو رہا ہے',
+      one: 'رسید کی 1 فائل، ⁨$size⁩ استعمال ہو رہا ہے',
       zero: 'رسید کی کوئی فائل نہیں',
     );
-    return '$_temp0، ⁨$size⁩ استعمال ہو رہا ہے';
+    return '$_temp0';
   }
 
   @override

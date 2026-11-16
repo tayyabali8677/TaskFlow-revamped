@@ -318,6 +318,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonDismiss => 'Dismiss';
 
   @override
+  String get commonBackToTasks => 'Back to Tasks';
+
+  @override
+  String get commonBackToProjects => 'Back to Projects';
+
+  @override
   String get errorGenericTitle => 'Could not load this screen';
 
   @override
@@ -5280,6 +5286,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calFilterFocus => 'Focus sessions';
 
   @override
+  String get calMoreLabel => 'Filters and more';
+
+  @override
   String get calAllDay => 'All day';
 
   @override
@@ -8284,7 +8293,17 @@ class AppLocalizationsEn extends AppLocalizations {
     final intl.DateFormat endDateFormat = intl.DateFormat.yMMMd(localeName);
     final String endString = endDateFormat.format(end);
 
-    return '$startString to $endString';
+    return '$startString – $endString';
+  }
+
+  @override
+  String wbrWeekLabelThisYear(DateTime start, DateTime end) {
+    final intl.DateFormat startDateFormat = intl.DateFormat.MMMd(localeName);
+    final String startString = startDateFormat.format(start);
+    final intl.DateFormat endDateFormat = intl.DateFormat.MMMd(localeName);
+    final String endString = endDateFormat.format(end);
+
+    return '$startString – $endString';
   }
 
   @override
@@ -14418,11 +14437,11 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count receipt files',
-      one: '1 receipt file',
+      other: '$count receipt files using $size',
+      one: '1 receipt file using $size',
       zero: 'No receipt files',
     );
-    return '$_temp0 using $size';
+    return '$_temp0';
   }
 
   @override

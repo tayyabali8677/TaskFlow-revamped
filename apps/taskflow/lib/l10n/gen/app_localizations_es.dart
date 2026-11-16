@@ -320,6 +320,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get commonDismiss => 'Descartar';
 
   @override
+  String get commonBackToTasks => 'Volver a Tareas';
+
+  @override
+  String get commonBackToProjects => 'Volver a Proyectos';
+
+  @override
   String get errorGenericTitle => 'No se pudo cargar esta pantalla';
 
   @override
@@ -5314,6 +5320,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get calFilterFocus => 'Sesiones de enfoque';
 
   @override
+  String get calMoreLabel => 'Filtros y más';
+
+  @override
   String get calAllDay => 'Todo el día';
 
   @override
@@ -8339,7 +8348,17 @@ class AppLocalizationsEs extends AppLocalizations {
     final intl.DateFormat endDateFormat = intl.DateFormat.yMMMd(localeName);
     final String endString = endDateFormat.format(end);
 
-    return '$startString a $endString';
+    return '$startString – $endString';
+  }
+
+  @override
+  String wbrWeekLabelThisYear(DateTime start, DateTime end) {
+    final intl.DateFormat startDateFormat = intl.DateFormat.MMMd(localeName);
+    final String startString = startDateFormat.format(start);
+    final intl.DateFormat endDateFormat = intl.DateFormat.MMMd(localeName);
+    final String endString = endDateFormat.format(end);
+
+    return '$startString – $endString';
   }
 
   @override
@@ -14506,11 +14525,11 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count archivos de comprobantes',
-      one: '1 archivo de comprobante',
+      other: '$count archivos de comprobantes que ocupan $size',
+      one: '1 archivo de comprobante que ocupa $size',
       zero: 'Sin archivos de comprobantes',
     );
-    return '$_temp0 que ocupan $size';
+    return '$_temp0';
   }
 
   @override
