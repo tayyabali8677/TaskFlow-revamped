@@ -7,7 +7,10 @@
 /// * **Income and expenses by month**: grouped bars, income in a neutral step,
 ///   expenses in the lead accent.
 /// * **Top categories**: a ranked list with a bar and the amount and share as
-///   text.
+///   text, and a "See ... transactions" button per category that opens the
+///   transaction list filtered to that category, period and currency (the
+///   drill-down). Uncategorised spending has no button: the list's filter
+///   cannot select "no category".
 /// * **Category spending by month**: the top three categories as lines, the
 ///   first in the lead accent and the others in neutral steps, each named in a
 ///   legend.
@@ -27,6 +30,7 @@ import 'package:tf_ui/tf_ui.dart';
 
 import '../../../l10n/format_scope.dart';
 import '../../../l10n/l10n.dart';
+import '../../../router/app_routes.dart';
 import '../../analytics/analytics_providers.dart' show mapAsync;
 import '../../analytics/chart_frame.dart';
 import '../../analytics/chart_painters.dart';
@@ -259,6 +263,27 @@ class TopCategoriesChart extends ConsumerWidget {
             trendCategoryName(l10n, names, top.first.categoryId),
             moneyLabel(top.first.total, format: format),
             share(top.first),
+          ),
+          footer: Wrap(
+            key: const ValueKey('top-categories-drill'),
+            spacing: TfSpacing.s3,
+            runSpacing: TfSpacing.s2,
+            children: [
+              for (final cat in top)
+                if (cat.categoryId.isNotEmpty)
+                  TfButton.tertiary(
+                    key: ValueKey('drill-${cat.categoryId}'),
+                    label: l10n.fanlDrillButton(
+                      trendCategoryName(l10n, names, cat.categoryId),
+                    ),
+                    onPressed: () => FinanceTransactionsRoute(
+                      categoryId: cat.categoryId,
+                      from: t.months.first.start,
+                      to: t.months.last.end,
+                      currency: t.currency,
+                    ).go(context),
+                  ),
+            ],
           ),
           rows: [
             for (final cat in top)

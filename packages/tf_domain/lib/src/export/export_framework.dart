@@ -10,7 +10,9 @@ library;
 
 import 'dart:typed_data';
 
+import '../finance/finance_analytics.dart';
 import '../value_objects/local_month.dart';
+import '../value_objects/money.dart';
 import 'print_layout.dart';
 import 'statement_print.dart';
 
@@ -86,6 +88,9 @@ final class ExportOptions {
     this.statementAccountId,
     this.statementMonth,
     this.statementLabels,
+    this.trendCurrency,
+    this.trendPeriod,
+    this.trendCompareMonth,
   });
 
   /// JSON only: also write rows that were deleted (tombstones). Off by
@@ -107,6 +112,13 @@ final class ExportOptions {
   final String? statementAccountId;
   final LocalMonth? statementMonth;
   final StatementLabels? statementLabels;
+
+
+  /// Trends output only (S-69): the currency and period of the trends, and
+  /// the month compared with the one before it, as on the Trends screen.
+  final Currency? trendCurrency;
+  final FinanceTrendPeriod? trendPeriod;
+  final LocalMonth? trendCompareMonth;
 }
 
 /// Everything one run gets.

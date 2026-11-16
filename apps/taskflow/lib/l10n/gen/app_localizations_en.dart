@@ -24515,6 +24515,180 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get fanlSavingsTitle => 'Savings rate';
+
+  @override
+  String get fanlSavingsSubtitle =>
+      'The share of income you kept after spending';
+
+  @override
+  String get fanlNeedsSavings => 'some income in this period';
+
+  @override
+  String fanlSavingsSummary(String rate, String income, String expense) {
+    return 'You kept $rate of your income over this period: $income in, $expense out.';
+  }
+
+  @override
+  String fanlSavingsRow(String rate, String income, String expense) {
+    return '$rate ($income in, $expense out)';
+  }
+
+  @override
+  String get fanlSavingsNoIncome => 'No income, so no rate';
+
+  @override
+  String get fanlProjectionTitle => 'This month so far';
+
+  @override
+  String get fanlProjectionSubtitle =>
+      'Where spending is heading at the pace so far';
+
+  @override
+  String get fanlNeedsProjection =>
+      'spending this month and at least two days of it gone';
+
+  @override
+  String fanlProjectionEstimate(String amount, String month) {
+    return 'About $amount by the end of $month';
+  }
+
+  @override
+  String fanlProjectionBasis(String spent, String elapsed, String total) {
+    return 'Based on $spent spent in $elapsed of $total days, at the same pace every day. Rounded, because a few days of spending are only a guide.';
+  }
+
+  @override
+  String fanlProjectionTooEarly(String spent) {
+    return 'Spent $spent so far. Check back after the second day for a projection.';
+  }
+
+  @override
+  String get fanlProjectionRowSpent => 'Spent so far';
+
+  @override
+  String get fanlProjectionRowDays => 'Days gone';
+
+  @override
+  String fanlProjectionRowDaysValue(String elapsed, String total) {
+    return '$elapsed of $total';
+  }
+
+  @override
+  String get fanlProjectionRowEstimate => 'Month end at this pace (rounded)';
+
+  @override
+  String get fanlPayeesTitle => 'Top payees';
+
+  @override
+  String get fanlPayeesSubtitle =>
+      'Where the money went, by the description on each expense';
+
+  @override
+  String get fanlNeedsPayees =>
+      'at least one expense with a description in this period';
+
+  @override
+  String fanlPayeeValue(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments',
+      one: '$count payment',
+    );
+    return '$amount, $_temp0';
+  }
+
+  @override
+  String fanlPayeesSummary(String payee, String amount) {
+    return '$payee is the biggest at $amount.';
+  }
+
+  @override
+  String get fanlPatternTitle => 'Spending by weekday';
+
+  @override
+  String get fanlPatternSubtitle =>
+      'Average spent on each day of the week, up to today';
+
+  @override
+  String fanlPatternSummary(DateTime weekday, String amount) {
+    final intl.DateFormat weekdayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String weekdayString = weekdayDateFormat.format(weekday);
+
+    return '$weekdayString has the highest average spending, $amount a day.';
+  }
+
+  @override
+  String fanlPatternRow(String average, String total, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '$days day',
+    );
+    return '$average a day, $total over $_temp0';
+  }
+
+  @override
+  String get fanlCompareTitle => 'Month against month';
+
+  @override
+  String get fanlCompareSubtitle =>
+      'Spending in one month against the month before, by category';
+
+  @override
+  String get fanlCompareMonthLabel => 'Month to compare';
+
+  @override
+  String get fanlNeedsCompare => 'spending in this month or the month before';
+
+  @override
+  String fanlCompareSummary(String after, String spendAfter, String before,
+      String spendBefore, String change) {
+    return 'Spending in $after was $spendAfter, against $spendBefore in $before: $change.';
+  }
+
+  @override
+  String fanlCompareMore(String amount, String percent) {
+    return '$amount more ($percent)';
+  }
+
+  @override
+  String fanlCompareLess(String amount, String percent) {
+    return '$amount less ($percent)';
+  }
+
+  @override
+  String fanlCompareMoreNoBase(String amount) {
+    return '$amount more, with nothing the month before';
+  }
+
+  @override
+  String get fanlCompareSame => 'the same';
+
+  @override
+  String fanlCompareRow(String before, String after) {
+    return '$before then $after';
+  }
+
+  @override
+  String fanlCompareNotOver(String month) {
+    return '$month is not over yet, so it holds fewer days than the month before.';
+  }
+
+  @override
+  String fanlDrillButton(String category) {
+    return 'See $category transactions';
+  }
+
+  @override
+  String get fanlExportCsv => 'Export CSV';
+
+  @override
+  String get fanlExportTitle => 'Save the trends as CSV';
+
+  @override
   String get tourWelcomeTitle => 'Welcome to TaskFlow';
 
   @override

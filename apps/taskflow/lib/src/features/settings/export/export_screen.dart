@@ -11,7 +11,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tf_data/tf_data.dart'
-    show ExportIds, ExportOverview, PrintExportIds, StatementExportIds;
+    show
+        ExportIds,
+        ExportOverview,
+        PrintExportIds,
+        StatementExportIds,
+        TrendExportIds;
 import 'package:tf_domain/tf_domain.dart' show statementMonthTitle;
 import 'package:tf_ui/tf_ui.dart';
 
@@ -503,6 +508,7 @@ String _exporterName(AppLocalizations l10n, String id) => switch (id) {
       PrintExportIds.standupText => l10n.printStandupTitle,
       StatementExportIds.pdf => l10n.stmtExportPdfTitle,
       StatementExportIds.csv => l10n.stmtExportCsvTitle,
+      TrendExportIds.csv => l10n.fanlExportTitle,
       _ => id,
     };
 

@@ -720,20 +720,62 @@ final class FinanceRoute extends AppRoute {
 /// Transactions (S-59). [accountId] limits the list to one account (the
 /// deep link of an account card).
 final class FinanceTransactionsRoute extends AppRoute {
-  const FinanceTransactionsRoute({this.accountId});
+  const FinanceTransactionsRoute({
+    this.accountId,
+    this.categoryId,
+    this.from,
+    this.to,
+    this.currency,
+  });
 
   final String? accountId;
 
-  factory FinanceTransactionsRoute.fromState(GoRouterState state) =>
-      FinanceTransactionsRoute(
-        accountId: _nonBlank(state.uri.queryParameters['account']),
-      );
+  /// A category drill-down (S-69): the category, the period and the currency
+  /// the list opens on. A malformed value is ignored, never an error.
+  final String? categoryId;
+  final LocalDate? from;
+  final LocalDate? to;
+  final Currency? currency;
+
+  /// Whether the link narrows the list beyond the account.
+  bool get isDrillDown =>
+      categoryId != null || from != null || to != null || currency != null;
+
+  factory FinanceTransactionsRoute.fromState(GoRouterState state) {
+    final q = state.uri.queryParameters;
+    LocalDate? date(String key) {
+      final raw = q[key];
+      return raw == null ? null : LocalDate.tryParse(raw);
+    }
+
+    Currency? currency;
+    final code = q['currency'];
+    for (final c in Currency.known) {
+      if (c.code == code) currency = c;
+    }
+    return FinanceTransactionsRoute(
+      accountId: _nonBlank(q['account']),
+      categoryId: _nonBlank(q['category']),
+      from: date('from'),
+      to: date('to'),
+      currency: currency,
+    );
+  }
 
   @override
-  String get location => Uri(
-        path: '$financePath/$financeTransactionsSegment',
-        queryParameters: accountId == null ? null : {'account': accountId!},
-      ).toString();
+  String get location {
+    final query = <String, String>{
+      if (accountId != null) 'account': accountId!,
+      if (categoryId != null) 'category': categoryId!,
+      if (from != null) 'from': from.toString(),
+      if (to != null) 'to': to.toString(),
+      if (currency != null) 'currency': currency!.code,
+    };
+    return Uri(
+      path: '$financePath/$financeTransactionsSegment',
+      queryParameters: query.isEmpty ? null : query,
+    ).toString();
+  }
 }
 
 /// Monthly statements (S-68). [accountId] and [month] open one statement (the

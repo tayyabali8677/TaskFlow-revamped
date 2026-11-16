@@ -130,3 +130,4 @@ export 'src/export/pdf_fonts.dart';
 export 'src/export/pdf_writer.dart';
 export 'src/export/print_exporters.dart';
 export 'src/export/statement_exporters.dart';
+export 'src/export/trend_exporters.dart';

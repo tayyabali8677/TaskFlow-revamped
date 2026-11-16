@@ -169,6 +169,35 @@ enum FinanceTrendPeriod {
   final int? months;
 }
 
+/// This month's spending so far and where it is heading at the same pace
+/// (S-69 "projected month-end spend").
+///
+/// The method is stated with the figure: [spentSoFar] over [daysElapsed]
+/// days (today counted as a whole day), times [daysInMonth]. [projected] is
+/// that exact product; [estimate] is the same figure rounded to two
+/// significant digits of the major unit ([FinanceAnalytics.roundEstimate]),
+/// which is what a screen shows, because a straight line through a few days
+/// of spending is not accurate to the rupee. Both are null when the month is
+/// too young to say anything ([FinanceAnalytics.minDaysElapsedToProject]) or
+/// nothing was spent yet.
+final class MonthEndProjection {
+  const MonthEndProjection({
+    required this.month,
+    required this.spentSoFar,
+    required this.daysElapsed,
+    required this.daysInMonth,
+    required this.projected,
+    required this.estimate,
+  });
+
+  final LocalMonth month;
+  final Money spentSoFar;
+  final int daysElapsed;
+  final int daysInMonth;
+  final Money? projected;
+  final Money? estimate;
+}
+
 /// Net worth at the end of one month.
 final class NetWorthPoint {
   const NetWorthPoint({required this.month, required this.netWorth});
@@ -207,6 +236,12 @@ final class FinanceTrends {
     required this.cashFlow,
     required this.categories,
     required this.hasRecords,
+    this.savingsRateBasisPoints,
+    this.monthlySavingsRate = const [],
+    this.projection,
+    this.topPayees = const [],
+    this.weekdays = const [],
+    this.patternDays = 0,
   });
 
   final Currency currency;
@@ -225,6 +260,29 @@ final class FinanceTrends {
 
   /// Whether the ledger has any live record in [currency] at all.
   final bool hasRecords;
+
+  /// `(income - expense) / income` over the whole window, in basis points
+  /// rounded toward zero; null when the window had no income
+  /// ([FinanceAnalytics.savingsRateBasisPoints]).
+  final int? savingsRateBasisPoints;
+
+  /// The same rate for each month, aligned with [months].
+  final List<int?> monthlySavingsRate;
+
+  /// This month's spending so far and its projection to the month end.
+  final MonthEndProjection? projection;
+
+  /// The descriptions (payees) with the most spending in the window, largest
+  /// first ([FinanceAnalytics.topDescriptions]); the same window as
+  /// [categories].
+  final List<DescriptionTotal> topPayees;
+
+  /// Spending by weekday, Monday first, over the window up to today (days
+  /// still to come do not dilute the averages).
+  final List<WeekdaySpend> weekdays;
+
+  /// How many days [weekdays] covers.
+  final int patternDays;
 
   Money get totalIncome => cashFlow.fold(
       Money.zero(currency), (Money a, MonthFlow f) => a + f.income);
@@ -320,6 +378,25 @@ abstract final class FinanceAnalytics {
       currency: currency,
       months: months,
     );
+    final windowEnd = months.last.end < today ? months.last.end : today;
+    final current = LocalMonth.of(today);
+    // Spending dated from the 1st to today: a row dated later this month has
+    // not happened yet and is not "so far".
+    var soFar = Money.zero(currency);
+    for (final e in _scoped(entries, currency)) {
+      if (e.date >= current.start && e.date <= today) {
+        soFar += CategoryFlow.spending(e);
+      }
+    }
+    final projected = projectedMonthEndSpend(
+      spentSoFar: soFar,
+      month: current,
+      today: today,
+    );
+    final income =
+        flow.fold(Money.zero(currency), (Money a, MonthFlow f) => a + f.income);
+    final expense = flow.fold(
+        Money.zero(currency), (Money a, MonthFlow f) => a + f.expense);
     return FinanceTrends(
       currency: currency,
       months: months,
@@ -335,7 +412,52 @@ abstract final class FinanceAnalytics {
           ),
       ],
       hasRecords: first != null,
+      savingsRateBasisPoints: savingsRateBasisPoints(income, expense),
+      monthlySavingsRate: [
+        for (final f in flow) savingsRateBasisPoints(f.income, f.expense),
+      ],
+      projection: MonthEndProjection(
+        month: current,
+        spentSoFar: soFar,
+        daysElapsed: today.day,
+        daysInMonth: current.daysInMonth,
+        projected: soFar.isPositive ? projected : null,
+        estimate: soFar.isPositive && projected != null
+            ? roundEstimate(projected)
+            : null,
+      ),
+      topPayees: topDescriptions(
+        entries,
+        currency: currency,
+        from: months.first.start,
+        to: months.last.end,
+      ),
+      weekdays: dailyPattern(
+        entries,
+        currency: currency,
+        from: months.first.start,
+        to: windowEnd,
+      ),
+      patternDays: months.first.start.daysUntil(windowEnd) + 1,
     );
+  }
+
+  /// [amount] rounded half away from zero to two significant digits of the
+  /// major unit, and never finer than one major unit: 12,345.67 becomes
+  /// 12,000, 873.21 becomes 870, 45.10 becomes 45, 0.40 becomes 0. For an
+  /// estimate, so it does not claim a precision it does not have.
+  static Money roundEstimate(Money amount) {
+    final perMajor = amount.currency.minorPerMajor;
+    final major = amount.minorUnits.abs() ~/ perMajor;
+    var step = perMajor;
+    var digits = major.toString().length;
+    while (digits > 2) {
+      step *= 10;
+      digits--;
+    }
+    final minor = amount.minorUnits;
+    final rounded = (minor.abs() + step ~/ 2) ~/ step * step;
+    return Money(minor.isNegative ? -rounded : rounded, amount.currency);
   }
 
   static const int minEntriesToSummarise = 3;

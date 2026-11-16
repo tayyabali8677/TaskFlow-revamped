@@ -22,6 +22,7 @@ import '../registry/table_registry.dart';
 import 'pdf_fonts.dart';
 import 'print_exporters.dart';
 import 'statement_exporters.dart';
+import 'trend_exporters.dart';
 
 /// Stable exporter ids, as stored in tests and mapped to text by the screen.
 abstract final class ExportIds {
@@ -55,6 +56,7 @@ ExporterRegistry buildExporterRegistry(
   final print = PrintExporters(db, compress: compressPdf, fonts: pdfFonts);
   final statements =
       StatementExporters(db, compress: compressPdf, fonts: pdfFonts);
+  final trends = TrendExporters(db);
   return ExporterRegistry([
     ExporterSpec(
       id: ExportIds.jsonFull,
@@ -133,6 +135,12 @@ ExporterRegistry buildExporterRegistry(
       format: ExportFormat.csv,
       group: StatementExportIds.group,
       build: statements.csv,
+    ),
+    ExporterSpec(
+      id: TrendExportIds.csv,
+      format: ExportFormat.csv,
+      group: TrendExportIds.group,
+      build: trends.csv,
     ),
   ]);
 }

@@ -95,11 +95,13 @@ Future<AppHarness> openFinance(
   List<Override> overrides = const [],
   bool settle = true,
   MemoryFileStore? fileStore,
+  LocalDate? today,
 }) async {
   _recordFrameworkErrors();
   final harness = await pumpApp(
     tester,
     home: home,
+    today: today,
     platform: platform,
     size: size,
     textScale: textScale,

@@ -37873,6 +37873,241 @@ abstract class AppLocalizations {
   /// **'Monthly spending in the three biggest categories, led by {category}, from {first} to {last}.'**
   String fanlTrendSummary(String category, String first, String last);
 
+  /// No description provided for @fanlSavingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings rate'**
+  String get fanlSavingsTitle;
+
+  /// No description provided for @fanlSavingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The share of income you kept after spending'**
+  String get fanlSavingsSubtitle;
+
+  /// No description provided for @fanlNeedsSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'some income in this period'**
+  String get fanlNeedsSavings;
+
+  /// Spoken summary and figure of the savings rate. Every value is already written text.
+  ///
+  /// In en, this message translates to:
+  /// **'You kept {rate} of your income over this period: {income} in, {expense} out.'**
+  String fanlSavingsSummary(String rate, String income, String expense);
+
+  /// One month in the savings rate numbers table.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} ({income} in, {expense} out)'**
+  String fanlSavingsRow(String rate, String income, String expense);
+
+  /// No description provided for @fanlSavingsNoIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'No income, so no rate'**
+  String get fanlSavingsNoIncome;
+
+  /// No description provided for @fanlProjectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This month so far'**
+  String get fanlProjectionTitle;
+
+  /// No description provided for @fanlProjectionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where spending is heading at the pace so far'**
+  String get fanlProjectionSubtitle;
+
+  /// No description provided for @fanlNeedsProjection.
+  ///
+  /// In en, this message translates to:
+  /// **'spending this month and at least two days of it gone'**
+  String get fanlNeedsProjection;
+
+  /// The rounded projection of this month's spending. amount and month are already written.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} by the end of {month}'**
+  String fanlProjectionEstimate(String amount, String month);
+
+  /// How the projection is worked out, under the figure. Every value is already written in the reader's digits.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on {spent} spent in {elapsed} of {total} days, at the same pace every day. Rounded, because a few days of spending are only a guide.'**
+  String fanlProjectionBasis(String spent, String elapsed, String total);
+
+  /// Shown instead of a projection on the first day of the month.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent {spent} so far. Check back after the second day for a projection.'**
+  String fanlProjectionTooEarly(String spent);
+
+  /// No description provided for @fanlProjectionRowSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent so far'**
+  String get fanlProjectionRowSpent;
+
+  /// No description provided for @fanlProjectionRowDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days gone'**
+  String get fanlProjectionRowDays;
+
+  /// Days of the month gone, for example 16 of 30. Both are already written in the reader's digits.
+  ///
+  /// In en, this message translates to:
+  /// **'{elapsed} of {total}'**
+  String fanlProjectionRowDaysValue(String elapsed, String total);
+
+  /// No description provided for @fanlProjectionRowEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Month end at this pace (rounded)'**
+  String get fanlProjectionRowEstimate;
+
+  /// No description provided for @fanlPayeesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Top payees'**
+  String get fanlPayeesTitle;
+
+  /// No description provided for @fanlPayeesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where the money went, by the description on each expense'**
+  String get fanlPayeesSubtitle;
+
+  /// No description provided for @fanlNeedsPayees.
+  ///
+  /// In en, this message translates to:
+  /// **'at least one expense with a description in this period'**
+  String get fanlNeedsPayees;
+
+  /// Amount and number of payments beside a payee.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}, {count, plural, one{{count} payment} other{{count} payments}}'**
+  String fanlPayeeValue(String amount, int count);
+
+  /// Spoken summary of the top payees.
+  ///
+  /// In en, this message translates to:
+  /// **'{payee} is the biggest at {amount}.'**
+  String fanlPayeesSummary(String payee, String amount);
+
+  /// No description provided for @fanlPatternTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by weekday'**
+  String get fanlPatternTitle;
+
+  /// No description provided for @fanlPatternSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Average spent on each day of the week, up to today'**
+  String get fanlPatternSubtitle;
+
+  /// Spoken summary of the weekday pattern.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday} has the highest average spending, {amount} a day.'**
+  String fanlPatternSummary(DateTime weekday, String amount);
+
+  /// One weekday in the pattern numbers table.
+  ///
+  /// In en, this message translates to:
+  /// **'{average} a day, {total} over {days, plural, one{{days} day} other{{days} days}}'**
+  String fanlPatternRow(String average, String total, int days);
+
+  /// No description provided for @fanlCompareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Month against month'**
+  String get fanlCompareTitle;
+
+  /// No description provided for @fanlCompareSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending in one month against the month before, by category'**
+  String get fanlCompareSubtitle;
+
+  /// No description provided for @fanlCompareMonthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Month to compare'**
+  String get fanlCompareMonthLabel;
+
+  /// No description provided for @fanlNeedsCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'spending in this month or the month before'**
+  String get fanlNeedsCompare;
+
+  /// Spoken summary of the month comparison. Every value is already written text.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending in {after} was {spendAfter}, against {spendBefore} in {before}: {change}.'**
+  String fanlCompareSummary(String after, String spendAfter, String before,
+      String spendBefore, String change);
+
+  /// Spending rose by an amount and a whole percent.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} more ({percent})'**
+  String fanlCompareMore(String amount, String percent);
+
+  /// Spending fell by an amount and a whole percent.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} less ({percent})'**
+  String fanlCompareLess(String amount, String percent);
+
+  /// Spending rose from nothing, so there is no percent.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} more, with nothing the month before'**
+  String fanlCompareMoreNoBase(String amount);
+
+  /// No description provided for @fanlCompareSame.
+  ///
+  /// In en, this message translates to:
+  /// **'the same'**
+  String get fanlCompareSame;
+
+  /// A category in the comparison table: spending in the earlier month, then the later one.
+  ///
+  /// In en, this message translates to:
+  /// **'{before} then {after}'**
+  String fanlCompareRow(String before, String after);
+
+  /// Note under a comparison whose later month is the current one.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} is not over yet, so it holds fewer days than the month before.'**
+  String fanlCompareNotOver(String month);
+
+  /// Button under the ranked categories that opens the transaction list filtered to that category and period.
+  ///
+  /// In en, this message translates to:
+  /// **'See {category} transactions'**
+  String fanlDrillButton(String category);
+
+  /// No description provided for @fanlExportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get fanlExportCsv;
+
+  /// Title of the save dialog and name of the trends export in progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the trends as CSV'**
+  String get fanlExportTitle;
+
   /// No description provided for @tourWelcomeTitle.
   ///
   /// In en, this message translates to:

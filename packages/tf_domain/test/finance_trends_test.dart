@@ -227,6 +227,106 @@ void main() {
       expect(t.hasRecords, isFalse);
       expect(t.categories, isEmpty);
       expect(t.cashFlow.every((f) => f.net.isZero), isTrue);
+      expect(t.savingsRateBasisPoints, isNull);
+      expect(t.projection!.estimate, isNull);
+      expect(t.topPayees, isEmpty);
+    });
+  });
+
+  group('insights (P16)', () {
+    final today = d('2026-11-15');
+    LedgerEntry pay(String id, int rupees, String date, String? what) =>
+        LedgerEntry(
+          id: id,
+          amount: rs(rupees),
+          type: EntryType.expense,
+          accountId: 'bank',
+          date: d(date),
+          description: what,
+        );
+    final ledger = Ledger(
+      accounts: [AccountOpening(accountId: 'bank', openingBalance: rs(0))],
+      entries: [
+        e('s1', 10000, type: EntryType.income, date: '2026-10-01'),
+        e('s2', 10000, type: EntryType.income, date: '2026-11-01'),
+        pay('a', 2000, '2026-10-05', 'Imtiaz'),
+        pay('b', 1000, '2026-10-06', ' imtiaz  '),
+        pay('c', 500, '2026-11-02', 'Daraz'),
+        pay('d', 1003, '2026-11-09', null),
+        // Monday 2 Nov and Monday 9 Nov; a future-dated row is not "so far".
+        pay('f', 99999, '2026-11-20', 'Later'),
+      ],
+    );
+    FinanceTrends t() => FinanceAnalytics.trends(
+          ledger,
+          currency: pkr,
+          period: FinanceTrendPeriod.months3,
+          today: today,
+        );
+
+    test('savings rate over the window and per month', () {
+      final x = FinanceAnalytics.trends(
+        ledger,
+        currency: pkr,
+        period: FinanceTrendPeriod.months3,
+        today: d('2026-11-15'),
+      );
+      // October: 10,000 in, 3,000 out: 70%. September: no income, no rate.
+      expect(x.monthlySavingsRate[0], isNull);
+      expect(x.monthlySavingsRate[1], 7000);
+      expect(
+        x.savingsRateBasisPoints,
+        FinanceAnalytics.savingsRateBasisPoints(x.totalIncome, x.totalExpense),
+      );
+    });
+
+    test('projection states its basis and rounds the shown estimate', () {
+      final p = t().projection!;
+      expect(p.month, m('2026-11'));
+      // The row dated the 20th has not happened yet: not "so far".
+      expect(p.spentSoFar, rs(500 + 1003));
+      expect(p.daysElapsed, 15);
+      expect(p.daysInMonth, 30);
+      expect(p.projected, rs(1503 * 2));
+      expect(p.estimate, rs(3000), reason: 'two significant digits');
+    });
+
+    test('top payees fold spelling and leave out rows without one', () {
+      final payees = t().topPayees;
+      expect(payees.first.description, 'Later');
+      final imtiaz = payees.firstWhere((x) => x.count == 2);
+      expect(imtiaz.description, 'Imtiaz');
+      expect(imtiaz.total, rs(3000));
+      expect(payees.map((x) => x.description), isNot(contains('')));
+    });
+
+    test('the weekday pattern runs to today, not the month end', () {
+      final x = t();
+      expect(x.weekdays.length, 7);
+      // 1 Sep to 15 Nov is 76 days; the 20th has not come.
+      expect(x.patternDays, 76);
+      expect(x.weekdays.fold<int>(0, (a, w) => a + w.days), 76);
+      final monday = x.weekdays.first;
+      expect(monday.weekday, 1);
+      expect(monday.total, rs(500 + 2000 + 1003),
+          reason: '5 Oct, 2 Nov and 9 Nov are Mondays');
+    });
+
+    test('estimates keep two significant digits and never claim paisa', () {
+      expect(FinanceAnalytics.roundEstimate(Money(1234567, pkr)),
+          Money(1200000, pkr));
+      expect(
+          FinanceAnalytics.roundEstimate(Money(87321, pkr)), Money(87000, pkr));
+      expect(
+          FinanceAnalytics.roundEstimate(Money(4510, pkr)), Money(4500, pkr));
+      expect(FinanceAnalytics.roundEstimate(Money(40, pkr)), Money(0, pkr));
+      expect(FinanceAnalytics.roundEstimate(Money(-87321, pkr)),
+          Money(-87000, pkr));
+      expect(FinanceAnalytics.roundEstimate(Money(12345, Currency.jpy)),
+          Money(12000, Currency.jpy));
+      expect(FinanceAnalytics.roundEstimate(Money(12345, Currency.kwd)),
+          Money(12000, Currency.kwd),
+          reason: '12.345 KWD shows as 12');
     });
   });
 }

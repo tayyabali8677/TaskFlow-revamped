@@ -23573,6 +23573,171 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get fanlSavingsTitle => '储蓄率';
+
+  @override
+  String get fanlSavingsSubtitle => '支出之后留下的收入占比';
+
+  @override
+  String get fanlNeedsSavings => '此期间内有收入';
+
+  @override
+  String fanlSavingsSummary(String rate, String income, String expense) {
+    return '此期间你留下了收入的 $rate：收入 $income，支出 $expense。';
+  }
+
+  @override
+  String fanlSavingsRow(String rate, String income, String expense) {
+    return '$rate（收入 $income，支出 $expense）';
+  }
+
+  @override
+  String get fanlSavingsNoIncome => '没有收入，无法计算';
+
+  @override
+  String get fanlProjectionTitle => '本月至今';
+
+  @override
+  String get fanlProjectionSubtitle => '按目前的速度，支出将走向哪里';
+
+  @override
+  String get fanlNeedsProjection => '本月有支出，且至少已过两天';
+
+  @override
+  String fanlProjectionEstimate(String amount, String month) {
+    return '到 $month 底约 $amount';
+  }
+
+  @override
+  String fanlProjectionBasis(String spent, String elapsed, String total) {
+    return '依据 $total 天中前 $elapsed 天支出的 $spent，按每天相同的速度推算。已取整，因为几天的支出只能作为参考。';
+  }
+
+  @override
+  String fanlProjectionTooEarly(String spent) {
+    return '目前已支出 $spent。第二天之后再来看预测。';
+  }
+
+  @override
+  String get fanlProjectionRowSpent => '至今支出';
+
+  @override
+  String get fanlProjectionRowDays => '已过天数';
+
+  @override
+  String fanlProjectionRowDaysValue(String elapsed, String total) {
+    return '$total 天中的 $elapsed 天';
+  }
+
+  @override
+  String get fanlProjectionRowEstimate => '按此速度的月底支出（取整）';
+
+  @override
+  String get fanlPayeesTitle => '主要收款方';
+
+  @override
+  String get fanlPayeesSubtitle => '钱花到了哪里，按每笔支出的说明归类';
+
+  @override
+  String get fanlNeedsPayees => '此期间内至少有一笔带说明的支出';
+
+  @override
+  String fanlPayeeValue(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 笔',
+    );
+    return '$amount，$_temp0';
+  }
+
+  @override
+  String fanlPayeesSummary(String payee, String amount) {
+    return '$payee 最多，共 $amount。';
+  }
+
+  @override
+  String get fanlPatternTitle => '按星期统计的支出';
+
+  @override
+  String get fanlPatternSubtitle => '截至今天，一周中每天的平均支出';
+
+  @override
+  String fanlPatternSummary(DateTime weekday, String amount) {
+    final intl.DateFormat weekdayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String weekdayString = weekdayDateFormat.format(weekday);
+
+    return '$weekdayString的平均支出最高，每天 $amount。';
+  }
+
+  @override
+  String fanlPatternRow(String average, String total, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days 天',
+    );
+    return '每天 $average，$_temp0共 $total';
+  }
+
+  @override
+  String get fanlCompareTitle => '月度对比';
+
+  @override
+  String get fanlCompareSubtitle => '某月与上月的支出对比，按类别';
+
+  @override
+  String get fanlCompareMonthLabel => '对比月份';
+
+  @override
+  String get fanlNeedsCompare => '本月或上月有支出';
+
+  @override
+  String fanlCompareSummary(String after, String spendAfter, String before,
+      String spendBefore, String change) {
+    return '$after 支出 $spendAfter，$before 为 $spendBefore：$change。';
+  }
+
+  @override
+  String fanlCompareMore(String amount, String percent) {
+    return '多 $amount（$percent）';
+  }
+
+  @override
+  String fanlCompareLess(String amount, String percent) {
+    return '少 $amount（$percent）';
+  }
+
+  @override
+  String fanlCompareMoreNoBase(String amount) {
+    return '多 $amount，上月为零';
+  }
+
+  @override
+  String get fanlCompareSame => '持平';
+
+  @override
+  String fanlCompareRow(String before, String after) {
+    return '$before，之后 $after';
+  }
+
+  @override
+  String fanlCompareNotOver(String month) {
+    return '$month 尚未结束，天数比上月少。';
+  }
+
+  @override
+  String fanlDrillButton(String category) {
+    return '查看 $category 的交易';
+  }
+
+  @override
+  String get fanlExportCsv => '导出 CSV';
+
+  @override
+  String get fanlExportTitle => '将趋势保存为 CSV';
+
+  @override
   String get tourWelcomeTitle => '欢迎使用 TaskFlow';
 
   @override

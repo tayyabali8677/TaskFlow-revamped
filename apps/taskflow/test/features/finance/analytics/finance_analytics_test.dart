@@ -303,7 +303,8 @@ void main() {
           ),
         ],
       );
-      expect(find.byType(TfErrorState), findsNWidgets(4));
+      // Nine charts (four trends, five insights, P16), each failing alone.
+      expect(find.byType(TfErrorState), findsNWidgets(9));
       expect(
           find.byKey(const ValueKey('chart-net-worth-summary')), findsNothing);
       await unmount(tester);

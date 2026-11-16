@@ -152,6 +152,9 @@ class ExportController extends Notifier<ExportRunState> {
     String? statementAccountId,
     LocalMonth? statementMonth,
     StatementLabels? statementLabels,
+    Currency? trendCurrency,
+    FinanceTrendPeriod? trendPeriod,
+    LocalMonth? trendCompareMonth,
     bool copy = false,
   }) async {
     final busy = ref.read(dataBusyProvider.notifier);
@@ -177,6 +180,9 @@ class ExportController extends Notifier<ExportRunState> {
             statementAccountId: statementAccountId,
             statementMonth: statementMonth,
             statementLabels: statementLabels,
+            trendCurrency: trendCurrency,
+            trendPeriod: trendPeriod,
+            trendCompareMonth: trendCompareMonth,
           ),
           onProgress: (p) {
             if (state.runningId == id) {

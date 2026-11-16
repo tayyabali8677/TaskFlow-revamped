@@ -24510,6 +24510,176 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get fanlSavingsTitle => 'بچت کی شرح';
+
+  @override
+  String get fanlSavingsSubtitle => 'خرچ کے بعد آمدنی کا وہ حصہ جو آپ نے بچایا';
+
+  @override
+  String get fanlNeedsSavings => 'اس مدت میں کچھ آمدنی';
+
+  @override
+  String fanlSavingsSummary(String rate, String income, String expense) {
+    return 'اس مدت میں آپ نے اپنی آمدنی کا ⁨$rate⁩ بچایا: آمدنی ⁨$income⁩، خرچ ⁨$expense⁩۔';
+  }
+
+  @override
+  String fanlSavingsRow(String rate, String income, String expense) {
+    return '⁨$rate⁩ (آمدنی ⁨$income⁩، خرچ ⁨$expense⁩)';
+  }
+
+  @override
+  String get fanlSavingsNoIncome => 'کوئی آمدنی نہیں، اس لیے کوئی شرح نہیں';
+
+  @override
+  String get fanlProjectionTitle => 'اس مہینے اب تک';
+
+  @override
+  String get fanlProjectionSubtitle =>
+      'اب تک کی رفتار سے خرچ کہاں تک جا رہا ہے';
+
+  @override
+  String get fanlNeedsProjection =>
+      'اس مہینے میں خرچ اور اس کے کم از کم دو دن گزر چکے ہوں';
+
+  @override
+  String fanlProjectionEstimate(String amount, String month) {
+    return '⁨$month⁩ کے آخر تک تقریباً ⁨$amount⁩';
+  }
+
+  @override
+  String fanlProjectionBasis(String spent, String elapsed, String total) {
+    return '⁨$total⁩ میں سے ⁨$elapsed⁩ دنوں میں ⁨$spent⁩ خرچ کی بنیاد پر، ہر دن اسی رفتار سے۔ گول کیا گیا، کیونکہ چند دنوں کا خرچ صرف ایک اندازہ ہے۔';
+  }
+
+  @override
+  String fanlProjectionTooEarly(String spent) {
+    return 'اب تک ⁨$spent⁩ خرچ ہوئے۔ اندازے کے لیے دوسرے دن کے بعد دیکھیں۔';
+  }
+
+  @override
+  String get fanlProjectionRowSpent => 'اب تک خرچ';
+
+  @override
+  String get fanlProjectionRowDays => 'گزرے ہوئے دن';
+
+  @override
+  String fanlProjectionRowDaysValue(String elapsed, String total) {
+    return '⁨$total⁩ میں سے ⁨$elapsed⁩';
+  }
+
+  @override
+  String get fanlProjectionRowEstimate => 'اسی رفتار سے مہینے کا اختتام (گول)';
+
+  @override
+  String get fanlPayeesTitle => 'سب سے زیادہ ادائیگیاں کن کو';
+
+  @override
+  String get fanlPayeesSubtitle => 'پیسہ کہاں گیا، ہر خرچ کی تفصیل کے لحاظ سے';
+
+  @override
+  String get fanlNeedsPayees => 'اس مدت میں تفصیل والا کم از کم ایک خرچ';
+
+  @override
+  String fanlPayeeValue(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ادائیگیاں',
+      one: '$count ادائیگی',
+    );
+    return '⁨$amount⁩، $_temp0';
+  }
+
+  @override
+  String fanlPayeesSummary(String payee, String amount) {
+    return '⁨$payee⁩ سب سے آگے ہے: ⁨$amount⁩۔';
+  }
+
+  @override
+  String get fanlPatternTitle => 'ہفتے کے دن کے لحاظ سے خرچ';
+
+  @override
+  String get fanlPatternSubtitle => 'ہفتے کے ہر دن کا اوسط خرچ، آج تک';
+
+  @override
+  String fanlPatternSummary(DateTime weekday, String amount) {
+    final intl.DateFormat weekdayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String weekdayString = weekdayDateFormat.format(weekday);
+
+    return '⁨$amount⁩ روزانہ کے ساتھ $weekdayString کا اوسط خرچ سب سے زیادہ ہے۔';
+  }
+
+  @override
+  String fanlPatternRow(String average, String total, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days دنوں',
+      one: '$days دن',
+    );
+    return 'روزانہ ⁨$average⁩، $_temp0 میں ⁨$total⁩';
+  }
+
+  @override
+  String get fanlCompareTitle => 'مہینہ بمقابلہ مہینہ';
+
+  @override
+  String get fanlCompareSubtitle =>
+      'ایک مہینے کا خرچ پچھلے مہینے کے مقابلے میں، زمرے کے لحاظ سے';
+
+  @override
+  String get fanlCompareMonthLabel => 'موازنے کا مہینہ';
+
+  @override
+  String get fanlNeedsCompare => 'اس مہینے یا پچھلے مہینے میں خرچ';
+
+  @override
+  String fanlCompareSummary(String after, String spendAfter, String before,
+      String spendBefore, String change) {
+    return '⁨$after⁩ میں خرچ ⁨$spendAfter⁩ رہا، جبکہ ⁨$before⁩ میں ⁨$spendBefore⁩: ⁨$change⁩۔';
+  }
+
+  @override
+  String fanlCompareMore(String amount, String percent) {
+    return '⁨$amount⁩ زیادہ (⁨$percent⁩)';
+  }
+
+  @override
+  String fanlCompareLess(String amount, String percent) {
+    return '⁨$amount⁩ کم (⁨$percent⁩)';
+  }
+
+  @override
+  String fanlCompareMoreNoBase(String amount) {
+    return '⁨$amount⁩ زیادہ، پچھلے مہینے کچھ نہیں تھا';
+  }
+
+  @override
+  String get fanlCompareSame => 'برابر';
+
+  @override
+  String fanlCompareRow(String before, String after) {
+    return '⁨$before⁩ پھر ⁨$after⁩';
+  }
+
+  @override
+  String fanlCompareNotOver(String month) {
+    return '⁨$month⁩ ابھی ختم نہیں ہوا، اس لیے اس میں پچھلے مہینے سے کم دن ہیں۔';
+  }
+
+  @override
+  String fanlDrillButton(String category) {
+    return '⁨$category⁩ کے لین دین دیکھیں';
+  }
+
+  @override
+  String get fanlExportCsv => 'CSV برآمد کریں';
+
+  @override
+  String get fanlExportTitle => 'رجحانات کو CSV کے طور پر محفوظ کریں';
+
+  @override
   String get tourWelcomeTitle => 'TaskFlow میں خوش آمدید';
 
   @override

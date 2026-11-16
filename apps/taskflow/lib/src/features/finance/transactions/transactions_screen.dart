@@ -57,15 +57,31 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
   @override
   void didUpdateWidget(TransactionsScreen old) {
     super.didUpdateWidget(old);
-    if (old.link?.accountId != widget.link?.accountId) _applyLink();
+    if (old.link?.location != widget.link?.location) _applyLink();
   }
 
   /// A provider is not changed while the tree builds: do it after the frame.
+  /// A drill-down (a category over a period, from Trends) replaces the whole
+  /// filter; an account link only sets the account.
   void _applyLink() {
-    final account = widget.link?.accountId;
+    final link = widget.link;
+    final account = link?.accountId;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      ref.read(txFilterProvider.notifier).setAccount(account);
+      final notifier = ref.read(txFilterProvider.notifier);
+      if (link != null && link.isDrillDown) {
+        notifier.set(
+          TxFilter(
+            accountId: account,
+            categoryId: link.categoryId,
+            from: link.from,
+            to: link.to,
+            currency: link.currency,
+          ),
+        );
+      } else {
+        notifier.setAccount(account);
+      }
     });
   }
 

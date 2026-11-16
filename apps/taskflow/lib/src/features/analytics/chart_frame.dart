@@ -29,6 +29,7 @@ class ChartBody {
     this.legend = const [],
     this.height = 180,
     this.minWidth = 0,
+    this.footer,
   });
 
   /// A body that sizes itself (a list of bars, a block of figures).
@@ -37,6 +38,7 @@ class ChartBody {
     required this.summary,
     required this.rows,
     this.legend = const [],
+    this.footer,
   })  : height = null,
         minWidth = 0;
 
@@ -58,6 +60,11 @@ class ChartBody {
   /// When the chart needs more width than the card has (many points), it
   /// scrolls sideways instead of shrinking.
   final double minWidth;
+
+  /// Controls that act on the chart's data (a drill-down), under the summary
+  /// and outside the chart's hidden-from-assistive-technology picture, so
+  /// they are reachable like any button.
+  final Widget? footer;
 }
 
 class ChartFrame<T> extends ConsumerStatefulWidget {
@@ -71,6 +78,7 @@ class ChartFrame<T> extends ConsumerStatefulWidget {
     this.onRetry,
     this.skeletonHeight = 180,
     this.subtitle,
+    this.controls,
   });
 
   /// Stable id for tests and the chooser, e.g. `trend`.
@@ -85,6 +93,10 @@ class ChartFrame<T> extends ConsumerStatefulWidget {
   final ChartBody Function(BuildContext context, T data) build;
   final VoidCallback? onRetry;
   final double skeletonHeight;
+
+  /// A choice that changes what the chart shows (a month picker), between
+  /// the title and the chart, shown in every state.
+  final Widget? controls;
 
   @override
   ConsumerState<ChartFrame<T>> createState() => _ChartFrameState<T>();
@@ -123,6 +135,10 @@ class _ChartFrameState<T> extends ConsumerState<ChartFrame<T>> {
                   color: c.textSecondary,
                 ),
               ),
+            if (widget.controls != null) ...[
+              const SizedBox(height: TfSpacing.s3),
+              widget.controls!,
+            ],
             const SizedBox(height: TfSpacing.s4),
             ErrorBoundary<ChartResult<T>>(
               value: widget.value,
@@ -208,6 +224,10 @@ class _ChartFrameState<T> extends ConsumerState<ChartFrame<T>> {
           key: ValueKey('chart-${widget.chartKey}-summary'),
           style: theme.textTheme.bodyMedium?.copyWith(color: c.textSecondary),
         ),
+        if (body.footer != null) ...[
+          const SizedBox(height: TfSpacing.s3),
+          body.footer!,
+        ],
         if (body.rows.isNotEmpty) ...[
           const SizedBox(height: TfSpacing.s2),
           Align(

@@ -10015,6 +10015,50 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String get fanlNeedsTrend => _p(super.fanlNeedsTrend);
   @override
+  String get fanlSavingsTitle => _p(super.fanlSavingsTitle);
+  @override
+  String get fanlSavingsSubtitle => _p(super.fanlSavingsSubtitle);
+  @override
+  String get fanlNeedsSavings => _p(super.fanlNeedsSavings);
+  @override
+  String get fanlSavingsNoIncome => _p(super.fanlSavingsNoIncome);
+  @override
+  String get fanlProjectionTitle => _p(super.fanlProjectionTitle);
+  @override
+  String get fanlProjectionSubtitle => _p(super.fanlProjectionSubtitle);
+  @override
+  String get fanlNeedsProjection => _p(super.fanlNeedsProjection);
+  @override
+  String get fanlProjectionRowSpent => _p(super.fanlProjectionRowSpent);
+  @override
+  String get fanlProjectionRowDays => _p(super.fanlProjectionRowDays);
+  @override
+  String get fanlProjectionRowEstimate => _p(super.fanlProjectionRowEstimate);
+  @override
+  String get fanlPayeesTitle => _p(super.fanlPayeesTitle);
+  @override
+  String get fanlPayeesSubtitle => _p(super.fanlPayeesSubtitle);
+  @override
+  String get fanlNeedsPayees => _p(super.fanlNeedsPayees);
+  @override
+  String get fanlPatternTitle => _p(super.fanlPatternTitle);
+  @override
+  String get fanlPatternSubtitle => _p(super.fanlPatternSubtitle);
+  @override
+  String get fanlCompareTitle => _p(super.fanlCompareTitle);
+  @override
+  String get fanlCompareSubtitle => _p(super.fanlCompareSubtitle);
+  @override
+  String get fanlCompareMonthLabel => _p(super.fanlCompareMonthLabel);
+  @override
+  String get fanlNeedsCompare => _p(super.fanlNeedsCompare);
+  @override
+  String get fanlCompareSame => _p(super.fanlCompareSame);
+  @override
+  String get fanlExportCsv => _p(super.fanlExportCsv);
+  @override
+  String get fanlExportTitle => _p(super.fanlExportTitle);
+  @override
   String get tourWelcomeTitle => _p(super.tourWelcomeTitle);
   @override
   String get tourWelcomeBody => _p(super.tourWelcomeBody);
@@ -13458,6 +13502,59 @@ class AppLocalizationsPseudo extends AppLocalizationsEn {
   @override
   String fanlTrendSummary(String category, String first, String last) =>
       _p(super.fanlTrendSummary(category, first, last));
+  @override
+  String fanlSavingsSummary(String rate, String income, String expense) =>
+      _p(super.fanlSavingsSummary(rate, income, expense));
+  @override
+  String fanlSavingsRow(String rate, String income, String expense) =>
+      _p(super.fanlSavingsRow(rate, income, expense));
+  @override
+  String fanlProjectionEstimate(String amount, String month) =>
+      _p(super.fanlProjectionEstimate(amount, month));
+  @override
+  String fanlProjectionBasis(String spent, String elapsed, String total) =>
+      _p(super.fanlProjectionBasis(spent, elapsed, total));
+  @override
+  String fanlProjectionTooEarly(String spent) =>
+      _p(super.fanlProjectionTooEarly(spent));
+  @override
+  String fanlProjectionRowDaysValue(String elapsed, String total) =>
+      _p(super.fanlProjectionRowDaysValue(elapsed, total));
+  @override
+  String fanlPayeeValue(String amount, int count) =>
+      _p(super.fanlPayeeValue(amount, count));
+  @override
+  String fanlPayeesSummary(String payee, String amount) =>
+      _p(super.fanlPayeesSummary(payee, amount));
+  @override
+  String fanlPatternSummary(DateTime weekday, String amount) =>
+      _p(super.fanlPatternSummary(weekday, amount));
+  @override
+  String fanlPatternRow(String average, String total, int days) =>
+      _p(super.fanlPatternRow(average, total, days));
+  @override
+  String fanlCompareSummary(String after, String spendAfter, String before,
+          String spendBefore, String change) =>
+      _p(super
+          .fanlCompareSummary(after, spendAfter, before, spendBefore, change));
+  @override
+  String fanlCompareMore(String amount, String percent) =>
+      _p(super.fanlCompareMore(amount, percent));
+  @override
+  String fanlCompareLess(String amount, String percent) =>
+      _p(super.fanlCompareLess(amount, percent));
+  @override
+  String fanlCompareMoreNoBase(String amount) =>
+      _p(super.fanlCompareMoreNoBase(amount));
+  @override
+  String fanlCompareRow(String before, String after) =>
+      _p(super.fanlCompareRow(before, after));
+  @override
+  String fanlCompareNotOver(String month) =>
+      _p(super.fanlCompareNotOver(month));
+  @override
+  String fanlDrillButton(String category) =>
+      _p(super.fanlDrillButton(category));
   @override
   String tourStepCount(int current, int total) =>
       _p(super.tourStepCount(current, total));

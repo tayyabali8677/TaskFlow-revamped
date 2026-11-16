@@ -3,6 +3,7 @@
 /// transactions.
 library;
 
+import 'package:flutter/foundation.dart' show ValueKey;
 import 'package:flutter/painting.dart' show Size;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -20,6 +21,7 @@ import 'package:taskflow/src/features/finance/transfers/transfers_screen.dart';
 import 'package:taskflow/src/router/app_router.dart';
 import 'package:taskflow/src/router/app_routes.dart';
 import 'package:tf_data/tf_data.dart';
+import 'package:tf_domain/tf_domain.dart';
 
 import '../../support/pump_app.dart';
 import 'finance_harness.dart';
@@ -131,6 +133,58 @@ void main() {
     expect(find.text('Bank fee'), findsOneWidget);
     expect(find.text('Cash lunch'), findsNothing);
     await h.dispose();
+  });
+
+  testWidgets(
+      'a category on Trends opens its transactions for the period (P16)',
+      (tester) async {
+    late String foodId;
+    final (h, router) = await _open(
+      tester,
+      '/finance/analytics',
+      size: const Size(1280, 2400),
+      seed: (s) async {
+        final bank = await s.account('Bank', opening: 100000);
+        final food = await s.category('Food');
+        final rent = await s.category('Rent');
+        foodId = food.id;
+        await s.expense(bank, 300,
+            category: food, description: 'Lunch', daysAgo: 3);
+        await s.expense(bank, 500, category: rent, description: 'Room');
+        // Outside the six-month window: not in the drill-down.
+        await s.expense(bank, 700,
+            category: food, description: 'Old dinner', daysAgo: 400);
+      },
+    );
+    await _arrive(h, tester);
+    final button = find.byKey(ValueKey('drill-$foodId'));
+    await tester.ensureVisible(button);
+    await tester.tap(button);
+    await _arrive(h, tester);
+    final uri = router.routerDelegate.currentConfiguration.uri;
+    expect(uri.path, '/finance/transactions');
+    expect(uri.queryParameters['category'], foodId);
+    expect(uri.queryParameters['from'], '2026-06-01');
+    expect(uri.queryParameters['to'], '2026-11-30');
+    expect(uri.queryParameters['currency'], 'PKR');
+    expect(find.byType(TransactionsScreen), findsOneWidget);
+    expect(find.text('Lunch'), findsWidgets);
+    expect(find.text('Room'), findsNothing);
+    expect(find.text('Old dinner'), findsNothing);
+    await h.dispose();
+  });
+
+  testWidgets('a drill-down link reads its location back', (tester) async {
+    final link = FinanceTransactionsRoute(
+      categoryId: 'c1',
+      from: LocalDate(2026, 6, 1),
+      to: LocalDate(2026, 11, 30),
+      currency: Currency.usd,
+    );
+    expect(link.location,
+        '/finance/transactions?category=c1&from=2026-06-01&to=2026-11-30&currency=USD');
+    expect(link.isDrillDown, isTrue);
+    expect(const FinanceTransactionsRoute(accountId: 'a').isDrillDown, isFalse);
   });
 
   testWidgets('the typed routes read their location back', (tester) async {

@@ -341,6 +341,75 @@ void main() {
     });
   });
 
+  group('P16: heatmap focus minutes, trends insights, statements', () {
+    test('focus minutes per day over a year and over five years', () async {
+      final reader = AnalyticsReader(db);
+      await within(
+        'heatmap: focus minutes (year, then five years)',
+        const Duration(seconds: 2),
+        () async {
+          final year = await reader.focusMinutesByDay(
+            today.addDays(-364),
+            today,
+          );
+          final five = await reader.focusMinutesByDay(
+            today.addDays(-365 * 5),
+            today,
+          );
+          expect(year, isNotEmpty);
+          expect(
+            five.values.fold<int>(0, (a, b) => a + b),
+            greaterThanOrEqualTo(year.values.fold<int>(0, (a, b) => a + b)),
+          );
+        },
+      );
+    });
+
+    test('every month compared with the one before, all time', () async {
+      final snap = await LedgerReadModel(db).snapshot();
+      final months = FinanceAnalytics.trends(
+        snap.ledger,
+        currency: Currency.pkr,
+        period: FinanceTrendPeriod.all,
+        today: today,
+      ).months;
+      await within(
+        'finance trends: month comparison for every month (5 years)',
+        const Duration(seconds: 5),
+        () async {
+          for (final m in months.skip(1)) {
+            final c = FinanceAnalytics.compareMonths(
+              snap.ledger.liveEntries,
+              currency: Currency.pkr,
+              before: m.plusMonths(-1),
+              after: m,
+            );
+            expect(c.after, m);
+          }
+        },
+      );
+    });
+
+    test('the trends CSV of five years, through the exporter', () async {
+      final registry = buildExporterRegistry(db);
+      final artifact = await within(
+        'finance trends: CSV export, all time',
+        const Duration(seconds: 5),
+        () => registry[TrendExportIds.csv]!.build(
+          ExportContext(
+            now: DateTime(today.year, today.month, today.day, 12),
+            options: ExportOptions(
+              trendCurrency: Currency.pkr,
+              trendPeriod: FinanceTrendPeriod.all,
+              trendCompareMonth: LocalMonth.of(today).plusMonths(-1),
+            ),
+          ),
+        ),
+      );
+      expect(artifact.recordCount, greaterThan(300));
+    });
+  });
+
   test('the fixed generator is deterministic', () async {
     Future<String> fingerprint(DatabaseConnectionUser d) async {
       final r = await d

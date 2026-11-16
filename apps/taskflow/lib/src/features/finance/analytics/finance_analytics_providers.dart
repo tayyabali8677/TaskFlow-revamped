@@ -27,6 +27,44 @@ final financeTrendPeriodProvider =
   FinanceTrendPeriodNotifier.new,
 );
 
+/// The month the comparison chart sets against the month before it. Null
+/// until the person picks one: then it is last month (a whole month, so the
+/// default never compares a month that is still running).
+class FinanceCompareMonthNotifier extends Notifier<LocalMonth?> {
+  @override
+  LocalMonth? build() => null;
+
+  void set(LocalMonth month) => state = month;
+}
+
+final financeCompareMonthProvider =
+    NotifierProvider<FinanceCompareMonthNotifier, LocalMonth?>(
+  FinanceCompareMonthNotifier.new,
+);
+
+/// The month compared: the chosen one, else last month.
+final financeCompareMonthOrDefaultProvider = Provider<LocalMonth>(
+  (ref) =>
+      ref.watch(financeCompareMonthProvider) ??
+      LocalMonth.of(ref.watch(todayProvider)).plusMonths(-1),
+);
+
+/// Spending in the compared month against the month before, by category.
+final financeComparisonProvider =
+    Provider.autoDispose<AsyncValue<MonthComparison>>((ref) {
+  final currency = ref.watch(financeCurrencyProvider);
+  final after = ref.watch(financeCompareMonthOrDefaultProvider);
+  return fromLedgerSnapshot(
+    ref.watch(ledgerSnapshotProvider),
+    (s) => FinanceAnalytics.compareMonths(
+      s.ledger.liveEntries,
+      currency: currency,
+      before: after.plusMonths(-1),
+      after: after,
+    ),
+  );
+});
+
 /// Net worth, cash flow and category trends for the period and currency.
 final financeTrendsProvider = Provider.autoDispose<AsyncValue<FinanceTrends>>(
   (ref) {
