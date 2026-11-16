@@ -180,6 +180,22 @@ void main() {
     expect(byStatus('partial'), knownPartials);
   });
 
+  test('the P16 lane K work is claimed by its screens and tested', () {
+    final m = _manifest();
+    for (final (id, test) in [
+      ('S-01', 'test/features/dashboard/today_schedule_ticker_test.dart'),
+      ('S-02', 'test/features/capture/capture_context_test.dart'),
+      ('S-25', 'test/features/projects/starter_templates_test.dart'),
+      ('S-50', 'test/features/focus/blocker/blocker_schedule_test.dart'),
+      ('S-84', 'test/features/settings/settings_hub_test.dart'),
+      ('ST-12', 'test/features/capture/voice/voice_languages_test.dart'),
+      ('F-09', 'test/features/capture/voice/voice_languages_test.dart'),
+    ]) {
+      expect(m[id]!.tests, contains(test), reason: id);
+      expect(m[id]!.note, contains('P16-K'), reason: id);
+    }
+  });
+
   test('every route constant in app_routes is claimed by the census', () {
     // A screen added to the router without a manifest line is caught by the
     // inventory check above only when the specs change. This catches the

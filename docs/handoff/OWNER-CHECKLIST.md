@@ -663,7 +663,7 @@ Android now blocks apps with usage access and an overlay (P15-F8); none of it ha
 3. Turn blocking on. The Permissions panel names Usage access and Display over other apps; each button opens the right system page. Grant both, come back.
    - [ ] The panel goes away (Check again if not). Result: `______`
 4. Start a focus session and open a blocked app.
-   - [ ] Within about a second a notice covers it ("Blocked during focus") in your app language; Back to TaskFlow returns to the app. An allowed or unlisted app is not covered. Result: `______`
+   - [ ] Within about a second a notice covers it ("Blocked for now") in your app language; Back to TaskFlow returns to the app. An allowed or unlisted app is not covered. Result: `______`
 5. Override for 5 minutes, then Unlock once.
    - [ ] The app opens during the 5 minutes; with Unlock once it opens once and is covered again after you leave it. Result: `______`
 6. End the session.
@@ -672,6 +672,14 @@ Android now blocks apps with usage access and an overlay (P15-F8); none of it ha
    - [ ] "Leave your focus session?" with Stay and Leave anyway. With the focus lock off, nothing asks. Result: `______`
 8. Phone at the largest system font: the blocker screen and the app picker.
    - [ ] Nothing is cut off, every button can be reached. Result: `______`
+9. Schedule-linked blocking (P16-K6): with blocking on and no focus session, turn on Block on a schedule and set today, from two minutes from now to ten minutes from now.
+   - [ ] At the start time, without opening TaskFlow, a blocked app is covered within about a second; at the end time it opens freely. Result: `______`
+10. Same schedule, but swipe TaskFlow away from the recent apps before the start, or leave the phone locked for an hour before it.
+   - [ ] Write down whether blocking still started (the screen says it may not: nothing keeps TaskFlow running outside a session). Note the phone make and Android version. Result: `______`
+11. Strict mode on, inside a scheduled window: the list, the schedule switch, its days and its times cannot be changed; an override cannot be asked for. Outside the window they can.
+   - [ ] Result: `______`
+12. An overnight window (22:00 to 06:00) and a window ending at midnight: blocking starts and stops at the right minutes. Change the phone's time zone during a window and reopen the blocker screen.
+   - [ ] Result: `______`
 
 ### S2. Voice capture (Windows and Android)
 
@@ -689,7 +697,13 @@ Voice input on Android uses sherpa-onnx with a model downloaded on request (P15-
    - [ ] Result: `______`
 6. Windows: press Speak in quick capture.
    - [ ] "Voice input is not available" and Type instead work; Settings has no Voice input row. Result: `______`
-7. Decide whether more languages are wanted (a model each; zh, ur, ar, es).
+7. Models for other languages (P16-K7). In Settings, More settings, Voice input, choose each language under Language you speak and download it (Chinese about 24 MB, Spanish about 149 MB, Arabic about 323 MB; each question names the language, the size and huggingface.co with hf-mirror.com).
+   - [ ] Each download finishes with "Downloaded and checked"; switching the language shows each model's own state; deleting one leaves the others. Result: `______`
+8. Speak ten short tasks in Chinese, Spanish and Arabic with the app in that language (Same as the app).
+   - [ ] Note how many come out right per language, the time to load each model, and whether the large Arabic model is slow or runs out of memory on a modest phone. The Spanish model is fp32 only: note its speed. Result: `______`
+9. App in Urdu: the page says there is no Urdu model and that English is used.
+   - [ ] Result: `______`
+10. Decide whether to adopt the community Urdu streaming model (`mahwizzzz/Urdu-Streaming-Zipformer-20M` on Hugging Face, CC BY 4.0, published 2026-10-25, not from the sherpa-onnx project and not reviewed), or wait for an official one.
    - [ ] Decision: `______`
 
 ## T. Canvas, graph and task extensions on devices (P7 screens)
@@ -763,5 +777,5 @@ Owner-only items. Nothing here can be done by an agent. Evidence for the rest is
 - [x] ~~Tell me which census gaps you want~~: you asked for all of them; all are built (P15, see `P7-census.md`, "State after P15").
 - [ ] **Voice capture on a real Android phone** (section S2): download the model, the microphone prompt, ten spoken tasks, airplane mode. Nothing of the native engine has run anywhere yet.
 - [ ] **Distraction blocker on a real Android phone** (section S1): the two permissions, a blocked app covered within a second, overrides, strict mode, screen off. The Kotlin side has not been built into an APK and run.
-- [ ] **Voice models for other languages:** the shipped model is English only. Decide whether you want Urdu, Chinese, Arabic or Spanish voice input; each needs its own sherpa-onnx model, a host and a checksum (section S2, step 7).
+- [ ] **Voice models for other languages:** Chinese, Spanish and Arabic models are in the catalogue (P16-K7), pinned and checked by download here, not yet run on a phone (section S2, steps 7 to 9). Urdu has no sherpa-onnx streaming model; decide about the community one (section S2, step 10).
 - [ ] **Themes on devices** (section V): each of the eight themes on a phone and a PC, light and dark.

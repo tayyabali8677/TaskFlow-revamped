@@ -127,3 +127,17 @@ Every item of the P15 plan section is built; nothing in it is left as a gap. The
 
 Theme pass (P14-T01, same date): every screen above is drawn in all eight themes, light and dark, at 360 px with 2x text, with framework errors, text contrast and labelled tap targets checked (`apps/taskflow/test/theme/`).
 
+
+## P16 lane K (Today, capture, settings, blocker, voice; 2026-11-16)
+
+No item changes status; these close leftovers named in P12-K1, P13-D1, P13-D2, P15-F6 and P15-F9. Decisions P16-K1 to P16-K7.
+
+| Item | Screen | Now |
+|---|---|---|
+| P16-K1 | S-01 Today schedule | the now line moves each minute (not under reduced motion); planned blocks are the planned focus sessions (Focus button), the running session is on the timeline; no schema change |
+| P16-K2 | S-01 Today mini calendar | a day opens in Calendar by pointer, keyboard and screen reader |
+| P16-K3 | S-02 Quick capture | opened from Today: due today; from a project page: in that project |
+| P16-K4 | S-25 Projects, S-34 templates | three more built-in project templates, offered on the empty Projects screen and in the new-project form |
+| P16-K5 | S-84 Settings | rarely used rows under More settings; search and routes unchanged |
+| P16-K6 | S-50 / F-10 Blocker | also on a weekly schedule without a session (Android, device-bound) |
+| P16-K7 | ST-12 / F-09 Voice | speech models for Chinese, Spanish and Arabic; Urdu has no streaming model and the page says so (device-bound) |
