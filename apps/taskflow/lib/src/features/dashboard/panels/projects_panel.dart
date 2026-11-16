@@ -59,6 +59,7 @@ class _ProjectLine extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final colour = entityColour(project.colour);
     return Semantics(
+      container: true,
       label: l10n.tdashProjectSemantics(
         project.name,
         project.done,

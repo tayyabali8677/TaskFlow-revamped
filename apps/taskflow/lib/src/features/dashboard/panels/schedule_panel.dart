@@ -136,6 +136,7 @@ class _EntryRow extends StatelessWidget {
         ? '$time, $title, ${l10n.tdashScheduleDoneWord}'
         : '$time, $title';
     return Semantics(
+      container: true,
       label: spoken,
       excludeSemantics: true,
       child: IntrinsicHeight(

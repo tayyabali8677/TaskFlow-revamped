@@ -163,7 +163,7 @@ class _Ring extends StatelessWidget {
                     focusPhaseLabel(l10n, timer),
                     style: Theme.of(context)
                         .textTheme
-                        .labelSmall
+                        .bodySmall
                         ?.copyWith(color: c.textSecondary),
                   ),
                 ],

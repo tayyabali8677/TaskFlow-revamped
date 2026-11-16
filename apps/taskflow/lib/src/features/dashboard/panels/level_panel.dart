@@ -38,6 +38,7 @@ class LevelPanel extends ConsumerWidget {
           final level = l10n.rpgLevel(character.level);
           final xp = l10n.rpgXpInLevel(p.current, p.needed);
           return Semantics(
+            container: true,
             label: l10n.tdashLevelSemantics(level, xp),
             excludeSemantics: true,
             child: Column(

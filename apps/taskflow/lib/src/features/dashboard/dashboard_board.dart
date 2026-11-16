@@ -164,10 +164,15 @@ class _TwoPane extends StatelessWidget {
     Widget column(List<DashboardItem> list) => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final item in list)
+            for (final (i, item) in list.indexed)
               Padding(
-                padding: EdgeInsets.symmetric(
-                  vertical: item.kind.builtin ? 0 : TfSpacing.s3,
+                padding: EdgeInsets.only(
+                  top: item.kind.builtin
+                      ? 0
+                      : (i > 0 && list[i - 1].kind.builtin
+                          ? TfSpacing.s5
+                          : TfSpacing.s3),
+                  bottom: item.kind.builtin ? 0 : TfSpacing.s3,
                 ),
                 child: KeyedSubtree(
                   key: ValueKey('dash-${item.id}'),
@@ -275,11 +280,16 @@ class _Grid extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final row in rows)
+            for (var i = 0; i < rows.length; i++)
               _GridRow(
                 columns: columns,
-                row: row,
+                row: rows[i],
                 builtin: builtin,
+                // A Today panel after a built-in one (the task list) gets air
+                // above it; the built-ins carry no bottom spacing of their own.
+                gapAbove: i > 0 &&
+                    rows[i].any((x) => x.kind.panel) &&
+                    rows[i - 1].every((x) => x.kind.builtin),
               ),
           ],
         );
@@ -293,7 +303,10 @@ class _GridRow extends StatelessWidget {
     required this.columns,
     required this.row,
     required this.builtin,
+    this.gapAbove = false,
   });
+
+  final bool gapAbove;
 
   final int columns;
   final List<DashboardItem> row;
@@ -334,7 +347,10 @@ class _GridRow extends StatelessWidget {
           )
         : Row(crossAxisAlignment: CrossAxisAlignment.start, children: children);
     return Padding(
-      padding: EdgeInsets.only(bottom: cards ? TfSpacing.s4 : 0),
+      padding: EdgeInsets.only(
+        top: gapAbove ? TfSpacing.s5 : 0,
+        bottom: cards ? TfSpacing.s4 : 0,
+      ),
       child: body,
     );
   }

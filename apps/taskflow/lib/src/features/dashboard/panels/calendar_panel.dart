@@ -85,7 +85,7 @@ class MiniMonth extends StatelessWidget {
                   child: Center(
                     child: Text(
                       l10n.tdashCalendarWeekday(dateTimeOf(d)),
-                      style: text.labelSmall?.copyWith(color: c.textMuted),
+                      style: text.bodySmall?.copyWith(color: c.textMuted),
                       maxLines: 1,
                     ),
                   ),
@@ -142,6 +142,7 @@ class _Day extends StatelessWidget {
       ),
     );
     return Semantics(
+      container: true,
       label: l10n.calDaySemantics(
         dateTimeOf(date),
         isToday ? 'yes' : 'no',

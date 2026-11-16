@@ -109,6 +109,7 @@ class _Lead extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Semantics(
+          container: true,
           label: lead.kind == TodayLeadKind.left
               ? l10n.tdashLeadSemantics(figure, caption)
               : caption,

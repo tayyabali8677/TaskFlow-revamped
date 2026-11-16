@@ -111,15 +111,20 @@ class _HabitLine extends ConsumerWidget {
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: TfSpacing.s1),
-                DayStrip(
-                  cells: [
-                    for (final cell in model.strip(habitStripDays))
-                      stripCell(l10n, cell.date, cell.state),
-                  ],
-                  today: today,
-                  onTap: null,
-                  cellSize: 14,
-                  spacing: 4,
+                // The days share the row (each keeps a full-height target)
+                // up to a comfortable width.
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 7 * 40),
+                  child: DayStrip(
+                    cells: [
+                      for (final cell in model.strip(habitStripDays))
+                        stripCell(l10n, cell.date, cell.state),
+                    ],
+                    today: today,
+                    onTap: null,
+                    cellSize: 16,
+                    stretch: true,
+                  ),
                 ),
               ],
             ),

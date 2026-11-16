@@ -140,18 +140,22 @@ class _HiddenFocus extends ModuleSelectionNotifier {
 
 void main() {
   group('the default layout', () {
-    tw('shows the panels Today always had and writes nothing', (t) async {
+    tw('shows the Balanced layout (P12, D-9) and writes nothing', (t) async {
       final app = await open(t, seed: (s) async {
         await s.task('Due now', dueInDays: 0);
       });
       expect(find.text('Due now'), findsOneWidget);
+      expect(find.text('Layout: Balanced'), findsOneWidget);
+      expect(find.byKey(const ValueKey('today-lead')), findsOneWidget);
       expect(find.byKey(const ValueKey('dash-customise')), findsOneWidget);
       expect(find.text('Add widget'), findsNothing);
       expect(await rowsOf(app), isEmpty,
           reason: 'looking at Today never writes a layout');
     });
 
-    tw('the editor lists the four panels with no size or settings', (t) async {
+    tw(
+        'the editor arranges Custom: the four classic panels, no size or '
+        'settings', (t) async {
       await open(t);
       await customise(t);
       for (final name in [
